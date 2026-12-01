@@ -1,0 +1,58 @@
+# STAT 467 project: SkillCraft1 Master Table
+
+Multivariate analysis of the SkillCraft1 Master Table dataset (UCI id 272). METU STAT 467, fall 2026, group 31: Petr Datsenko (project head), Elizaveta Polyakova, Samuil Datsenko.
+
+Deadline: upload to ODTUClass on Dec 25. Analysis freeze: Dec 17.
+
+## Data
+- Source: https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset
+- Paper: Thompson JJ, Blair MR, Chen L, Henrey AJ (2013). Video Game Telemetry as a Critical Tool in the Study of Complex Skill Learning. PLoS ONE 8(9): e75129. doi:10.1371/journal.pone.0075129
+- `data/raw/SkillCraft1_Dataset.csv`: 3,395 players, 20 columns, missing values coded `?`.
+- `data/processed/`: cleaned files written by module 01.
+
+## Structure
+```
+data/raw/            original dataset, never edited
+data/processed/      clean_raw.csv, clean_z.csv, cleaning_log.csv
+docs/modules/        one file per module: objective, tasks, deliverables, deadlines
+docs/instructions/   uv setup, git workflow
+docs/conclusions/    one conclusion file per module
+src/skillcraft/      config.py, preprocessing.py, analysis.py, plotting.py
+notebooks/           main_analysis.ipynb
+figures/             saved figures (png, 300 dpi)
+tests/               smoke tests
+pyproject.toml       dependencies and tool settings
+uv.lock              locked versions, identical for everyone
+SKILL.md             coding, writing and git rules
+CONTRIBUTING.md      short version of the rules
+```
+
+## Start
+The project folder is `~/Documents/private/projects/stat467-skillcraft`.
+```bash
+mkdir -p ~/Documents/private/projects && cd ~/Documents/private/projects
+git clone <REPOSITORY_URL> stat467-skillcraft
+cd stat467-skillcraft
+uv sync
+uv run ipython kernel install --user --name=project-kernel
+uv run jupyter lab
+```
+Full steps: [`docs/instructions/uv_setup.md`](docs/instructions/uv_setup.md). Git rules: [`docs/instructions/git_workflow.md`](docs/instructions/git_workflow.md). Everyone works only on `master`. No branches.
+
+## Modules and owners
+| Module | Method | Owner | Deadline |
+|---|---|---|---|
+| [01](docs/modules/module_01.md) | Data cleaning | Petr | Dec 3 |
+| [02](docs/modules/module_02.md) | EDA | Sam | Dec 6 |
+| [03](docs/modules/module_03.md) | Hotelling T2, MANOVA | Petr | Dec 10 |
+| [04a](docs/modules/module_04a.md) | PCA, PCR | Liza | Dec 8 |
+| [04b](docs/modules/module_04b.md) | Factor analysis | Liza | Dec 11 |
+| [05](docs/modules/module_05.md) | LDA, QDA | Liza | Dec 13 |
+| [06](docs/modules/module_06.md) | Clustering | Petr | Dec 13 |
+| [07](docs/modules/module_07.md) | CCA (bonus) | Sam | Dec 15 |
+| [09](docs/modules/module_09.md) | Presentation | Liza, all | Dec 17-24, upload Dec 25 |
+
+Review of all modules by Petr: Dec 14-16. Freeze: Dec 17.
+
+## Rules
+Read [`SKILL.md`](SKILL.md) before the first commit. The code in `src/skillcraft/` is a skeleton: each owner writes the functions of their own module, and the docstrings state the values to reproduce.
