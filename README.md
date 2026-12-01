@@ -2,6 +2,8 @@
 
 Multivariate analysis of the SkillCraft1 Master Table dataset (UCI id 272). METU STAT 467, fall 2026, group 31: Petr Datsenko (project head), Elizaveta Polyakova, Samuil Datsenko.
 
+Repository: https://github.com/datpetr/stat467-skillcraft
+
 Deadline: upload to ODTUClass on Dec 25. Analysis freeze: Dec 17.
 
 ## Data
@@ -18,7 +20,7 @@ docs/modules/        one file per module: objective, tasks, deliverables, deadli
 docs/instructions/   uv setup, git workflow
 docs/conclusions/    one conclusion file per module
 src/skillcraft/      config.py, preprocessing.py, analysis.py, plotting.py
-notebooks/           main_analysis.ipynb
+notebooks/           module_XX_<name>.ipynb (one per module), main_analysis.ipynb (final report)
 figures/             saved figures (png, 300 dpi)
 tests/               smoke tests
 pyproject.toml       dependencies and tool settings
@@ -31,13 +33,13 @@ CONTRIBUTING.md      short version of the rules
 The project folder is `~/Documents/private/projects/stat467-skillcraft`.
 ```bash
 mkdir -p ~/Documents/private/projects && cd ~/Documents/private/projects
-git clone <REPOSITORY_URL> stat467-skillcraft
+git clone https://github.com/datpetr/stat467-skillcraft.git
 cd stat467-skillcraft
 uv sync
 uv run ipython kernel install --user --name=project-kernel
 uv run jupyter lab
 ```
-Full steps: [`docs/instructions/uv_setup.md`](docs/instructions/uv_setup.md). Git rules: [`docs/instructions/git_workflow.md`](docs/instructions/git_workflow.md). Everyone works only on `master`. No branches.
+Instructions (English): [`uv_setup.md`](docs/instructions/uv_setup.md), [`github_setup.md`](docs/instructions/github_setup.md), [`git_workflow.md`](docs/instructions/git_workflow.md), [`team_tools.md`](docs/instructions/team_tools.md). Russian guide: [`onboarding_ru.md`](docs/instructions/onboarding_ru.md) and `STAT467_instruction_ru.pdf`. Everyone works only on `master`. No branches.
 
 ## Modules and owners
 | Module | Method | Owner | Deadline |

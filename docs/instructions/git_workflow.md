@@ -1,26 +1,23 @@
 # Git workflow (master only)
 
+Repository: https://github.com/datpetr/stat467-skillcraft
+
 The group uses one branch: `master`. Nobody creates, pushes or merges other branches.
 
-## Create the repository (Petr, once)
-The project folder is `~/Documents/private/projects/stat467-skillcraft`. From that folder:
+## Repository setup (Petr, done once)
+The repository was created from the project folder:
 ```bash
 git init -b master
 git add .
 git commit -m "initial project structure"
-```
-On GitHub (with the `gh` command line tool, signed in with `gh auth login`):
-```bash
-gh repo create stat467-skillcraft --private --source=. --remote=origin --push
-gh api -X PUT repos/<OWNER>/stat467-skillcraft/collaborators/<LIZA_USERNAME> -f permission=push
-gh api -X PUT repos/<OWNER>/stat467-skillcraft/collaborators/<SAM_USERNAME> -f permission=push
-```
-Without `gh`: create an empty private repository on github.com, then
-```bash
-git remote add origin <REPOSITORY_URL>
+git remote add origin https://github.com/datpetr/stat467-skillcraft.git
 git push -u origin master
 ```
-and add Liza and Sam under Settings > Collaborators.
+Collaborators (Liza, Sam) are added under Settings > Collaborators, or with the GitHub CLI:
+```bash
+gh api -X PUT repos/datpetr/stat467-skillcraft/collaborators/<USERNAME> -f permission=push
+```
+Account, invitation and login for the others: [`github_setup.md`](github_setup.md).
 
 ## Daily routine
 1. Start: `git pull --rebase origin master`
@@ -33,7 +30,7 @@ Commit and push at least once per working session. Small commits cause small con
 
 ## Rules that replace branches
 - **Ownership:** each module has one owner (see `docs/modules/`). Edit only your own functions and files.
-- **Shared files:** `config.py`, `pyproject.toml`, `uv.lock`, `notebooks/main_analysis.ipynb`. Announce in the group chat before changing one and push right after.
+- **Shared files:** `config.py`, `pyproject.toml`, `uv.lock`, `notebooks/main_analysis.ipynb` (Petr only). Announce in the group chat before changing one and push right after.
 - **Never force push.** No `git push --force`, no `git reset --hard` on shared commits.
 - **Do not commit** `.venv/`, `__pycache__/`, notebook checkpoints (already in `.gitignore`).
 - **Rejected push** ("non-fast-forward"): run `git pull --rebase origin master`, then push again.

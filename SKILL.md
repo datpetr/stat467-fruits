@@ -5,6 +5,8 @@ description: Coding, writing and git rules for the STAT 467 SkillCraft1 project.
 
 # Project standard
 
+For AI assistants: read this whole file and the owner's `docs/modules/module_XX.md` before writing anything. Edit only the files and functions the owner names.
+
 These rules are strict. A change that breaks one of them is not merged into `master`.
 
 ## 1. uv only
@@ -37,7 +39,8 @@ These rules are strict. A change that breaks one of them is not merged into `mas
   - `analysis.py`: tests and models.
   - `plotting.py`: figures.
 - A function returns data (DataFrame, dict, number). It does not print, plot or write files, except `build_clean_datasets` and `save_figure`.
-- Notebook cells only import from `src/`, call functions, display the output and hold the written analysis. No test or plot logic is written inside a notebook.
+- Each module has its own notebook `notebooks/module_XX_<name>.ipynb`, edited by its owner only. `notebooks/main_analysis.ipynb` is the final assembled report, filled by Petr at the freeze.
+- Short exploratory code (about 15 lines or less per cell) may be written in the module notebook. Anything longer, reused, or needed by another module goes to `src/` and is imported.
 - Paths and constants come from `config.py`. No hard-coded paths or magic numbers in other files.
 - Random operations use `config.SEED`.
 
