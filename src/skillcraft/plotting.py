@@ -35,7 +35,7 @@ def plot_boxplots_by_league(df_raw: pd.DataFrame, variables: list[str]) -> Figur
     raise NotImplementedError
 
 
-# Module 03
+# Module 03b
 def plot_ci(ci: pd.DataFrame) -> Figure:
     raise NotImplementedError
 
@@ -57,7 +57,7 @@ def plot_loadings(loadings: pd.DataFrame, title: str) -> Figure:
     raise NotImplementedError
 
 
-# Module 05
+# Module 05a/05b
 def plot_confusion(confusion: pd.DataFrame) -> Figure:
     raise NotImplementedError
 

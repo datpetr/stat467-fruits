@@ -18,7 +18,6 @@ Describe the data and show what had to be fixed before testing.
 - [ ] Histograms before and after the transform (`plot_hist_before_after`).
 - [ ] Correlation heatmap (`plot_corr_heatmap`).
 - [ ] Boxplots of APM, SelectByHotkeys, NumberOfPACs, ActionLatency, ActionsInPAC by league4 (`plot_boxplots_by_league`).
-- [ ] Mardia test (`mardia_test`) and Mahalanobis outliers (`mahalanobis_outliers`).
 - [ ] Top 6 correlations.
 - [ ] Data dictionary: one line per variable, from the UCI page.
 
@@ -28,7 +27,7 @@ Describe the data and show what had to be fixed before testing.
 - `docs/conclusions/module_02_conclusion.md`
 
 ## Acceptance values (pilot run)
-Variables with |skew| > 1: 11 before, 0 after. Mardia kurtosis z about 315 raw, about 34 after. About 50 Mahalanobis outliers (1.5 percent). Strongest correlation NumberOfPACs and ActionLatency, about -0.87.
+Variables with |skew| > 1: 11 before, 0 after. Strongest correlation NumberOfPACs and ActionLatency, about -0.87.
 
 Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
 

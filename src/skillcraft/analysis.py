@@ -18,6 +18,9 @@ def variable_table(df_raw: pd.DataFrame, df_z: pd.DataFrame) -> pd.DataFrame:
     raise NotImplementedError
 
 
+# ------------------------------------------------ Module 03a: assumptions
+
+
 def mardia_test(x: np.ndarray) -> dict:
     """Mardia skewness and kurtosis. Keys: skew_stat, skew_p, kurt_b2, kurt_z.
 
@@ -34,7 +37,12 @@ def mahalanobis_outliers(x: np.ndarray, alpha: float = 0.001) -> pd.Series:
     raise NotImplementedError
 
 
-# ------------------------------------------------- Module 03: Hotelling and MANOVA
+def box_m(groups: list[np.ndarray]) -> dict:
+    """Box's M test. Keys: chi2, df, p. Expected: reject."""
+    raise NotImplementedError
+
+
+# ------------------------------------------------- Module 03b: Hotelling and MANOVA
 
 
 def hotelling_one_sample(x: np.ndarray, mu0: np.ndarray) -> dict:
@@ -55,11 +63,6 @@ def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
 
     Expected: Wilks about 0.425, Pillai about 0.616.
     """
-    raise NotImplementedError
-
-
-def box_m(groups: list[np.ndarray]) -> dict:
-    """Box's M test. Keys: chi2, df, p. Expected: reject."""
     raise NotImplementedError
 
 
@@ -124,7 +127,7 @@ def fit_factor_model(df_z: pd.DataFrame, n_factors: int, rotation: str) -> dict:
     raise NotImplementedError
 
 
-# ------------------------------------------------ Module 05: LDA and QDA
+# ------------------------------------------------ Module 05a/05b: LDA and QDA
 
 
 def cv_classifier(df_z: pd.DataFrame, model: str, priors: str) -> dict:

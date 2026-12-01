@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Owner | Liza |
-| Start | Dec 9 |
-| Deadline | Dec 11 |
+| Owner | Sam |
+| Start | Dec 7 |
+| Deadline | Dec 11 (internal). Liza takes over on Dec 12 if not delivered. |
 | Course method | Factor analysis |
 
 ## Objective

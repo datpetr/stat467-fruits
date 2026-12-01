@@ -46,10 +46,12 @@ Instructions (English): [`uv_setup.md`](docs/instructions/uv_setup.md), [`github
 |---|---|---|---|
 | [01](docs/modules/module_01.md) | Data cleaning | Petr | Dec 3 |
 | [02](docs/modules/module_02.md) | EDA | Sam | Dec 6 |
-| [03](docs/modules/module_03.md) | Hotelling T2, MANOVA | Petr | Dec 10 |
+| [03a](docs/modules/module_03a.md) | Assumptions: Mardia, outliers, Box's M | Sam | Dec 10 |
+| [03b](docs/modules/module_03b.md) | Hotelling T2, MANOVA | Petr | Dec 10 |
 | [04a](docs/modules/module_04a.md) | PCA, PCR | Liza | Dec 8 |
-| [04b](docs/modules/module_04b.md) | Factor analysis | Liza | Dec 11 |
-| [05](docs/modules/module_05.md) | LDA, QDA | Liza | Dec 13 |
+| [04b](docs/modules/module_04b.md) | Factor analysis | Sam | Dec 11 |
+| [05a](docs/modules/module_05a.md) | LDA | Liza | Dec 13 |
+| [05b](docs/modules/module_05b.md) | QDA, within-k accuracy | Sam | Dec 13 |
 | [06](docs/modules/module_06.md) | Clustering | Petr | Dec 13 |
 | [07](docs/modules/module_07.md) | CCA (bonus) | Sam | Dec 15 |
 | [09](docs/modules/module_09.md) | Presentation | Liza, all | Dec 17-24, upload Dec 25 |
