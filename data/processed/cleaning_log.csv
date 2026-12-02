@@ -1,0 +1,6 @@
+GameID,action,variable,reason
+4075,drop_row,,exact duplicate of GameID 4064 in all 19 other columns
+2000,set_missing,HoursPerWeek,HoursPerWeek = 168 is above 100
+3733,set_missing,HoursPerWeek,HoursPerWeek = 112 is above 100
+4817,set_missing,HoursPerWeek,HoursPerWeek = 140 is above 100
+5140,set_missing,TotalHours,"TotalHours = 1,000,000 is above 50,000"

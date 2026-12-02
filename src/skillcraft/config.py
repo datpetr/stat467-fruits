@@ -12,9 +12,9 @@ FIGURES = ROOT / "figures"
 
 SEED = 467
 
-# GameIDs removed in module 01 (extreme or impossible values).
-# Each needs a logged reason.
-DROP_GAME_IDS = [1172, 2183, 2652, 4064, 4075, 5247, 7011, 7988, 8236, 8750]
+# GameIDs removed in module 01, each with its logged reason.
+DROP_GAME_REASONS = {4075: "exact duplicate of GameID 4064 in all 19 other columns"}
+DROP_GAME_IDS = list(DROP_GAME_REASONS)
 
 BEHAVIOUR_VARS = [
     "APM",
@@ -34,7 +34,19 @@ BEHAVIOUR_VARS = [
     "ComplexAbilitiesUsed",
 ]
 BACKGROUND_VARS = ["Age", "HoursPerWeek", "TotalHours"]
+# Behaviour variables with 26-67% zeros (module 01): zero flag plus positive part.
+ZERO_INFLATED_VARS = ["MinimapAttacks", "ComplexUnitsMade", "ComplexAbilitiesUsed"]
+# Values above these limits are set to missing (gap in the sorted values, module 01).
+MAX_HOURS_PER_WEEK = 100
+MAX_TOTAL_HOURS = 50_000
 
 # LeagueIndex 1-8 merged into four groups (bins are right-closed).
 LEAGUE4_BINS = [0, 2, 4, 6, 8]
 LEAGUE4_LABELS = ["Bronze-Silver", "Gold-Platinum", "Diamond-Master", "GM-Pro"]
+
+# EM algorithm used by Little's MCAR test (module 01).
+EM_TOL = 1e-6
+EM_MAX_ITER = 500
+
+# Predictive mean matching (module 01): number of nearest donors per missing value.
+PMM_DONORS = 5
