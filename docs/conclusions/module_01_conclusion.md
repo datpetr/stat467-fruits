@@ -154,6 +154,6 @@ The raw file has 3,395 rows and missing values only in Age, HoursPerWeek and Tot
 9. Why is GameID not in `clean_z.csv`? It is an identifier, not a variable, and could carry hidden order information. It stays in `clean_raw.csv` for tracing, and both files have the same row order.
 
 ## References
-- Thompson JJ, Blair MR, Chen L, Henrey AJ (2013). Video Game Telemetry as a Critical Tool in the Study of Complex Skill Learning. PLoS ONE 8(9): e75129.
-- Little RJA (1988). A test of missing completely at random for multivariate data with missing values. Journal of the American Statistical Association 83(404): 1198-1202.
-- van Buuren S (2018). Flexible Imputation of Missing Data, 2nd ed. CRC Press.
+- Thompson JJ, Blair MR, Chen L, Henrey AJ (2013). Video Game Telemetry as a Critical Tool in the Study of Complex Skill Learning. PLoS ONE 8(9): e75129. doi:10.1371/journal.pone.0075129
+- Little RJA (1988). A test of missing completely at random for multivariate data with missing values. Journal of the American Statistical Association 83(404): 1198-1202. doi:10.1080/01621459.1988.10478722
+- van Buuren S (2018). Flexible Imputation of Missing Data, 2nd ed. Chapman & Hall/CRC.
