@@ -4,7 +4,9 @@ Multivariate analysis of the SkillCraft1 Master Table dataset (UCI id 272). METU
 
 Repository: https://github.com/datpetr/stat467-skillcraft
 
-Deadline: upload to ODTUClass on Dec 25. Analysis freeze: Dec 17.
+Deadline: upload to ODTUClass by Fri Dec 25, 2026, 23:59 (extended from Dec 18 by instructor email). Analysis freeze: Dec 17. Presentations: Jan 4–8, 2027 (exact date, time and venue to be announced).
+
+Official project guideline from the instructor: [`STAT467_W04_Project_guideline.md`](docs/instructions/STAT467_W04_Project_guideline.md) (original: `STAT467_W04_Project_guideline.pdf`).
 
 ## Data
 - Source: https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset
@@ -17,7 +19,7 @@ Deadline: upload to ODTUClass on Dec 25. Analysis freeze: Dec 17.
 data/raw/            original dataset, never edited
 data/processed/      clean_raw.csv, clean_z.csv, cleaning_log.csv
 docs/modules/        one file per module: objective, tasks, deliverables, deadlines
-docs/instructions/   uv setup, git workflow
+docs/instructions/   official project guideline, uv setup, git workflow
 docs/conclusions/    one conclusion file per module
 src/skillcraft/      config.py, preprocessing.py, analysis.py, plotting.py
 notebooks/           module_XX_<name>.ipynb (one per module), main_analysis.ipynb (final report)
