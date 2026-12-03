@@ -9,25 +9,24 @@ Deadline: upload to ODTUClass by Fri Dec 25, 2026, 23:59 (extended from Dec 18 b
 Official project guideline from the instructor: [`STAT467_W04_Project_guideline.md`](docs/instructions/STAT467_W04_Project_guideline.md) (original: `STAT467_W04_Project_guideline.pdf`).
 
 ## Data
-- Source: https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset
-- Paper: Thompson JJ, Blair MR, Chen L, Henrey AJ (2013). Video Game Telemetry as a Critical Tool in the Study of Complex Skill Learning. PLoS ONE 8(9): e75129. doi:10.1371/journal.pone.0075129
-- `data/raw/SkillCraft1_Dataset.csv`: 3,395 players, 20 columns, missing values coded `?`.
-- `data/processed/`: cleaned files written by module 01.
-- Dataset citation: Blair M, Thompson J, Henrey A, Chen B (2013). SkillCraft1 Master Table Dataset. UCI Machine Learning Repository. doi:10.24432/C5161N. License: CC BY 4.0.
+Full description (UCI page, variable list, notes from the paper, our corrections): [`data/raw/README.md`](data/raw/README.md).
 
-### Notes from the UCI page and the paper
-- **Time unit.** Replay data are recorded in timestamps: about 88.5 per real second at "faster" game speed, so 1 timestamp is about 11.3 ms (UCI page). Rates "per timestamp" (SelectByHotkeys, AssignToHotkeys, UniqueHotkeys, MinimapAttacks, MinimapRightClicks, NumberOfPACs, TotalMapExplored, WorkersMade, UniqueUnitsMade, ComplexUnitsMade, ComplexAbilitiesUsed) become per minute when multiplied by 5,310 (88.5 × 60). Example: NumberOfPACs 0.0035 is about 19 PACs per minute. APM is already per minute.
-- **ActionLatency and GapBetweenPACs are in timestamps, not milliseconds.** UCI labels them as ms, but the values only match the paper after conversion. ActionLatency mean 63.74 × 11.3 = 720 ms, against 719.94 ms in the paper (Figure S1). GapBetweenPACs mean 40.36 × 11.3 = 456 ms, against 0.46 s in the paper (Figure S5). A 64 ms latency would also be faster than human reaction time. On slides, give these in ms after conversion or say "timestamps".
-- **PAC** (perception-action cycle): a screen fixation with at least one action. Fixations come from the dispersion-threshold algorithm of Salvucci and Goldberg (2000).
-- **LeagueIndex** labels: 1 Bronze, 2 Silver, 3 Gold, 4 Platinum, 5 Diamond, 6 Master, 7 GrandMaster, 8 Professional.
-- **GrandMaster (league 7, 35 games) is a mixed group.** The paper excluded it because it mixes casual and professional players, so its sample has 3,360 players and 7 leagues. Our GM-Pro group joins these 35 games with the 55 professional games, so it is not purely professional.
-- **Professional games (league 8, 55 games)** were downloaded from gaming websites (GSL tournament, July-August 2011), not collected through the survey. This is why they have no Age, HoursPerWeek or TotalHours (see module 01).
-- **One game per player.** Each row is a different player, which supports the independence assumption of the tests in modules 03-06.
-- **Context, which limits generalization.** StarCraft 2 version 1.3.6, collected in 2011. Survey players came from 77 countries, were aged 16-44 (median 21) and almost all male (29 women). Games shorter than about 5 minutes or played slower than "faster" speed were excluded.
+- Source: https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset
+- Dataset citation: Blair M, Thompson J, Henrey A, Chen B (2013). SkillCraft1 Master Table Dataset. UCI Machine Learning Repository. doi:10.24432/C5161N. License: CC BY 4.0.
+- Paper: Thompson JJ, Blair MR, Chen L, Henrey AJ (2013). Video Game Telemetry as a Critical Tool in the Study of Complex Skill Learning. PLoS ONE 8(9): e75129. doi:10.1371/journal.pone.0075129
+- `data/raw/SkillCraft1_Dataset.csv`: 3,395 games, one per player, 20 columns, missing values coded `?`.
+- `data/processed/`: cleaned files written by module 01.
+- Variables: GameID (identifier), LeagueIndex (1-8, Bronze to Professional; merged into `league4`), 3 background variables (Age, HoursPerWeek, TotalHours) and 15 behaviour variables from the game replay (APM to ComplexAbilitiesUsed).
+
+Things to get right on the slides:
+- **Units.** Most behaviour variables are counts per replay timestamp. 88.5 timestamps = 1 second, so multiply by 5,310 for a rate per minute. **ActionLatency and GapBetweenPACs are in timestamps, not milliseconds** as UCI says: multiply by 11.3 for ms (mean latency about 720 ms, as in the paper).
+- **PAC** (perception-action cycle): a screen fixation with at least one action.
+- **Professional games (league 8)** come from tournament replays, not the survey, so they have no Age or hours data.
+- **GrandMaster (league 7)** mixes casual and professional players (the paper excluded it), so GM-Pro is not purely professional.
 
 ## Structure
 ```
-data/raw/            original dataset, never edited
+data/raw/            original dataset (never edited) and its description README.md
 data/processed/      clean_raw.csv, clean_z.csv, cleaning_log.csv
 docs/modules/        one file per module: objective, tasks, deliverables, deadlines
 docs/instructions/   official project guideline, uv setup, git workflow
