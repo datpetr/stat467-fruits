@@ -36,9 +36,11 @@ BEHAVIOUR_VARS = [
 BACKGROUND_VARS = ["Age", "HoursPerWeek", "TotalHours"]
 # Behaviour variables with 26-67% zeros (module 01): zero flag plus positive part.
 ZERO_INFLATED_VARS = ["MinimapAttacks", "ComplexUnitsMade", "ComplexAbilitiesUsed"]
-# Values above these limits are set to missing (gap in the sorted values, module 01).
+# Values above these limits are set to missing (module 01).
+# HoursPerWeek: gap in the sorted values (98, then 112).
+# TotalHours: one year of 24/7 play; SC2 was released 13 months before the data.
 MAX_HOURS_PER_WEEK = 100
-MAX_TOTAL_HOURS = 50_000
+MAX_TOTAL_HOURS = 8_760
 
 # LeagueIndex 1-8 merged into four groups (bins are right-closed).
 LEAGUE4_BINS = [0, 2, 4, 6, 8]

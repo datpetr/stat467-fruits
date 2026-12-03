@@ -67,7 +67,8 @@ def test_reference_values_on_raw_file():
     assert len(cleaned) == 3394
     assert drop_log["GameID"].tolist() == [4075]
     cleaned, missing_log = set_impossible_missing(cleaned)
-    assert sorted(missing_log["GameID"]) == [2000, 3733, 4817, 5140]
+    expected = [72, 2000, 2246, 3733, 4817, 5140, 5610, 6020, 6242, 6518]
+    assert sorted(missing_log["GameID"]) == expected
     sizes = add_league4(cleaned)["league4"].value_counts()
     assert sizes.reindex(config.LEAGUE4_LABELS).tolist() == [514, 1364, 1426, 90]
     z = yeo_johnson_standardize(cleaned)
@@ -85,9 +86,9 @@ def test_build_clean_datasets_writes_three_files(tmp_path, monkeypatch):
     clean_z = pd.read_csv(tmp_path / "clean_z.csv")
     log = pd.read_csv(tmp_path / "cleaning_log.csv")
     assert len(clean_raw) == len(clean_z) == 3394
-    assert clean_raw["background_imputed"].sum() == 61
+    assert clean_raw["background_imputed"].sum() == 67
     assert clean_raw[config.BACKGROUND_VARS].isna().sum().sum() == 0
-    assert len(log) == 5
+    assert len(log) == 11
     assert clean_z.shape == (3394, 26)
     assert "GameID" not in clean_z.columns
     assert (clean_z["LeagueIndex"] == clean_raw["LeagueIndex"]).all()

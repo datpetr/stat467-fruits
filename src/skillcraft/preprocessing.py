@@ -42,7 +42,7 @@ def set_impossible_missing(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     """Set HoursPerWeek and TotalHours above their config limits to missing.
 
     Returns the frame and a log with columns GameID, action, variable, reason.
-    Expected: 4 values set to missing (GameIDs 2000, 3733, 4817, 5140).
+    Expected: 3 HoursPerWeek and 7 TotalHours values set to missing.
     """
     out = df.copy()
     limits = {
@@ -147,7 +147,7 @@ def little_mcar_test(df: pd.DataFrame) -> tuple[float, int, float]:
 def impute_background_pmm(df: pd.DataFrame, z: pd.DataFrame) -> pd.DataFrame:
     """Fill missing Age, HoursPerWeek, TotalHours by PMM; add column background_imputed.
 
-    Expected: 57 rows flagged, no missing values left in the three columns.
+    Expected on the cleaned data: 67 rows flagged, no missing values left.
     """
     rng = np.random.default_rng(config.SEED)
     out = df.copy()
@@ -207,7 +207,7 @@ def split_zero_inflated(df: pd.DataFrame) -> pd.DataFrame:
 def build_clean_datasets() -> None:
     """Write clean_raw.csv, clean_z.csv and cleaning_log.csv to data/processed/.
 
-    Expected: 3,394 rows, 61 rows with background_imputed, league4 514/1364/1426/90,
+    Expected: 3,394 rows, 67 rows with background_imputed, league4 514/1364/1426/90,
     clean_z with 26 columns (LeagueIndex, league4, 15 z-scores, 3 zero flags,
     3 positive parts, 3 background z-scores) and no GameID; rows match clean_raw.
     """
