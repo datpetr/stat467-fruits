@@ -59,9 +59,9 @@ def simultaneous_ci(x: np.ndarray, alpha: float = 0.05) -> pd.DataFrame:
 
 
 def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
-    """Wilks, Pillai, Hotelling-Lawley, Roy for league4.
+    """Wilks, Pillai, Hotelling-Lawley, Roy for the 7 league groups.
 
-    Expected: Wilks about 0.425, Pillai about 0.616.
+    Expected on the 15 variables: Wilks about 0.368, Pillai about 0.686.
     """
     raise NotImplementedError
 
@@ -69,13 +69,13 @@ def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
 def anova_eta2(df_z: pd.DataFrame) -> pd.DataFrame:
     """Univariate ANOVA per variable: F, p, eta2.
 
-    Expected eta2: APM about 0.44, ActionLatency about 0.43, UniqueUnitsMade 0.02.
+    Expected eta2: APM about 0.48, ActionLatency about 0.49, UniqueUnitsMade 0.02.
     """
     raise NotImplementedError
 
 
 def pairwise_hotelling(df_z: pd.DataFrame) -> pd.DataFrame:
-    """Two-sample T2 for all 6 league4 pairs with Bonferroni flag."""
+    """Two-sample T2 for all 21 pairs of league groups with Bonferroni flag."""
     raise NotImplementedError
 
 
@@ -134,7 +134,7 @@ def cv_classifier(df_z: pd.DataFrame, model: str, priors: str) -> dict:
     """10-fold stratified CV. Keys: apparent_acc, cv_acc, balanced_acc, confusion.
 
     model is 'lda' or 'qda'; priors is 'proportional' or 'equal'.
-    Expected: baseline 41.9 percent, LDA about 66.2, QDA about 63.1.
+    Expected on config.LEAGUE_VARS: baseline 23.9, LDA about 39.9, QDA about 37.6.
     """
     raise NotImplementedError
 
@@ -151,7 +151,7 @@ def within_k_accuracy(df_z: pd.DataFrame, k: int) -> float:
 
 
 def kmeans_selection(df_z: pd.DataFrame, ks: range) -> pd.DataFrame:
-    """Inertia, silhouette, Calinski-Harabasz, ARI vs league4 for each k.
+    """Inertia, silhouette, Calinski-Harabasz, ARI vs the league groups for each k.
 
     Expected: silhouette about 0.20 at k=2, falling for larger k.
     """

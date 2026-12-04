@@ -16,7 +16,7 @@ Full description (UCI page, variable list, notes from the paper, our corrections
 - Paper: Thompson JJ, Blair MR, Chen L, Henrey AJ (2013). Video Game Telemetry as a Critical Tool in the Study of Complex Skill Learning. PLoS ONE 8(9): e75129. doi:10.1371/journal.pone.0075129
 - `data/raw/SkillCraft1_Dataset.csv`: 3,395 games, one per player, 20 columns, missing values coded `?`.
 - `data/processed/`: cleaned files written by module 01.
-- Variables: GameID (identifier), LeagueIndex (1-8, Bronze to Professional; merged into `league4`), 3 background variables (Age, HoursPerWeek, TotalHours) and 15 behaviour variables from the game replay (APM to ComplexAbilitiesUsed).
+- Variables: GameID (identifier), LeagueIndex (1-8, Bronze to Professional; grouped by `preprocessing.league_group`: leagues 1-6 alone, 7 and 8 together), 3 background variables (Age, HoursPerWeek, TotalHours) and 15 behaviour variables from the game replay (APM to ComplexAbilitiesUsed).
 
 Things to get right on the slides:
 - **Units.** Most behaviour variables are counts per replay timestamp. 88.5 timestamps = 1 second, so multiply by 5,310 for a rate per minute. **ActionLatency and GapBetweenPACs are in timestamps, not milliseconds** as UCI says: multiply by 11.3 for ms (mean latency about 720 ms, as in the paper). UniqueHotkeys, TotalMapExplored and UniqueUnitsMade are counts per game, not per timestamp.

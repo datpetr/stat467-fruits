@@ -24,7 +24,7 @@ Does allowing different covariance matrices help, and how close are the misses o
 - `docs/conclusions/module_05b_conclusion.md`
 
 ## Acceptance values (pilot run)
-QDA CV about 63.1 percent (LDA about 66.2). 8 leagues: exact about 40 percent, within 1 league about 85 percent.
+7 league groups (`preprocessing.league_group`) on the 13 `config.LEAGUE_VARS`: QDA CV about 37.6 percent, QDA with reg_param 0.1 about 39.4 (LDA about 39.9, baseline 23.9). Each group's QDA fit has 104 parameters (13 means and 91 covariance terms), and the GM-Pro group has only 90 rows, so compare with a regularized fit.
 
 Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
 

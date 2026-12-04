@@ -25,7 +25,7 @@ Can behaviour predict league group, and where does it fail?
 - `docs/conclusions/module_05a_conclusion.md`
 
 ## Acceptance values (pilot run)
-Majority baseline 41.9 percent. LDA CV about 66.2 percent. First discriminant function about 94 percent of between-group variance.
+7 league groups (`preprocessing.league_group`) on the 13 `config.LEAGUE_VARS`: majority baseline 23.9 percent. LDA 10-fold CV about 39.9 percent (balanced 39.7), within one group about 86 percent. All 15 variables: about 39.8 percent. First discriminant function about 94 percent of between-group variance.
 
 Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
 

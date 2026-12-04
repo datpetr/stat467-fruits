@@ -17,7 +17,7 @@ Describe the data and show what had to be fixed before testing.
 - [ ] Variable table: type, range, mean, SD, percent zeros, skew before and after (`variable_table`).
 - [ ] Histograms before and after the transform (`plot_hist_before_after`).
 - [ ] Correlation heatmap (`plot_corr_heatmap`).
-- [ ] Boxplots of APM, SelectByHotkeys, NumberOfPACs, ActionLatency, ActionsInPAC by league4 (`plot_boxplots_by_league`).
+- [ ] Boxplots of APM, SelectByHotkeys, NumberOfPACs, ActionLatency, ActionsInPAC by league group (`preprocessing.league_group`, `plot_boxplots_by_league`).
 - [ ] Top 6 correlations.
 - [ ] Data dictionary: one line per variable, from the UCI page.
 

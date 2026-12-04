@@ -58,7 +58,7 @@ The list is copied as written on the UCI page, typos included ("unites", "a PACs
 | Role | Variables |
 |---|---|
 | Identifier | GameID (kept only in `clean_raw.csv`) |
-| Group | LeagueIndex, merged into `league4`: Bronze-Silver (1-2), Gold-Platinum (3-4), Diamond-Master (5-6), GM-Pro (7-8) |
+| Group | LeagueIndex; groups from `preprocessing.league_group`: Bronze, Silver, Gold, Platinum, Diamond, Master (1-6), GM-Pro (7-8) |
 | Background (`config.BACKGROUND_VARS`) | Age, HoursPerWeek, TotalHours |
 | Behaviour (`config.BEHAVIOUR_VARS`) | the other 15 variables, APM to ComplexAbilitiesUsed |
 
