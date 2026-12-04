@@ -19,7 +19,7 @@ Full description (UCI page, variable list, notes from the paper, our corrections
 - Variables: GameID (identifier), LeagueIndex (1-8, Bronze to Professional; merged into `league4`), 3 background variables (Age, HoursPerWeek, TotalHours) and 15 behaviour variables from the game replay (APM to ComplexAbilitiesUsed).
 
 Things to get right on the slides:
-- **Units.** Most behaviour variables are counts per replay timestamp. 88.5 timestamps = 1 second, so multiply by 5,310 for a rate per minute. **ActionLatency and GapBetweenPACs are in timestamps, not milliseconds** as UCI says: multiply by 11.3 for ms (mean latency about 720 ms, as in the paper).
+- **Units.** Most behaviour variables are counts per replay timestamp. 88.5 timestamps = 1 second, so multiply by 5,310 for a rate per minute. **ActionLatency and GapBetweenPACs are in timestamps, not milliseconds** as UCI says: multiply by 11.3 for ms (mean latency about 720 ms, as in the paper). UniqueHotkeys, TotalMapExplored and UniqueUnitsMade are counts per game, not per timestamp.
 - **PAC** (perception-action cycle): a screen fixation with at least one action.
 - **Professional games (league 8)** come from tournament replays, not the survey, so they have no Age or hours data.
 - **GrandMaster (league 7)** mixes casual and professional players (the paper excluded it), so GM-Pro is not purely professional.

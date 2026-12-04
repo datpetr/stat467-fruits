@@ -180,10 +180,9 @@ def cluster_stability(df_z: pd.DataFrame, k: int, n_rep: int = 20) -> float:
 
 
 def prepare_cca_input(df_raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Leagues 1-7, complete Age/HoursPerWeek/TotalHours, TotalHours <= 50,000,
-    HoursPerWeek <= 100, then transform. Returns (X behaviour, Y background).
-
-    Expected n about 3,324. Log the row count at each filter.
+    """Leagues 1-7, background_imputed false (module 01 already set TotalHours
+    > 8,760 and HoursPerWeek > 100 to missing), then transform.
+    Returns (X behaviour, Y background). Expected n = 3,327. Log the row counts.
     """
     raise NotImplementedError
 

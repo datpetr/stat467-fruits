@@ -14,7 +14,7 @@ Is play behaviour linked to practice time and age?
 `data/processed/clean_raw.csv`.
 
 ## Tasks
-- [ ] Filter: leagues 1 to 7, Age, HoursPerWeek and TotalHours present, TotalHours at most 50,000, HoursPerWeek at most 100. Log the row count at each filter (`prepare_cca_input`).
+- [ ] Filter: leagues 1 to 7, `background_imputed` false (Age, HoursPerWeek and TotalHours observed). Module 01 already set HoursPerWeek above 100 and TotalHours above 8,760 to missing and imputed them, so this filter removes those rows too. Log the row count at each filter (`prepare_cca_input`). Expected n = 3,327.
 - [ ] Transform both sets.
 - [ ] Run CCA, sequential Wilks tests, loadings, redundancy (`run_cca`).
 

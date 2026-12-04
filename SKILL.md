@@ -51,7 +51,7 @@ Every figure and every table, in the notebook and in `docs/conclusions/`, is fol
 2. **Statistical evidence:** exact numbers: test statistic, degrees of freedom, p-value, effect size, interval.
 3. **Conclusion:** what the result means for the module's objective, in one or two sentences.
 
-Report effect sizes (eta squared, Mahalanobis D, Wilks' lambda) next to every p-value. With n = 3,385, p-values alone carry no information.
+Report effect sizes (eta squared, Mahalanobis D, Wilks' lambda) next to every p-value. With n = 3,394, p-values alone carry no information.
 
 ## 7. Code style
 - Format and lint before every commit: `uv run ruff format .` and `uv run ruff check .`.
