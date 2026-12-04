@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_RAW = ROOT / "data" / "raw" / "SkillCraft1_Dataset.csv"
 DATA_PROCESSED = ROOT / "data" / "processed"
 CLEAN_RAW = DATA_PROCESSED / "clean_raw.csv"
+# clean_raw.csv with the PMM values set back to missing (178 values).
+CLEAN_RAW_NO_IMPUTATION = DATA_PROCESSED / "clean_raw_no_imputation.csv"
 CLEAN_Z = DATA_PROCESSED / "clean_z.csv"
 CLEANING_LOG = DATA_PROCESSED / "cleaning_log.csv"
 FIGURES = ROOT / "figures"
@@ -71,6 +73,17 @@ LEAGUE_GROUP_LABELS = [
     "Diamond",
     "Master",
     "GM-Pro",
+]
+# Names of the 8 leagues, LeagueIndex 1-8 (module 02 shows them unmerged).
+LEAGUE_LABELS = [
+    "Bronze",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Diamond",
+    "Master",
+    "GrandMaster",
+    "Pro",
 ]
 
 # EM algorithm used by Little's MCAR test (module 01).
