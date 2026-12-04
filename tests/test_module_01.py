@@ -4,10 +4,10 @@ from scipy.stats import skew
 
 from skillcraft import config
 from skillcraft.preprocessing import (
-    add_league4,
     build_clean_datasets,
     drop_flagged_games,
     impute_background_pmm,
+    league_group,
     little_mcar_test,
     load_raw,
     missing_table,
@@ -69,8 +69,11 @@ def test_reference_values_on_raw_file():
     cleaned, missing_log = set_impossible_missing(cleaned)
     expected = [72, 2000, 2246, 3733, 4817, 5140, 5610, 6020, 6242, 6518]
     assert sorted(missing_log["GameID"]) == expected
-    sizes = add_league4(cleaned)["league4"].value_counts()
-    assert sizes.reindex(config.LEAGUE4_LABELS).tolist() == [514, 1364, 1426, 90]
+    sizes = league_group(cleaned["LeagueIndex"]).value_counts()
+    expected_sizes = [167, 347, 553, 811, 805, 621, 90]
+    assert sizes.reindex(config.LEAGUE_GROUP_LABELS).tolist() == expected_sizes
+    assert len(config.LEAGUE_VARS) == 13
+    assert set(config.LEAGUE_VARS) <= set(config.BEHAVIOUR_VARS)
     z = yeo_johnson_standardize(cleaned)
     assert z.apply(skew).abs().max() < 1
 
@@ -89,16 +92,14 @@ def test_build_clean_datasets_writes_three_files(tmp_path, monkeypatch):
     assert clean_raw["background_imputed"].sum() == 67
     assert clean_raw[config.BACKGROUND_VARS].isna().sum().sum() == 0
     assert len(log) == 11
-    assert clean_z.shape == (3394, 26)
+    assert clean_raw.shape == (3394, 21)
+    assert clean_z.shape == (3394, 19)
     assert "GameID" not in clean_z.columns
+    assert clean_z.isna().sum().sum() == 0
     assert (clean_z["LeagueIndex"] == clean_raw["LeagueIndex"]).all()
     background_z = clean_z[[f"{c}_z" for c in config.BACKGROUND_VARS]]
-    assert background_z.isna().sum().sum() == 0
     assert (background_z.mean().abs() < 1e-9).all()
     assert (background_z.apply(skew).abs() < 0.2).all()
-    for col in config.ZERO_INFLATED_VARS:
-        zeros = clean_z[f"{col}_is_zero"].sum()
-        assert clean_z[f"{col}_pos_z"].isna().sum() == zeros
 
 
 def test_split_zero_inflated_counts_and_standardizes():
@@ -108,6 +109,7 @@ def test_split_zero_inflated_counts_and_standardizes():
     zeros = [out[f"{c}_is_zero"].sum() for c in config.ZERO_INFLATED_VARS]
     assert zeros == [877, 2281, 1552]
     for col in config.ZERO_INFLATED_VARS:
+        assert out[f"{col}_pos_z"].isna().sum() == out[f"{col}_is_zero"].sum()
         pos = out[f"{col}_pos_z"].dropna()
         assert abs(pos.mean()) < 1e-9
         assert abs(pos.std() - 1) < 1e-3

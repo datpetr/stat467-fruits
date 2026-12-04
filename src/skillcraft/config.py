@@ -33,8 +33,26 @@ BEHAVIOUR_VARS = [
     "ComplexUnitsMade",
     "ComplexAbilitiesUsed",
 ]
+# Subset for league tasks (LDA, QDA, PCR, grouping). Dropped: MinimapRightClicks and
+# ComplexUnitsMade, which add no league information (ordinal logit LR test p = 0.82;
+# docs/analysis/assumptions_and_grouping.md).
+LEAGUE_VARS = [
+    "APM",
+    "SelectByHotkeys",
+    "AssignToHotkeys",
+    "UniqueHotkeys",
+    "MinimapAttacks",
+    "NumberOfPACs",
+    "GapBetweenPACs",
+    "ActionLatency",
+    "ActionsInPAC",
+    "TotalMapExplored",
+    "WorkersMade",
+    "UniqueUnitsMade",
+    "ComplexAbilitiesUsed",
+]
 BACKGROUND_VARS = ["Age", "HoursPerWeek", "TotalHours"]
-# Behaviour variables with 26-67% zeros (module 01): zero flag plus positive part.
+# Behaviour variables with 26-67% zeros (module 01); report results without them too.
 ZERO_INFLATED_VARS = ["MinimapAttacks", "ComplexUnitsMade", "ComplexAbilitiesUsed"]
 # Values above these limits are set to missing (module 01).
 # HoursPerWeek: gap in the sorted values (98, then 112).
@@ -42,9 +60,18 @@ ZERO_INFLATED_VARS = ["MinimapAttacks", "ComplexUnitsMade", "ComplexAbilitiesUse
 MAX_HOURS_PER_WEEK = 100
 MAX_TOTAL_HOURS = 8_760
 
-# LeagueIndex 1-8 merged into four groups (bins are right-closed).
-LEAGUE4_BINS = [0, 2, 4, 6, 8]
-LEAGUE4_LABELS = ["Bronze-Silver", "Gold-Platinum", "Diamond-Master", "GM-Pro"]
+# League groups (bins are right-closed): only GrandMaster (35) and Pro (55) merge,
+# chosen by BIC and AIC with every group >= 75 rows (docs/analysis/).
+LEAGUE_GROUP_BINS = [0, 1, 2, 3, 4, 5, 6, 8]
+LEAGUE_GROUP_LABELS = [
+    "Bronze",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Diamond",
+    "Master",
+    "GM-Pro",
+]
 
 # EM algorithm used by Little's MCAR test (module 01).
 EM_TOL = 1e-6

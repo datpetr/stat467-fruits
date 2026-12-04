@@ -68,16 +68,16 @@ def set_impossible_missing(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
     return out, pd.DataFrame(rows, columns=_LOG_COLUMNS)
 
 
-def add_league4(df: pd.DataFrame) -> pd.DataFrame:
-    """Add column league4 from LeagueIndex using config.LEAGUE4_BINS and labels.
+def league_group(league_index: pd.Series) -> pd.Series:
+    """League groups from LeagueIndex using config.LEAGUE_GROUP_BINS (7 and 8 merged).
 
-    Expected group sizes: 514 / 1,364 / 1,426 / 90.
+    Expected group sizes: 167 / 347 / 553 / 811 / 805 / 621 / 90.
     """
-    out = df.copy()
-    out["league4"] = pd.cut(
-        out["LeagueIndex"], bins=config.LEAGUE4_BINS, labels=config.LEAGUE4_LABELS
-    )
-    return out
+    return pd.cut(
+        league_index,
+        bins=config.LEAGUE_GROUP_BINS,
+        labels=config.LEAGUE_GROUP_LABELS,
+    ).rename("league_group")
 
 
 def missing_table(df: pd.DataFrame) -> pd.DataFrame:
@@ -189,6 +189,7 @@ def split_zero_inflated(df: pd.DataFrame) -> pd.DataFrame:
     """Zero flag and standardized Yeo-Johnson of the positive part, per variable.
 
     Columns <var>_is_zero (0/1) and <var>_pos_z (NaN where the value is 0).
+    Not written to clean_z.csv; for checks of the zero spike only.
     Expected: 877, 2,281 and 1,552 zeros for the three variables.
     """
     out = pd.DataFrame(index=df.index)
@@ -207,19 +208,16 @@ def split_zero_inflated(df: pd.DataFrame) -> pd.DataFrame:
 def build_clean_datasets() -> None:
     """Write clean_raw.csv, clean_z.csv and cleaning_log.csv to data/processed/.
 
-    Expected: 3,394 rows, 67 rows with background_imputed, league4 514/1364/1426/90,
-    clean_z with 26 columns (LeagueIndex, league4, 15 z-scores, 3 zero flags,
-    3 positive parts, 3 background z-scores) and no GameID; rows match clean_raw.
+    Expected: clean_raw 3,394 x 21 with 67 rows flagged in background_imputed;
+    clean_z 3,394 x 19 (LeagueIndex, 15 z-scores, 3 background z-scores), no GameID;
+    rows match clean_raw.
     """
     cleaned, drop_log = drop_flagged_games(load_raw())
     cleaned, missing_log = set_impossible_missing(cleaned)
     z = yeo_johnson_standardize(cleaned)
-    clean_raw = add_league4(impute_background_pmm(cleaned, z))
+    clean_raw = impute_background_pmm(cleaned, z)
     background_z = yeo_johnson_standardize(clean_raw, config.BACKGROUND_VARS)
-    clean_z = pd.concat(
-        [z, split_zero_inflated(cleaned), background_z.add_suffix("_z")], axis=1
-    )
-    clean_z.insert(0, "league4", clean_raw["league4"])
+    clean_z = pd.concat([z, background_z.add_suffix("_z")], axis=1)
     clean_z.insert(0, "LeagueIndex", clean_raw["LeagueIndex"])
     config.DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
     clean_raw.to_csv(config.CLEAN_RAW, index=False)
