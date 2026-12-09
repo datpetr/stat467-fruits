@@ -130,6 +130,27 @@ After `uv add`, tell Petr: it changes `pyproject.toml` and `uv.lock` for everyon
 - Cells do not run: check that the workspace is trusted.
 - Anything else: copy the error text into the group chat and write it in `docs/work_log.md`.
 
+### 9. Optional: an AI assistant inside VS Code
+
+Optional and only a suggestion. You answer for every line in the oral part, so read what the assistant writes. Give it the module brief, name the files it may edit, and commit before and after a task so you can undo it.
+
+**Claude Code.** Needs VS Code 1.94.0 or later and an Anthropic account: a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or a Claude Console account.
+
+1. Open the Extensions view (Ctrl+Shift+X, Cmd+Shift+X on macOS), search for **Claude Code** and click Install. The extension ID is `anthropic.claude-code`. If it does not appear, restart VS Code or run **Developer: Reload Window**.
+2. Open the panel: click the Spark icon at the top right of an open file, or press Ctrl+Shift+P and choose **Claude Code: Open in New Tab**, or click Claude Code in the status bar at the bottom right.
+3. Sign in: choose a sign-in method on the screen that appears and finish the authorization in your browser.
+4. Ask something: select code if you want to ask about it, type the request, press Enter. The permission mode at the bottom of the prompt box is **Manual** (shows a diff and waits for your approval), **Plan** (proposes a plan first) or **Accept edits** (edits without asking). Suggested while you are learning: Manual or Plan.
+5. Typing `claude` in a terminal needs the separate command-line install described on the Claude Code setup page.
+
+**Codex.**
+
+1. Open the Extensions view and search for the extension with ID `openai.chatgpt` (Visual Studio Marketplace), then install it.
+2. Sign in when the extension asks. The official page does not describe the sign-in options, so follow the prompts on the screen.
+3. Open it with the Codex icon. If the icon is hidden, press Ctrl+Shift+P and run **Codex: Open Codex Sidebar**.
+4. Open the project and ask Codex to explain code, make a focused change or debug something. Suggested: make a Git commit before and after each task.
+
+Sources (read on 2026-12-09; the tools change, so check them): https://code.claude.com/docs/en/vs-code and https://learn.chatgpt.com/docs/codex/ide .
+
 ## Your modules
 
 Open the brief for each of your modules: `docs/modules/module_01.md`, `docs/modules/module_03b.md`, `docs/modules/module_06.md`. Each brief has the question, input, variables, suggested steps, output, what is compared with what, reference values.
