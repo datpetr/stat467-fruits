@@ -1,37 +1,48 @@
-# Module 05a: Linear discriminant analysis (method 6)
+# Module 05a: Linear discriminant analysis
 
 | | |
 |---|---|
-| Owner | Liza |
-| Start | Dec 9 |
-| Deadline | Dec 13 |
-| Course method | LDA |
+| Suggested owner | Liza (can be swapped) |
+| Suggested dates | Dec 12-16 |
+| Notebook | `notebooks/module_05a_lda.ipynb` |
+| Conclusion file | `docs/conclusions/module_05a_conclusion.md` |
 
-## Objective
-Can behaviour predict league group, and where does it fail?
+## Question
+How accurately can the cultivar be classified from size and colour?
 
 ## Input
-`data/processed/clean_z.csv`.
+`clean_z.csv`.
 
-## Tasks
-- [ ] LDA with 10-fold stratified CV (`cv_classifier`, `model='lda'`). Liza writes this function first and pushes it by Dec 11: module 05b calls it.
-- [ ] Proportional and equal priors.
-- [ ] Confusion matrix (`plot_confusion`).
-- [ ] Discriminant plot and share of variance per discriminant function (`plot_discriminant`).
+## Variables
+Predictors P13; target `Class` (7).
 
-## Deliverables
-- Tables in the notebook `notebooks/module_05a_lda.ipynb`
-- `figures/discriminant_plot.png`, `confusion_lda.png`
-- `docs/conclusions/module_05a_conclusion.md`
+## Suggested steps
+1. Write `cv_classifier` first and push it (module 05b calls it).
+2. Repeated 5-fold stratified CV; majority-class baseline; confusion matrix; per-class sensitivity and specificity.
+3. 70/30 stratified hold-out: APER and AER.
 
-## Acceptance values (pilot run)
-7 league groups (`preprocessing.league_group`) on the 13 `config.LEAGUE_VARS`: majority baseline 23.9 percent. LDA 10-fold CV about 39.9 percent (balanced 39.7), within one group about 86 percent. All 15 variables: about 39.8 percent. First discriminant function about 94 percent of between-group variance.
+## Output
+`figures/confusion_matrices.png`, tables, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+LDA vs majority-class baseline; training vs test error.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+baseline 0.227; LDA CV accuracy 0.925 (SD 0.016); APER 0.059, AER 0.089; most errors DEGLET with DOKOL (15) and SOGAY (16), SOGAY with DEGLET (11).
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_05a.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why is accuracy compared with the baseline?
+- Why do DEGLET and SOGAY get confused?
+- What is APER and why is it optimistic?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

@@ -1,38 +1,49 @@
-# Module 04a: PCA and PCR (method 4)
+# Module 04a: PCA and principal components regression
 
 | | |
 |---|---|
-| Owner | Liza |
-| Start | Dec 4 |
-| Deadline | Dec 8 |
-| Course method | PCA, PCR |
+| Suggested owner | Liza (can be swapped) |
+| Suggested dates | Dec 11-14 |
+| Notebook | `notebooks/module_04a_pca_pcr.ipynb` |
+| Conclusion file | `docs/conclusions/module_04a_conclusion.md` |
 
-## Objective
-How many dimensions describe the 15 variables, and can they predict league?
+## Question
+How many dimensions describe the 13 variables, and can they predict MAJOR_AXIS?
 
 ## Input
-`data/processed/clean_z.csv`.
+`clean_z.csv` (PCA); `clean_raw.csv` (PCR with transform inside each fold).
 
-## Tasks
-- [ ] Eigenvalues, percent variance, scree plot with the parallel-analysis line (`pca_summary`, `parallel_analysis`, `plot_scree`).
-- [ ] Loadings of the first 4 components (`plot_loadings`).
-- [ ] Biplot (`plot_biplot`).
-- [ ] VIF table (`vif_table`).
-- [ ] PCR 10-fold CV R2 for k = 1 to 15 predicting LeagueIndex (`pcr_cv`, `plot_pcr_cv`).
+## Variables
+PCA on P13. PCR: predictors P13, target `MAJOR_AXIS` (px).
 
-## Deliverables
-- Tables in the notebook
-- `figures/scree.png`, `biplot.png`, `pcr_cv.png`
-- `docs/conclusions/module_04a_conclusion.md`
+## Suggested steps
+1. Eigenvalues of the correlation matrix, scree plot, Kaiser rule, parallel analysis, cumulative variance.
+2. Loadings of the first three components; name them.
+3. VIF table.
+4. PCR with 5-fold CV stratified by cultivar, k = 1 to 13, transform and PCA refitted inside each training fold; compare with OLS and with MINOR_AXIS alone; 70/30 holdout check.
 
-## Acceptance values (pilot run)
-4 components (Kaiser and parallel analysis) explain about 67 percent. PC1 about 35 percent (speed axis: APM, ActionLatency, NumberOfPACs). Max VIF about 32 (APM). CV R2: 3 components about 0.56, full regression about 0.583.
+## Output
+`figures/pca_and_pcr.png`, loadings table, PCR table, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+k components vs all 13; PCR vs OLS vs MINOR_AXIS alone vs mean baseline.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+eigenvalues 8.474, 1.717, 1.087 (65.2 / 78.4 / 86.8 percent); Kaiser keeps 3, parallel analysis keeps 2; PCR CV RMSE 64.62 px, R2 0.796 at k = 13; holdout RMSE 61.03; OLS 67.29; MINOR_AXIS alone 95.05.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_04a.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why correlation matrix and not covariance?
+- Why does CV choose all 13 components here?
+- Why refit PCA inside each fold?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

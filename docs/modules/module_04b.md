@@ -1,37 +1,49 @@
-# Module 04b: Factor analysis and rotation (method 5)
+# Module 04b: Factor analysis and rotation
 
 | | |
 |---|---|
-| Owner | Sam |
-| Start | Dec 7 |
-| Deadline | Dec 11 (internal). Liza takes over on Dec 12 if not delivered. |
-| Course method | Factor analysis |
+| Suggested owner | Sam (can be swapped) |
+| Suggested dates | Dec 13-16 |
+| Notebook | `notebooks/module_04b_factor_analysis.ipynb` |
+| Conclusion file | `docs/conclusions/module_04b_conclusion.md` |
 
-## Objective
-Find interpretable hidden skill dimensions.
+## Question
+Do the colour moments reduce to a few interpretable latent factors?
 
 ## Input
-`data/processed/clean_z.csv`.
+`clean_z.csv`.
 
-## Tasks
-- [ ] KMO and Bartlett's test (`kmo_bartlett`).
-- [ ] Exclude variables with MSA below 0.5.
-- [ ] Choose the number of factors with parallel analysis.
-- [ ] Fit with varimax and promax (`fit_factor_model`, `plot_loadings`).
-- [ ] Communalities and factor correlations.
+## Variables
+P13.
 
-## Deliverables
-- Loading tables in the notebook
-- `docs/conclusions/module_04b_conclusion.md`
+## Suggested steps
+1. Bartlett test and KMO with MSA per variable; drop variables with MSA < 0.5 if any.
+2. Number of factors: Kaiser, parallel analysis, fit; four factors hit a Heywood case in the pilot.
+3. Maximum likelihood with varimax and promax; communalities; factor correlations.
+4. Name the factors; list weak variables.
 
-## Acceptance values (pilot run)
-KMO about 0.70. ActionsInPAC (MSA about 0.28) excluded. 3 factors, about 50 percent of variance: cycle speed, hotkey use, game knowledge. Promax removes the cross-loadings that varimax leaves. Factor correlations up to about |0.73|. Weak variables listed (communality at most 0.21).
+## Output
+loading tables, `figures/factor_loadings.png`, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+varimax vs promax; 2 vs 3 vs 4 factors.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+KMO 0.855 (MINOR_AXIS lowest 0.60); Bartlett chi2 18,610, df 78; 3 factors cumulative 0.804; promax F1 colour level, F2 colour spread, F3 mixed; factor correlations 0.58 / -0.66 / -0.49; MINOR_AXIS communality 0.26.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_04b.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why promax and not only varimax?
+- What is a Heywood case?
+- How is FA different from PCA?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

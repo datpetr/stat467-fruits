@@ -1,38 +1,50 @@
-# Module 03b: Hotelling T2 and MANOVA (methods 2 and 3)
+# Module 03b: Mean vectors and MANOVA
 
 | | |
 |---|---|
-| Owner | Petr |
-| Start | Dec 4 |
-| Deadline | Dec 10 |
-| Course method | Mean vector inference, several mean vectors |
+| Suggested owner | Petr (can be swapped) |
+| Suggested dates | Dec 12-15 |
+| Notebook | `notebooks/module_03b_mean_vectors_manova.ipynb` |
+| Conclusion file | `docs/conclusions/module_03b_conclusion.md` |
 
-## Objective
-Do the leagues differ in average behaviour, and by how much?
+## Question
+Do the cultivars differ in their mean vector of size and colour, and by how much?
 
 ## Input
-`data/processed/clean_z.csv`. Box's M result from module 03a (Dec 10).
+`clean_z.csv`; Box's M result from 03a.
 
-## Tasks
-- [ ] One-sample Hotelling T2 for each of the 7 league groups (`preprocessing.league_group`) against the rest, and for 300 random rows against the rest (`hotelling_one_sample`).
-- [ ] Simultaneous and Bonferroni confidence intervals for the Bronze group (`simultaneous_ci`, `plot_ci`).
-- [ ] MANOVA with the four statistics (`manova_table`).
-- [ ] Univariate ANOVAs with eta squared (`anova_eta2`).
-- [ ] Six pairwise two-sample T2 tests with Bonferroni (`pairwise_hotelling`).
+## Variables
+One-sample T2: MINOR_AXIS, MeanRR, MeanRG. Two-sample T2 and MANOVA: all P13; groups `Class`.
 
-## Deliverables
-- Result tables in the notebook
-- `figures/ci_plot.png`
-- `docs/conclusions/module_03b_conclusion.md`
+## Suggested steps
+1. One-sample T2 as a negative control (random half vs other half; should not reject) and a shifted-mean check.
+2. Simultaneous and Bonferroni CIs for MINOR_AXIS, MeanRR, MeanRG.
+3. Two-sample T2: DOKOL vs SAFAVI with a permutation p-value.
+4. One-way MANOVA across the 7 cultivars (four statistics) and a permutation test of Pillai's trace.
+5. Univariate ANOVAs with Bonferroni and eta2; name the variables that differ most and least.
 
-## Acceptance values (pilot run)
-Random 300 rows against the rest: p about 0.47 (no rejection). 7 league groups, all 15 variables: Wilks about 0.368, Pillai about 0.686. All 21 pairs significant after Bonferroni (T2 with separate covariances, largest p about 2e-12). Eta squared: APM 0.48, ActionLatency 0.49, UniqueUnitsMade 0.02. Conclusion cites Box's M from module 03a (covariances differ), so Pillai is used, and that effect sizes matter because p-values are tiny at n = 3,385.
+## Output
+tables in the notebook, a CI table, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+random half vs half (no effect expected); DOKOL vs SAFAVI; 7 cultivars at once.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+random half: T2 2.23, p 0.529 (n = 449); shifted 0.25 SD: T2 144.18; DOKOL vs SAFAVI T2 7,755.5, F 578.7, permutation p 0.0005; Wilks 0.001632, Pillai 2.9588, HL 21.9728, Roy 10.5903; eta2 MINOR_AXIS 0.888, MeanRR 0.772, KurtosisRG 0.757, StdDevRG 0.406.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_03b.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why Pillai as the headline statistic?
+- Why permutation if the CLT already applies?
+- What does a tiny p-value not tell us?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

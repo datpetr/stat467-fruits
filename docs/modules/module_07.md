@@ -1,35 +1,46 @@
-# Module 07: Canonical correlation (method 8, bonus)
+# Module 07: Canonical correlation (bonus)
 
 | | |
 |---|---|
-| Owner | Sam |
-| Start | Dec 10 |
-| Deadline | Dec 15 (internal). Dropped if not delivered; nothing else depends on it. |
-| Course method | CCA |
+| Suggested owner | unassigned (whoever finishes early) (can be swapped) |
+| Suggested dates | by Dec 17 |
+| Notebook | `notebooks/module_07_cca.ipynb` |
+| Conclusion file | `docs/conclusions/module_07_conclusion.md` |
 
-## Objective
-Is play behaviour linked to practice time and age?
+## Question
+How are the mean and spread of the colour channels related to their skewness and kurtosis?
 
 ## Input
-`data/processed/clean_raw.csv`.
+`clean_z.csv`.
 
-## Tasks
-- [ ] Filter: leagues 1 to 7, `background_imputed` false (Age, HoursPerWeek and TotalHours observed). Module 01 already set HoursPerWeek above 100 and TotalHours above 8,760 to missing and imputed them, so this filter removes those rows too. Log the row count at each filter (`prepare_cca_input`). Expected n = 3,327.
-- [ ] Transform both sets.
-- [ ] Run CCA, sequential Wilks tests, loadings, redundancy (`run_cca`).
+## Variables
+Set A: MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB. Set B: SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB.
 
-## Deliverables
-- Tables in the notebook
-- `docs/conclusions/module_07_conclusion.md` (interpretation checked by Petr)
+## Suggested steps
+1. CCA by SVD; sequential Wilks tests; confirm with a held-out or permutation check.
+2. Canonical loadings; note that both sets come from the same pixels, so a high first correlation is expected.
 
-## Acceptance values (pilot run)
-n about 3,324. First canonical correlation about 0.47. Loadings: APM, ActionLatency, SelectByHotkeys against TotalHours (and HoursPerWeek, Age). Redundancy under 10 percent.
+## Output
+table, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+set A vs set B.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+canonical correlations 0.955, 0.822, 0.640, 0.414, 0.318, 0.032; roots 1 to 5 significant (p <= 8.1e-20), root 6 not (p 0.343); held-out first correlation 0.954.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_07.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why is a high correlation not independent evidence here?
+- How many canonical pairs can there be?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

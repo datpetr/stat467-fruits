@@ -1,36 +1,47 @@
-# Module 05b: Quadratic discriminant analysis and ordinal accuracy (method 6)
+# Module 05b: Quadratic discriminant analysis
 
 | | |
 |---|---|
-| Owner | Sam |
-| Start | Dec 11 |
-| Deadline | Dec 13 (internal). Liza takes over on Dec 14 if not delivered. |
-| Course method | QDA |
+| Suggested owner | Sam (can be swapped) |
+| Suggested dates | Dec 15-17 |
+| Notebook | `notebooks/module_05b_qda.ipynb` |
+| Conclusion file | `docs/conclusions/module_05b_conclusion.md` |
 
-## Objective
-Does allowing different covariance matrices help, and how close are the misses on the 8-league target?
+## Question
+Does allowing different covariance matrices improve the classification?
 
 ## Input
-`data/processed/clean_z.csv`. The function `cv_classifier` from module 05a (Liza, pushed by Dec 11). Do not edit it: call it with `model='qda'`.
+`clean_z.csv`; `cv_classifier` from 05a.
 
-## Tasks
-- [ ] QDA with 10-fold stratified CV and both priors, by calling `cv_classifier(model='qda')`.
-- [ ] Compare QDA with LDA from module 05a in one table.
-- [ ] Accuracy within 0, 1 and 2 leagues on the 8-league target (`within_k_accuracy`).
-- [ ] Confusion matrix for the 8 leagues (`plot_confusion`).
+## Variables
+Predictors P13; target `Class`.
 
-## Deliverables
-- Tables in the notebook `notebooks/module_05b_qda.ipynb`
-- `docs/conclusions/module_05b_conclusion.md`
+## Suggested steps
+1. Call `cv_classifier(model='qda')`; also a regularized version.
+2. One table LDA vs QDA: CV accuracy, APER, AER.
+3. Conclusion: Box's M says covariances differ; does CV agree?
 
-## Acceptance values (pilot run)
-7 league groups (`preprocessing.league_group`) on the 13 `config.LEAGUE_VARS`: QDA CV about 37.6 percent, QDA with reg_param 0.1 about 39.4 (LDA about 39.9, baseline 23.9). Each group's QDA fit has 104 parameters (13 means and 91 covariance terms), and the GM-Pro group has only 90 rows, so compare with a regularized fit.
+## Output
+comparison table, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+LDA vs QDA.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+QDA CV accuracy 0.919 vs LDA 0.925; APER 0.032, AER 0.085.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_05b.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why can QDA fit better in training and still not win in CV?
+- How many parameters does QDA estimate per class?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

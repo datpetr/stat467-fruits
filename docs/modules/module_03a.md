@@ -1,36 +1,49 @@
-# Module 03a: Distributional assumptions (method 2 support)
+# Module 03a: Distributional assumptions
 
 | | |
 |---|---|
-| Owner | Sam |
-| Start | Dec 7 |
-| Deadline | Dec 10 (internal). Petr takes over on Dec 11 if not delivered. |
-| Course method | Multivariate normality, outliers, equality of covariance matrices |
+| Suggested owner | Sam (can be swapped) |
+| Suggested dates | Dec 11-13 |
+| Notebook | `notebooks/module_03a_assumptions.ipynb` |
+| Conclusion file | `docs/conclusions/module_03a_conclusion.md` |
 
-## Objective
-Do the data meet the assumptions behind Hotelling T2 and MANOVA, and which tests need care?
+## Question
+Do the data meet the assumptions behind T2 and MANOVA, and which statistic should we trust?
 
 ## Input
-`data/processed/clean_raw.csv`, `data/processed/clean_z.csv`.
+`clean_raw.csv`, `clean_z.csv`.
 
-## Tasks
-- [ ] Mardia skewness and kurtosis, before and after the transform (`mardia_test`).
-- [ ] Squared Mahalanobis distances and outlier flags (`mahalanobis_outliers`).
-- [ ] Box's M on the full data and on equal-size random subsets (`box_m`).
-- [ ] One paragraph: what the results mean for module 03b (which statistic to trust).
+## Variables
+P13 as one vector; `Class` for covariance checks.
 
-## Deliverables
-- Result tables in the notebook `notebooks/module_03a_assumptions.ipynb`
-- `docs/conclusions/module_03a_conclusion.md`
+## Suggested steps
+1. Shapiro-Wilk per variable, Q-Q plots, raw vs transformed.
+2. Mardia skewness and kurtosis, Henze-Zirkler, squared Mahalanobis distance vs chi-square(13) Q-Q, raw vs transformed.
+3. Box's M across 7 cultivars, plus Levene (median) per variable.
+4. Write one paragraph: what fails, and the fix (CLT, permutation, bootstrap) from `docs/analysis_protocol.md` section 2.
 
-## Acceptance values (pilot run)
-Mardia kurtosis z about 315 raw, about 34 after the transform. About 50 Mahalanobis outliers (1.5 percent). Box's M rejects, covariances differ between leagues.
+## Output
+tables in the notebook; `figures/mvn_qq.png`; conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+raw vs transformed; cultivar vs cultivar (covariances).
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+Shapiro rejects 13/13 raw, 11/13 transformed; Mardia kurtosis z 136.2 to 16.1; Box's M 7,065.6 to 4,739.0 (df 546, p = 0); Levene 13/13 to 11/13.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_03a.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why does Shapiro always reject here?
+- What replaces the normality assumption?
+- Why does unequal covariance not stop MANOVA?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

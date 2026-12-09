@@ -1,34 +1,11 @@
 # Module XX conclusion: <title>
 
-Owner: <name>. Status: not started.
+Owner: <name>. Status: <draft / reviewed>.
 
-## Objective
-<one sentence>
-
-## Definitions
-One sentence for each technical term used below.
-- <term>: <definition>
-
-## Results
-Repeat the block below for every figure or table.
-
-### <Figure or table name> (`figures/<file>.png` or notebook section)
-**Observation:** <what it shows: variables, axes, values>
-
-**Statistical evidence:** <test statistic, degrees of freedom, p-value, effect size, interval>
-
-**Conclusion:** <what it means for the objective, one or two sentences>
-
-## Module conclusion
-<three to five sentences. Every number comes from the results above.>
-
-## Limitations
-<one or two facts: for example, normality fails (Mardia), covariance matrices differ (Box's M)>
-
-## Likely oral questions
-1. <question>
-2. <question>
-3. <question>
-
-## References
-- <textbook, package, paper>
+## Question
+## What was done (variables, method, data file)
+## Results (three numbers with their source)
+## Conclusion (one paragraph)
+## Assumptions checked and what was done when they failed
+## Robustness (without outliers, without selected variables): unchanged or changed?
+## Terms to define on the slide

@@ -1,37 +1,49 @@
-# Module 06: Clustering (method 7)
+# Module 06: Clustering
 
 | | |
 |---|---|
-| Owner | Petr |
-| Start | Dec 7 |
-| Deadline | Dec 13 |
-| Course method | k-means, hierarchical clustering |
+| Suggested owner | Petr (can be swapped) |
+| Suggested dates | Dec 11-15 |
+| Notebook | `notebooks/module_06_clustering.ipynb` |
+| Conclusion file | `docs/conclusions/module_06_conclusion.md` |
 
-## Objective
-Do natural player types exist without league labels?
+## Question
+Do natural groups exist without the cultivar labels, and do they match the cultivars?
 
 ## Input
-`data/processed/clean_z.csv`.
+`clean_z.csv`, `clean_raw.csv` for profiles.
 
-## Tasks
-- [ ] k-means for k = 2 to 8: inertia, silhouette, Calinski-Harabasz, ARI against the league groups (`preprocessing.league_group`) (`kmeans_selection`, `plot_elbow_silhouette`).
-- [ ] Ward dendrogram and cophenetic correlation (`ward_clustering`, `plot_dendrogram`).
-- [ ] Cluster profiles in original units (`cluster_profile`).
-- [ ] Stability across random 80 percent subsamples (`cluster_stability`).
+## Variables
+P13; `Class` used only afterwards for ARI.
 
-## Deliverables
-- Tables in the notebook
-- `figures/dendrogram.png`, `elbow_silhouette.png`
-- `docs/conclusions/module_06_conclusion.md`
+## Suggested steps
+1. Hierarchical clustering (single, complete, average, Ward) and cophenetic correlations.
+2. k-means for k = 2 to 10: silhouette, inertia, Calinski-Harabasz.
+3. Bootstrap stability of the chosen k.
+4. ARI of the clusters against Class; cluster profiles in original units.
 
-## Acceptance values (pilot run)
-Silhouette about 0.20 at k = 2 and falling. ARI against the 7 league groups about 0.11 at k = 2 (0.20 against the former four groups). Ward cophenetic correlation about 0.41. k = 2 stability ARI about 0.97. Conclusion: weak cluster structure, players form a continuum.
+## Output
+`figures/clustering_choice.png`, profile table, conclusion file.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+k vs k; k-means vs Ward; clusters vs cultivars.
 
-## Definition of done
-- [ ] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [ ] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+silhouette k-means 0.441 at k = 2 (Ward 0.418); bootstrap ARI 0.984 (min 0.900); ARI vs cultivar 0.262 at k = 2, never above 0.503; cophenetic average 0.757, Ward 0.708, complete 0.629, single 0.447; clusters: dark large fruit n = 347 vs light small n = 550.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_06.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why is k = 2 chosen when there are 7 cultivars?
+- What does low ARI mean?
+- Why is cluster analysis not classification?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.

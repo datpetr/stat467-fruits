@@ -1,39 +1,50 @@
-# Module 02: Exploratory data analysis (method 1)
+# Module 02: Exploratory data analysis
 
 | | |
 |---|---|
-| Owner | Sam |
-| Start | Dec 4 |
-| Deadline | Dec 6 (internal). Petr takes over on Dec 7 if not delivered. |
-| Course method | EDA |
+| Suggested owner | Sam (can be swapped) |
+| Suggested dates | Dec 10-12 |
+| Notebook | `notebooks/module_02_eda.ipynb` |
+| Conclusion file | `docs/conclusions/module_02_conclusion.md` |
 
-## Objective
-Describe the data and show what had to be fixed before testing.
+## Question
+What does the data look like and which questions does it raise?
 
 ## Input
-`data/processed/clean_raw_no_imputation.csv` (`config.CLEAN_RAW_NO_IMPUTATION`): `clean_raw.csv` without the PMM values, so the EDA describes observed values only. Z-scores are computed from this file in module 02 (`no_imputation_z`); `clean_z.csv` is not used.
+`clean_raw.csv`, `clean_z.csv`.
 
-## Tasks
-- [x] Variable table: type, range, mean, SD, percent zeros, skew before and after (`variable_table`).
-- [x] Histograms before and after the transform (`plot_hist_before_after`).
-- [x] Correlation heatmap (`plot_corr_heatmap`).
-- [x] Violin plots (replaced the boxplots) of APM, SelectByHotkeys, NumberOfPACs, ActionLatency, ActionsInPAC and TotalHours for the 7 league groups (`preprocessing.league_group`) and the 8 leagues (`league_names`) with the merged GM-Pro violin beside them, `plot_violins_by_league`. Kruskal-Wallis table for both (`league_differences`); GrandMaster against Pro (Mann-Whitney).
-- [x] Top 6 correlations (`top_correlations`).
-- [x] Data dictionary: one line per variable, from the UCI page.
+## Variables
+P13, `MAJOR_AXIS`, `AREA`, `Class`.
 
-## Deliverables
-- `figures/` histograms, heatmap, violin plots (7 groups and 8 leagues)
-- Variable table and numbers as tables in the notebook
-- `docs/conclusions/module_02_conclusion.md`
+## Suggested steps
+1. Variable table: type, range, mean, SD, skew before and after transform.
+2. Correlation heatmap of P13; list top pairs and VIFs.
+3. MAJOR_AXIS, MINOR_AXIS, MeanRR by cultivar (boxplots with points).
+4. Counts per cultivar; distribution of AREA (discrete).
+5. Write 4 to 6 research questions for the data slide (see `docs/analysis_protocol.md`).
 
-## Acceptance values (pilot run)
-Variables with |skew| > 1: 11 before, 0 after. Strongest correlation NumberOfPACs and ActionLatency, about -0.87.
+## Output
+`figures/corr_heatmap.png`, `figures/cultivar_distributions.png`, variable table, research questions.
 
-Reproduce these within rounding with your own code and `config.SEED`. A mismatch means a mistake or a different choice: find out which, and write it down.
+## Compare
+variable vs variable (correlation); cultivar vs cultivar (distributions).
 
-## Definition of done
-- [x] Functions implemented in `src/skillcraft/`, `ruff` and `pytest` pass.
-- [x] Notebook section runs top to bottom; every figure and table has Observation, Statistical evidence, Conclusion.
-- [x] Conclusion file filled in.
-- [ ] Reviewed by Petr (Dec 14-16) and explained to the group in 2 minutes.
-- [ ] Pushed to `master`.
+## Reference values (pilot run, Claude 2026-12-06)
+max |r| 0.977; 15 variable pairs above 0.8; MAJOR_AXIS mean 750.3 px, SD 143.3 px.
+
+These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
+
+## Slide card (write when the module is done, `presentation/slide_cards/module_02.md`)
+Question, three numbers with their source, one figure, one conclusion, terms to define.
+
+## Questions the examiner may ask
+- Why do correlated blocks (MeanR*, SkewR*, KurtosisR*) appear?
+- Which cultivars look alike?
+- What does EDA not prove?
+
+## Suggested definition of done
+- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [ ] Conclusion file filled in; slide card written; glossary terms added.
+- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Reviewed by Petr and explained to the group in about 2 minutes.
