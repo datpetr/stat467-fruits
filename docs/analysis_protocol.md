@@ -8,7 +8,7 @@ All of this is a recommendation. The instructor's requirements are in `docs/requ
 |---|---|
 | **P13** (continuous predictors) | MINOR_AXIS, MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB, SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB |
 | PCR target | `MAJOR_AXIS` (px) |
-| Group / classification target | `Class` (BERHI 65, DEGLET 98, DOKOL 204, IRAQI 72, ROTANA 166, SAFAVI 199, SOGAY 94; DOKOL and SAFAVI one fruit fewer after cleaning) |
+| Group / classification target | `Class` (BERHI 65, DEGLET 98, DOKOL 204, IRAQI 72, ROTANA 166, SAFAVI 199, SOGAY 94; SAFAVI has 198 after cleaning, because the removed fruit is a SAFAVI) |
 | Discrete variable | `AREA` (not a predictor, because it is strongly related to the PCR target) |
 | Left out (19) | see `src/datefruit/config.py`, `DROPPED`, with the reason for each |
 
@@ -45,7 +45,7 @@ All of this is a recommendation. The instructor's requirements are in `docs/requ
 | Multivariate normality (Mardia, HZ) | rejected before and after | rely on n = 897 (smallest class 65) and the CLT for means; confirm mean tests with a permutation test | approximate p-values and CIs |
 | Equal covariances (Box's M, Levene) | rejected for all pairs | Pillai's trace; separate-covariance T2; bootstrap CI within each group; classification judged by CV | CIs without the equal-covariance assumption |
 | Outliers (Mahalanobis) | 15 raw, 11 transformed beyond chi-square 0.999 | keep; rerun key results without them | shows dependence |
-| Collinearity | max |r| 0.977, VIF up to about 48 | PCA, PCR, factor analysis | - |
+| Collinearity | max abs(r) 0.977, VIF up to about 48 | PCA, PCR, factor analysis | - |
 | p-values tiny because n is large | - | report effect sizes (eta2, Mahalanobis D, accuracy vs baseline) | practical size |
 Permutation of group labels is valid when the groups are exchangeable under H0 (equal covariances); with unequal covariances prefer the bootstrap CI. Say on the slide: "assumption X fails (test, statistic); we therefore use Y and confirm with Z".
 

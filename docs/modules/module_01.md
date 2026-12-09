@@ -37,14 +37,12 @@ These are only a check. Reproduce them with your own code and `config.SEED`; if 
 ## Slide card (write when the module is done, `presentation/slide_cards/module_01.md`)
 Question, three numbers with their source, one figure, one conclusion, terms to define.
 
-## Questions the examiner may ask
-- Why was one fruit removed and what did it do to the PCR result (pilot: tuned PCR RMSE 68.119 without removal fixed vs 73.593 kept, not rerun)?
-- Why Yeo-Johnson and not Box-Cox or log?
-- Why are 19 variables not used?
-
 ## Suggested definition of done
 - [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
 - [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
 - [ ] Conclusion file filled in; slide card written; glossary terms added.
-- [ ] Key result rerun without outliers (and without the zero-free check: see protocol section 4) and noted.
+- [ ] Key result rerun without the fruit flagged as outliers, and with the abnormal fruit kept where it matters (protocol section 4), and noted.
 - [ ] Reviewed by Petr and explained to the group in about 2 minutes.
+
+## Summary at the end of the module
+When the module is done, fill `docs/conclusions/module_01_conclusion.md`. It already has the definitions, one result block per planned figure or table, the likely limitations and the references. Your part is to write Observation, Statistical evidence and Conclusion for each block, and the **Module conclusion**: three to five sentences that summarise the module, with every number taken from your results. This summary also feeds the slide card.

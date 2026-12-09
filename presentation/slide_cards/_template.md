@@ -6,4 +6,3 @@
 - One figure (file):
 - Conclusion (one sentence):
 - Terms to define on the slide:
-- Examiner questions with short answers:
