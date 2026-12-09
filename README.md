@@ -5,8 +5,8 @@ Multivariate analysis of the Date Fruit dataset (Koklu et al.). METU STAT 467, f
 **Status (2026-12-09): structure only.** Folders, module briefs, checklists and empty function stubs exist; no analysis code has been written. Each owner writes their own code (see `RECOMMENDATIONS.md`).
 
 ## Open items (not verified)
-1. **Dataset approval.** The group is registered on SkillCraft1 (row 31 of the taken list). Date Fruit is a proposal; it was checked against the 32 groups of the taken list, but the instructor / assistant has not approved it and last year's list was not checked. Fallback: SkillCraft1. See `docs/decisions.md` D01.
-2. **Deadline.** Upload by **Dec 25** (Petr, 12 Dec). The guideline PDF in `docs/instructions/` says Dec 18, 11:59 PM, no late submissions, orals Dec 21 to 25 (subject to change), so confirm the date in writing and check the oral date. See D02 and the timeline in `docs/modules/README.md`.
+1. **Dataset approval.** Date Fruit is approved (reported by Petr, 2026-12-09); the group was registered on SkillCraft1. Still to record: who approved it and where the message is kept. See `docs/decisions.md` D01.
+2. **Deadline.** Upload by **Dec 25** (confirmed by Petr). The guideline PDF in `docs/instructions/` says Dec 18, 11:59 PM; the later date overrides it. The oral date is still unknown (the PDF says Dec 21 to 25, subject to change). See D02 and the timeline in `docs/modules/README.md`.
 3. **Corresponding member** (the only person who uploads) is not named yet.
 
 ## Course requirements (from the instructor, `docs/instructions/STAT467_Project_Guideline.pdf`)

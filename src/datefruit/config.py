@@ -8,6 +8,7 @@ PROCESSED = ROOT / "data" / "processed"
 CLEAN_RAW = PROCESSED / "clean_raw.csv"   # original units, rows after cleaning
 CLEAN_Z = PROCESSED / "clean_z.csv"       # Yeo-Johnson then standardized predictors
 CLEANING_LOG = PROCESSED / "cleaning_log.csv"
+FLAGGED_OUTLIERS = PROCESSED / "flagged_outliers.csv"  # fruit beyond chi-square 0.999 (kept; drop them for robustness reruns)
 FIGURES = ROOT / "figures"
 
 SEED = 467

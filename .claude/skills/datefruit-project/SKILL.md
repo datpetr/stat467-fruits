@@ -9,8 +9,17 @@ Everyone (Petr, Sam, Liza) and every assistant (Claude Code, Codex) follows this
 
 ## 0. Before you do anything
 
-1. `git pull` (see section 7).
-2. Find your module: `docs/modules/README.md` (owner table, dates). Work only on your own modules unless the owner agrees.
+**Start-of-work routine (do this every session, before writing anything).** Then tell the person, in a few lines: what already exists, what was done, and which part is theirs.
+
+1. `git pull` (see section 7). Know who the person is (Petr, Sam or Liza); if unknown, ask; `git config user.name` is a hint.
+2. See what exists and what was done:
+   - `git log --oneline -15` and `docs/work_log.md` (who did what, which files);
+   - the status table in section 10 of this file;
+   - `docs/decisions.md` (open and proposed decisions that change the work);
+   - `data/processed/` and `figures/` (which files exist) and the Status line at the top of each `docs/conclusions/module_XX_conclusion.md` (done, draft, not started).
+3. Find the person's part: the owner table in `docs/modules/README.md` and the person's `team/<name>/` work guide give the modules and dates; section 10 gives the order and what each step waits for. Work only on the person's own modules unless the owner agrees. If a step the work depends on is not done (for example 03b needs 03a), say so and suggest what can be done meanwhile.
+4. Build on what exists: reuse the finished modules' files and functions (`src/datefruit/`, `data/processed/`), do not redo or overwrite them. If something done earlier looks wrong, tell the person and log it in `docs/decisions.md`; do not silently change another person's module.
+5. At the end of the session: update the status in section 10, add a line to `docs/work_log.md`, then commit and push (section 7).
 3. Read, in this order:
    1. `docs/modules/module_XX.md`: the brief (question, input, variables, steps, outputs, reference values, definition of done).
    2. `docs/analysis_protocol.md`: variable sets (P13), which rows and variables each method uses, what to do when an assumption fails, robustness, test cheat sheet.
@@ -47,8 +56,9 @@ Do not create new top-level folders. Do not commit `.venv`, `.ipynb_checkpoints`
 - **Our own work.** The instructor checks with Turnitin; pasted literature gives all members zero. Write own code and own wording. Cite sources in the References part of the conclusion file.
 - **Variables.** Use `config.PREDICTORS` (P13). The exact variables, rows and groups per method are in `docs/analysis_protocol.md` section 2; follow that table. Do not add or drop variables silently; log it in `docs/decisions.md`.
 - **Data file per method.** Tests and models use `clean_z.csv`. EDA, PCR (transform refitted inside each CV fold) and cluster profiles use `clean_raw.csv`. Module 01 alone reads `data/raw/dates.csv`.
-- **Seed.** `config.SEED` (467) for anything random: permutations, bootstraps, CV splits, k-means, simulations.
-- **Assumptions.** Check them (module 03a), and when one fails use the decision table in `docs/analysis_protocol.md` section 3. Never choose a test by its p-value. Say it as: "assumption X fails (test, statistic); we therefore use Y and confirm with Z".
+- **Seed and shuffling.** `config.SEED` (467) for anything random: permutations, bootstraps, CV splits, k-means, simulations. The raw and cleaned files are **sorted by class**, so every split, fold or "half" must be shuffled (stratified, `shuffle=True, random_state=config.SEED`); never use `head()` or the first rows as a sample.
+- **Flagged outliers.** The 11 multivariate outliers are listed in `data/processed/flagged_outliers.csv` (`raw_row` = 0-based position in the raw file). For the robustness rerun drop exactly these with `preprocessing.drop_flagged(df)` (the list is also written in `docs/analysis_protocol.md` section 4); do not compute your own list. They are kept in the main analysis (D10). The cleaned files have no id column and keep the raw order, so cleaned row i is raw row i for i < 615 and raw row i + 1 from there on (raw row 615 was removed).
+- **Assumptions.** Check them (module 03a), and when one fails use the decision table in `docs/analysis_protocol.md` section 3 and the non-normality rule in section 3b: CLT for means when n is large and no heavy tails remain, bootstrap as the confirming check; permutation for group differences when the groups are exchangeable; bootstrap or permutation (not the CLT) for small groups or heavy tails; cross-validation for prediction; no assumption for PCA and clustering. Always write the reasoning (why this remedy, which second method confirms it) in the conclusion file. Never choose a test by its p-value. Say it as: "assumption X fails (test, statistic); we therefore use Y and confirm with Z".
 - **Effect sizes.** n is large, so p-values are tiny. Always add an effect size or practical size (eta2, mean difference in pixels, accuracy against baseline).
 - **Robustness (once per module).** Rerun the key result (a) without the fruit flagged by the Mahalanobis rule and (b) with the abnormal fruit removed in module 01 kept, where it matters. Write "unchanged / changed" in the conclusion file.
 - **Cross-validation.** Anything fitted (transform, PCA, scaler) is refitted inside each training fold. 5-fold stratified by `Class` unless the brief says otherwise.
@@ -127,6 +137,28 @@ git push                      # end of every session
 - References and data sources on a slide. Equal contribution.
 - Open items (dataset approval, deadline, corresponding member): `docs/decisions.md` D01, D02 and `docs/requirements_checklist.md`.
 
-## 10. Timeline
+## 10. Next steps and why (update the status when a step is done; add the reason for any change)
 
-Analysis frozen Dec 21 (no new analysis after it); deck Dec 22 to 23; rehearsals Dec 23 to 24; upload Dec 25. Modules 02 to 07 delivered with their conclusion files by Dec 17. Details: `docs/modules/README.md`.
+Status as of 2026-12-09. The order follows the dependencies, so nobody waits for another person.
+
+| # | Step | Owner | Why it comes now | Status |
+|---|---|---|---|---|
+| 1 | Module 01 cleaning: files in `data/processed/`, notebook, conclusion | Petr | Every other module reads `clean_raw.csv`, `clean_z.csv`, `flagged_outliers.csv`. | done, awaiting review |
+| 2 | Review module 01 with the group (2 minutes); commit and push | Petr | Others must start from the same files. | open |
+| 3 | 03a assumptions: normality, Mardia, Box's M, Levene; write which statistic to trust | Sam | Its result (normality fails, covariances differ) decides the method in 03b and 05b, using the rule in protocol 3b. | open |
+| 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | open |
+| 4 | 04a PCA and PCR | Liza | Collinearity (max abs r 0.982) is the reason for PCA; 04b needs its component count. | open |
+| 4 | 05a LDA, push `cv_classifier` early | Liza | 05b calls it. | open |
+| 5 | 03b mean vectors and MANOVA | Petr | Needs the Box's M result of 03a. | waits for 03a |
+| 5 | 04b factor analysis | Sam | Needs the component count of 04a. | waits for 04a |
+| 5 | 05b QDA | Sam | Needs `cv_classifier` from 05a. | waits for 05a |
+| 6 | 06 clustering | Petr | Independent; uses `clean_z.csv`. | open |
+| 7 | 07 CCA (bonus) | whoever is free | Only after the others have results. | not assigned |
+| 8 | Review, robustness reruns, explain-backs (Dec 20), freeze (Dec 21) | Petr | After the freeze no new analysis; the deck is built from the conclusion files. | open |
+| 9 | Deck, number trace, rehearsals, upload (Dec 22 to 24) | Liza, corresponding member | Deadline Dec 25. | open |
+
+Open decisions that affect these steps: D06 (predictor set, proposed: keep P13). Corresponding member not named.
+
+## 11. Timeline
+
+Deadline Dec 25 (confirmed). Modules 02 to 06 delivered with their conclusion files by Dec 20; analysis frozen Dec 21 (no new analysis after it); deck by Dec 23; upload Dec 24. Details: `docs/modules/README.md`.

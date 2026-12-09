@@ -4,7 +4,7 @@ These are the instructor's requirements. Tick when done.
 
 ## Setup
 - [x] Group of 3 formed; corresponding member chosen (name: ________ ; not recorded in the repo)
-- [ ] Dataset reported to bkoca@metu.edu.tr by Nov 12, 17:00 (SkillCraft1 was reported; Date Fruit approval not confirmed)
+- [x] Dataset reported to bkoca@metu.edu.tr by Nov 12, 17:00 (reported and approved, per Petr)
 - [x] At least 10 continuous variables, plus categorical and discrete variables (13 continuous, `Class`, `AREA`)
 - [ ] Dataset not used last year and not used by another group (checked against the 32 groups of the taken list; last year's list not checked)
 
@@ -32,4 +32,4 @@ These are the instructor's requirements. Tick when done.
 - [ ] Presentation named `Stat 467 Project Presentation Group 31`
 - [ ] R/Python code
 - [ ] Updated (cleaned) dataset
-- [ ] Before the deadline (Dec 25 per Petr; the guideline PDF says Dec 18, 11:59 PM; see `docs/decisions.md` D02). No late submissions.
+- [ ] Before the deadline (Dec 25, confirmed by Petr; the guideline PDF says Dec 18; see `docs/decisions.md` D02). No late submissions.

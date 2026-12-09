@@ -49,8 +49,41 @@ All of this is a recommendation. The instructor's requirements are in `docs/requ
 | p-values tiny because n is large | - | report effect sizes (eta2, Mahalanobis D, accuracy vs baseline) | practical size |
 Permutation of group labels is valid when the groups are exchangeable under H0 (equal covariances); with unequal covariances prefer the bootstrap CI. Say on the slide: "assumption X fails (test, statistic); we therefore use Y and confirm with Z".
 
+### 3b. Non-normality: which remedy, and why (decision rule)
+
+Never choose a remedy from a normality test's p-value (with n = 897 it always rejects). Choose it from three things: **what is inferred**, **n against p and group sizes**, and **the shape** (skew, kurtosis, outliers from module 01).
+
+| Situation | Primary method | Confirm with | Reasoning (keep this on the slide or in the conclusion file) |
+|---|---|---|---|
+| Inference about **means** (one-sample T2, CIs, two-sample T2, MANOVA), n large (smallest group 65, p = 13) and no heavy tails left | **CLT**: the sample mean is close to normal even if the data are not, so T2 and F tests are approximately valid | **Bootstrap CI** (resample fruit, 2000 times, `config.SEED`) | The CLT is about the distribution of the *mean*, not of the data. It needs enough fruit per group and no extreme tails; module 01 removed the tails (max abs skew 0.303). Agreement of the two methods is the evidence. |
+| Means, but covariances differ between groups (Box's M rejects) | **Pillai's trace** and separate-covariance T2 | **Bootstrap** within each group | Equal-covariance is the assumption that matters more than normality for T2 and MANOVA; Pillai is the least sensitive to it. |
+| A p-value for a **group difference** and groups are exchangeable under H0 | **Permutation test** (shuffle `Class`, 2000 times) | the parametric p-value | Needs no distribution at all, but shuffling labels also assumes equal spread; if covariances differ, report the bootstrap CI instead. |
+| Small groups (below about 30 fruit, or below 10 fruit per variable) or heavy tails remain | **Bootstrap or permutation, not the CLT** | rerun without the 11 flagged fruit | The CLT needs large n; with little data the resampling methods are the safer default. |
+| Outliers drive the result | rerun without `flagged_outliers.csv` fruit; robust estimate (MCD covariance) as a check | - | Shows whether the conclusion depends on a few fruit. |
+| **Prediction** (LDA, QDA, PCR) | **Cross-validation** accuracy or RMSE (shuffled) | baseline, hold-out | Normality only matters for the model's formulas, not for its measured accuracy on unseen fruit. |
+| **Description** (PCA, clustering) | none needed | stability (bootstrap ARI), parallel analysis | These methods make no distribution assumption. |
+| **Maximum-likelihood models** (factor analysis, CCA tests) | principal-axis factoring; permutation or held-out check | - | The likelihood needs multivariate normality, so we confirm with a method that does not. |
+
+Order of use: (1) state the assumption that fails, with the test and statistic; (2) use the primary method from the table; (3) run the confirming method; (4) if they agree, report one and name the other; if they differ, report the more conservative result and say why.
+
 ## 4. Robustness (suggested, once per module)
-1. Rerun the key result without the fruit flagged by the Mahalanobis rule.
+1. Rerun the key result without the fruit flagged by the Mahalanobis rule. The flagged fruit are fixed once, in `data/processed/flagged_outliers.csv`, and removed with `preprocessing.drop_flagged(df)` (use it on a frame read from `clean_raw.csv` or `clean_z.csv`; 897 rows in, 886 out). Do not compute your own list. They are kept in the main analysis (D10).
+
+   | raw_row | Class | squared Mahalanobis distance (limit 34.5) |
+   |---|---|---|
+   | 262 | DOKOL | 69.8 |
+   | 242 | DOKOL | 61.3 |
+   | 112 | DEGLET | 58.9 |
+   | 622 | SAFAVI | 51.9 |
+   | 544 | ROTANA | 42.9 |
+   | 487 | ROTANA | 41.3 |
+   | 831 | SOGAY | 39.8 |
+   | 850 | SOGAY | 38.4 |
+   | 192 | DOKOL | 38.2 |
+   | 228 | DOKOL | 36.6 |
+   | 321 | DOKOL | 36.1 |
+
+   `raw_row` is the 0-based position in `data/raw/dates.csv`. The abnormal fruit removed in module 01 (raw row 615, SAFAVI) is separate and is not in this list.
 2. Rerun without the abnormal fruit removed in module 01 vs with it kept (where it matters, e.g. PCR).
 3. Note "conclusion unchanged / changed" in the conclusion file.
 

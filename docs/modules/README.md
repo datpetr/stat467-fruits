@@ -33,6 +33,6 @@ The upload date is Dec 25 (`docs/decisions.md` D02):
 | Upload by the corresponding member | Dec 24 (the deadline is Dec 25) |
 | Timed rehearsals (3, under 15 minutes) | before the oral date |
 
-The upload date is Dec 25 according to Petr (12 Dec). The guideline PDF says Dec 18 and orals Dec 21 to 25, so the group should confirm it in writing and check the oral date.
+The upload date is Dec 25 (confirmed by Petr). The guideline PDF says Dec 18; the later date overrides it. The oral date is still to be found out (the PDF says Dec 21 to 25).
 
 Dependencies: 03b uses the Box's M result of 03a; 05b calls `cv_classifier` from 05a (push it first); 04b uses the component count of 04a; CCA starts only after the other modules have results.

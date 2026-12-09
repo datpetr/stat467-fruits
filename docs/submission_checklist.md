@@ -1,6 +1,6 @@
 # Submission checklist (suggested)
 
-- [ ] Deadline confirmed in writing (see `docs/decisions.md` D02)
+- [x] Deadline: Dec 25, confirmed by Petr (see `docs/decisions.md` D02)
 - [ ] Corresponding member named: ________
 - [ ] Slides named `Stat 467 Project Presentation Group 31`, names of all members on slide 1
 - [ ] Code: `src/`, `notebooks/`, `scripts/`, `pyproject.toml`
