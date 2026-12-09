@@ -20,19 +20,19 @@ Effort points are rough (my estimate; edit freely). The aim of the split is roug
 | **Totals (without CCA)** | | Petr 40, Sam 40, Liza 38 | 118 |
 
 ## Timelines
-Chosen plan (project head, 2026-12-09): **all analysis done and frozen by Dec 21, then 4 days (Dec 22 to 25) for the presentation only.** This assumes the Dec 25 deadline; the guideline PDF says Dec 18, so the deadline must still be confirmed (`docs/decisions.md` D02). If it really is Dec 18, this plan does not fit.
+The upload date is Dec 25 (`docs/decisions.md` D02):
 
 | Gate | Date |
 |---|---|
-| Deadline and dataset confirmed in writing | Dec 9-10 |
-| Module 01 done and pushed | Dec 10 |
-| Modules 02 to 07 delivered, each with its filled `docs/conclusions/module_XX_conclusion.md` | Dec 17 |
-| Review, explain-backs, robustness reruns | Dec 18-20 |
-| **Freeze** (no new analysis, numbers fixed), `main_analysis.ipynb` | Dec 21 |
-| Deck built from the conclusion files, number trace | Dec 22-23 |
-| Timed rehearsals (3, under 15 minutes) | Dec 23-24 |
-| Upload by the corresponding member | Dec 25 (morning) |
+| Date Fruit approved and the upload date confirmed in writing | Dec 12 |
+| Module 01 done and pushed | Dec 12 |
+| Modules 02 to 06 delivered | Dec 20 |
+| Review and explain-backs | Dec 20-21 |
+| Freeze, `conclusions.md`, `main_analysis.ipynb` | Dec 21 |
+| Deck and number trace | Dec 23 |
+| Upload by the corresponding member | Dec 24 (the deadline is Dec 25) |
+| Timed rehearsals (3, under 15 minutes) | before the oral date |
 
-Each module owner fills the module's conclusion file (same headings in every file) as soon as the notebook runs, so the deck on Dec 22 is assembled from them without re-analysis.
+The upload date is Dec 25 according to Petr (12 Dec). The guideline PDF says Dec 18 and orals Dec 21 to 25, so the group should confirm it in writing and check the oral date.
 
 Dependencies: 03b uses the Box's M result of 03a; 05b calls `cv_classifier` from 05a (push it first); 04b uses the component count of 04a; CCA starts only after the other modules have results.

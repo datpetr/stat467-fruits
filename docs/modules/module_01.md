@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Petr (can be swapped) |
-| Suggested dates | Dec 9-10 |
+| Suggested dates | Dec 12 |
 | Notebook | `notebooks/module_01_data_cleaning.ipynb` |
 | Conclusion file | `docs/conclusions/module_01_conclusion.md` |
 

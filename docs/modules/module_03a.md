@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Sam (can be swapped) |
-| Suggested dates | Dec 11-13 |
+| Suggested dates | Dec 13-14 |
 | Notebook | `notebooks/module_03a_assumptions.ipynb` |
 | Conclusion file | `docs/conclusions/module_03a_conclusion.md` |
 

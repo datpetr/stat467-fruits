@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Petr (can be swapped) |
-| Suggested dates | Dec 11-15 |
+| Suggested dates | Dec 13-15 |
 | Notebook | `notebooks/module_06_clustering.ipynb` |
 | Conclusion file | `docs/conclusions/module_06_conclusion.md` |
 

@@ -32,4 +32,4 @@ These are the instructor's requirements. Tick when done.
 - [ ] Presentation named `Stat 467 Project Presentation Group 31`
 - [ ] R/Python code
 - [ ] Updated (cleaned) dataset
-- [ ] Before the deadline (Dec 18, 11:59 PM per the guideline; see `docs/decisions.md` D02). No late submissions.
+- [ ] Before the deadline (Dec 25 per Petr; the guideline PDF says Dec 18, 11:59 PM; see `docs/decisions.md` D02). No late submissions.

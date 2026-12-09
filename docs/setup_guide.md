@@ -1,5 +1,31 @@
 # Setup guide: VS Code, Jupyter, uv and Git
 
+## The data, the predictors and the variables
+
+Date Fruit dataset (Koklu et al. 2021): 898 fruit images of 7 date varieties (cultivars), with 34 numeric attributes measured from the images and the label `Class`. No missing values, no duplicate rows. After removing one abnormal fruit (a SAFAVI with MINOR_AXIS 2.28 px) 897 rows remain. The source page does not say how the features were computed, so the meanings below are the usual reading of each name; check them against the paper before the slides.
+
+| Role | Variables |
+|---|---|
+| Group (7 cultivars) | `Class`: BERHI 65, DEGLET 98, DOKOL 204, IRAQI 72, ROTANA 166, SAFAVI 199 (198 after cleaning), SOGAY 94 |
+| Predictors, set P13 (13 continuous) | MINOR_AXIS, MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB, SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB |
+| Target of the regression (PCR) | MAJOR_AXIS |
+| Discrete variable (course requirement) | AREA |
+| Left out (19) | See the table below and `src/datefruit/config.py` |
+
+| Variable | Meaning (suggested reading) |
+|---|---|
+| AREA | Number of pixels inside the fruit outline (a count, so discrete). Not a predictor, because it is strongly tied to MAJOR_AXIS. |
+| MAJOR_AXIS | Length of the longer axis of the fruit outline, in pixels. The target of the PCR. |
+| MINOR_AXIS | Length of the shorter axis of the outline, in pixels. The only size variable among the predictors. |
+| MeanRR, MeanRG, MeanRB | Average of three colour measurements of the fruit image. What RR, RG and RB stand for is not stated on the source page. |
+| StdDevRR, StdDevRG, StdDevRB | Spread (standard deviation) of the same three colour measurements. |
+| SkewRR, SkewRG, SkewRB | Skewness (asymmetry) of the same three measurements. |
+| KurtosisRR, KurtosisRG, KurtosisRB | Kurtosis (heaviness of the tails) of the same three measurements. |
+| PERIMETER, EQDIASQ, CONVEX_AREA, SHAPEFACTOR_1, SHAPEFACTOR_2 | Left out: size-related, abs(r) 0.82 to 0.97 with MAJOR_AXIS, so they would leak the PCR target. |
+| ECCENTRICITY, ASPECT_RATIO, ROUNDNESS, COMPACTNESS, SOLIDITY, EXTENT, SHAPEFACTOR_3, SHAPEFACTOR_4 | Left out: other shape descriptors of the same outline (formulas not tested here). |
+| EntropyRR, EntropyRG, EntropyRB | Left out: very large variance inflation (91 to 317) and a scale from -1e8 to -1e11. |
+| ALLdaub4RR, ALLdaub4RG, ALLdaub4RB | Left out: correlation 1.0 with MeanRR, MeanRG, MeanRB (duplicates). |
+
 Do this once. It is a recommendation: if you already work another way (another editor, the terminal), keep it, as long as the project runs after `uv sync` and the notebooks open.
 
 ### 1. Install the tools

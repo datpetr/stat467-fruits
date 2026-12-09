@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Sam (can be swapped) |
-| Suggested dates | Dec 15-17 |
+| Suggested dates | Dec 15-19 |
 | Notebook | `notebooks/module_05b_qda.ipynb` |
 | Conclusion file | `docs/conclusions/module_05b_conclusion.md` |
 

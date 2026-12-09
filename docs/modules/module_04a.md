@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Liza (can be swapped) |
-| Suggested dates | Dec 11-14 |
+| Suggested dates | Dec 13-14 |
 | Notebook | `notebooks/module_04a_pca_pcr.ipynb` |
 | Conclusion file | `docs/conclusions/module_04a_conclusion.md` |
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | unassigned (whoever finishes early) (can be swapped) |
-| Suggested dates | by Dec 17 |
+| Suggested dates | by Dec 20 |
 | Notebook | `notebooks/module_07_cca.ipynb` |
 | Conclusion file | `docs/conclusions/module_07_conclusion.md` |
 

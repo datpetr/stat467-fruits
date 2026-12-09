@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Sam (can be swapped) |
-| Suggested dates | Dec 10-12 |
+| Suggested dates | Dec 12-13 |
 | Notebook | `notebooks/module_02_eda.ipynb` |
 | Conclusion file | `docs/conclusions/module_02_conclusion.md` |
 

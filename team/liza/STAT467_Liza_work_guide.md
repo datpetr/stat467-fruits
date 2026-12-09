@@ -1,24 +1,50 @@
 # Liza: PCA, discriminant analysis and the deck
 
-Work guide, 09 Dec 2026. A suggestion, not a set of strict rules.
+Work guide, 12 Dec 2026. A suggestion, not a set of strict rules.
 
 Liza has the smallest analysis share because she assembles the deck and presents the most slides. She owns the PCA and PCR and the LDA, and she builds the presentation from the slide cards that the others write.
 
 > **Open items (not verified)**
-> (1) Date Fruit is a proposal; the group is registered on SkillCraft1 and the instructor or assistant has not approved Date Fruit. Fallback: SkillCraft1. (2) The guideline PDF says upload by Dec 18, 11:59 PM, no late submissions; an earlier README claimed Dec 25 by instructor email that we cannot find. The tables below show both dates. (3) The corresponding member is not named yet.
+> (1) Date Fruit is a proposal; the group is registered on SkillCraft1 and the instructor or assistant has not approved Date Fruit. Fallback: SkillCraft1. (2) The upload date is Dec 25 according to Petr; the guideline PDF says Dec 18, 11:59 PM and orals Dec 21 to 25, so confirm the date in writing and check the oral date. (3) The corresponding member is not named yet.
 
-| When (if upload is Dec 25) | If upload is Dec 18 | Your action |
-|---|---|---|
-| Now / 9-10 Dec | same | Pull the repository, run `uv sync`, read `docs/analysis_protocol.md` and `presentation/outline.md`. Wait for Petr's module 01. |
-| 11-14 Dec | 11-13 Dec | Module 04a (PCA and PCR). Tell Sam how many components you keep; module 04b uses it. |
-| 12-16 Dec | 12-14 Dec | Module 05a (LDA). Write and push `cv_classifier` first, because Sam's QDA module calls it. |
-| From 18 Dec | From 14 Dec | Start the deck from `presentation/outline.md`: one slide card per module (`presentation/slide_cards/`). Keep `presentation/number_trace.csv` up to date: slide, number, source cell. |
-| By 23 Dec | By 17 Dec | Full deck, named `Stat 467 Project Presentation Group 31`, names of all members on slide 1, references slide. Run `bash scripts/build_submission.sh` and check `submission/`. |
-| Before the oral date | 19-20 Dec | Organise three timed rehearsals under 15 minutes; log them in `presentation/timing.md`. Everyone should present a meaningful part. |
+| When | Your action |
+|---|---|
+| Now / 12 Dec | Pull the repository, run `uv sync`, read `docs/analysis_protocol.md` and `presentation/outline.md`. Wait for Petr's module 01. |
+| 13-14 Dec | Module 04a (PCA and PCR). Tell Sam how many components you keep; module 04b uses it. |
+| 13-17 Dec | Module 05a (LDA). Write and push `cv_classifier` first, because Sam's QDA module calls it. |
+| From 20 Dec | Start the deck from `presentation/outline.md`: one slide card per module (`presentation/slide_cards/`). Keep `presentation/number_trace.csv` up to date: slide, number, source cell. |
+| By 23 Dec | Full deck, named `Stat 467 Project Presentation Group 31`, names of all members on slide 1, references slide. Run `bash scripts/build_submission.sh` and check `submission/`. |
+| Before the oral date | Organise three timed rehearsals under 15 minutes; log them in `presentation/timing.md`. Everyone should present a meaningful part. |
 
 ## What depends on you
 
 Module 05b (Sam) depends on your `cv_classifier`; module 04b (Sam) uses your component count. The deck depends on every module, so ask each owner for a finished slide card (question, three numbers with their source, one figure, one conclusion, terms to define) rather than rewriting their work.
+
+## The data, the predictors and the variables
+
+Date Fruit dataset (Koklu et al. 2021): 898 fruit images of 7 date varieties (cultivars), with 34 numeric attributes measured from the images and the label `Class`. No missing values, no duplicate rows. After removing one abnormal fruit (a SAFAVI with MINOR_AXIS 2.28 px) 897 rows remain. The source page does not say how the features were computed, so the meanings below are the usual reading of each name; check them against the paper before the slides.
+
+| Role | Variables |
+|---|---|
+| Group (7 cultivars) | `Class`: BERHI 65, DEGLET 98, DOKOL 204, IRAQI 72, ROTANA 166, SAFAVI 199 (198 after cleaning), SOGAY 94 |
+| Predictors, set P13 (13 continuous) | MINOR_AXIS, MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB, SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB |
+| Target of the regression (PCR) | MAJOR_AXIS |
+| Discrete variable (course requirement) | AREA |
+| Left out (19) | See the table below and `src/datefruit/config.py` |
+
+| Variable | Meaning (suggested reading) |
+|---|---|
+| AREA | Number of pixels inside the fruit outline (a count, so discrete). Not a predictor, because it is strongly tied to MAJOR_AXIS. |
+| MAJOR_AXIS | Length of the longer axis of the fruit outline, in pixels. The target of the PCR. |
+| MINOR_AXIS | Length of the shorter axis of the outline, in pixels. The only size variable among the predictors. |
+| MeanRR, MeanRG, MeanRB | Average of three colour measurements of the fruit image. What RR, RG and RB stand for is not stated on the source page. |
+| StdDevRR, StdDevRG, StdDevRB | Spread (standard deviation) of the same three colour measurements. |
+| SkewRR, SkewRG, SkewRB | Skewness (asymmetry) of the same three measurements. |
+| KurtosisRR, KurtosisRG, KurtosisRB | Kurtosis (heaviness of the tails) of the same three measurements. |
+| PERIMETER, EQDIASQ, CONVEX_AREA, SHAPEFACTOR_1, SHAPEFACTOR_2 | Left out: size-related, abs(r) 0.82 to 0.97 with MAJOR_AXIS, so they would leak the PCR target. |
+| ECCENTRICITY, ASPECT_RATIO, ROUNDNESS, COMPACTNESS, SOLIDITY, EXTENT, SHAPEFACTOR_3, SHAPEFACTOR_4 | Left out: other shape descriptors of the same outline (formulas not tested here). |
+| EntropyRR, EntropyRG, EntropyRB | Left out: very large variance inflation (91 to 317) and a scale from -1e8 to -1e11. |
+| ALLdaub4RR, ALLdaub4RG, ALLdaub4RB | Left out: correlation 1.0 with MeanRR, MeanRG, MeanRB (duplicates). |
 
 ## Working rules for everyone (suggested)
 

@@ -1,25 +1,51 @@
 # Petr: Cleaning, mean vectors and project control
 
-Work guide, 09 Dec 2026. A suggestion, not a set of strict rules.
+Work guide, 12 Dec 2026. A suggestion, not a set of strict rules.
 
 Petr starts with the cleaning, because every other module reads its output. After that he owns the mean-vector and MANOVA work and the clustering, and he reviews the other modules against their reference values.
 
 > **Open items (not verified)**
-> (1) Date Fruit is a proposal; the group is registered on SkillCraft1 and the instructor or assistant has not approved Date Fruit. Fallback: SkillCraft1. (2) The guideline PDF says upload by Dec 18, 11:59 PM, no late submissions; an earlier README claimed Dec 25 by instructor email that we cannot find. The tables below show both dates. (3) The corresponding member is not named yet.
+> (1) Date Fruit is a proposal; the group is registered on SkillCraft1 and the instructor or assistant has not approved Date Fruit. Fallback: SkillCraft1. (2) The upload date is Dec 25 according to Petr; the guideline PDF says Dec 18, 11:59 PM and orals Dec 21 to 25, so confirm the date in writing and check the oral date. (3) The corresponding member is not named yet.
 
-| When (if upload is Dec 25) | If upload is Dec 18 | Your action |
-|---|---|---|
-| Now / 9-10 Dec | same | Ask bkoca@metu.edu.tr (or the assistant) to approve Date Fruit and confirm the upload date in writing. Name the corresponding member. Check that everyone can pull and push. |
-| 10 Dec | 10 Dec | Finish module 01 (cleaning) and push `clean_raw.csv` and `clean_z.csv`. The others wait for it. |
-| 11-15 Dec | 11-14 Dec | Module 06 (clustering) and module 03b (mean vectors, MANOVA). 03b needs the Box's M result from Sam (module 03a). |
-| 16-18 Dec | 14-15 Dec | Review modules 02 to 06: rerun each notebook, compare with the reference values, ask each owner to explain their module in about 2 minutes. |
-| 20 Dec | 15-16 Dec | Freeze the code and data. Write `conclusions.md` from the module conclusion files. Check `docs/requirements_checklist.md`. |
-| 23-24 Dec | 17-18 Dec | Check the deck and the number trace with Liza. Make sure the corresponding member uploads (slides, code, updated dataset). |
-| Before the oral date | 19-20 Dec | Three timed rehearsals under 15 minutes with the whole group. |
+| When | Your action |
+|---|---|
+| Now / 12 Dec | Ask bkoca@metu.edu.tr (or the assistant) to approve Date Fruit and confirm the upload date in writing. Name the corresponding member. Check that everyone can pull and push. |
+| 12 Dec | Finish module 01 (cleaning) and push `clean_raw.csv` and `clean_z.csv`. The others wait for it. |
+| 13-17 Dec | Module 06 (clustering) and module 03b (mean vectors, MANOVA). 03b needs the Box's M result from Sam (module 03a). |
+| 20-21 Dec | Review modules 02 to 06: rerun each notebook, compare with the reference values, ask each owner to explain their module in about 2 minutes. |
+| 21 Dec | Freeze the code and data. Write `conclusions.md` from the module conclusion files. Check `docs/requirements_checklist.md`. |
+| 23-24 Dec | Check the deck and the number trace with Liza. Make sure the corresponding member uploads (slides, code, updated dataset). |
+| Before the oral date | Three timed rehearsals under 15 minutes with the whole group. |
 
 ## What you are reviewing
 
 Review the other modules in the same way for everyone. Suggested pairing so nobody only grades their own work: Petr reviews 02, 03a, 04a, 04b, 05a, 05b; Sam checks Petr's 03b; Liza checks Petr's 06 for the slides. These are suggestions; swap them freely.
+
+## The data, the predictors and the variables
+
+Date Fruit dataset (Koklu et al. 2021): 898 fruit images of 7 date varieties (cultivars), with 34 numeric attributes measured from the images and the label `Class`. No missing values, no duplicate rows. After removing one abnormal fruit (a SAFAVI with MINOR_AXIS 2.28 px) 897 rows remain. The source page does not say how the features were computed, so the meanings below are the usual reading of each name; check them against the paper before the slides.
+
+| Role | Variables |
+|---|---|
+| Group (7 cultivars) | `Class`: BERHI 65, DEGLET 98, DOKOL 204, IRAQI 72, ROTANA 166, SAFAVI 199 (198 after cleaning), SOGAY 94 |
+| Predictors, set P13 (13 continuous) | MINOR_AXIS, MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB, SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB |
+| Target of the regression (PCR) | MAJOR_AXIS |
+| Discrete variable (course requirement) | AREA |
+| Left out (19) | See the table below and `src/datefruit/config.py` |
+
+| Variable | Meaning (suggested reading) |
+|---|---|
+| AREA | Number of pixels inside the fruit outline (a count, so discrete). Not a predictor, because it is strongly tied to MAJOR_AXIS. |
+| MAJOR_AXIS | Length of the longer axis of the fruit outline, in pixels. The target of the PCR. |
+| MINOR_AXIS | Length of the shorter axis of the outline, in pixels. The only size variable among the predictors. |
+| MeanRR, MeanRG, MeanRB | Average of three colour measurements of the fruit image. What RR, RG and RB stand for is not stated on the source page. |
+| StdDevRR, StdDevRG, StdDevRB | Spread (standard deviation) of the same three colour measurements. |
+| SkewRR, SkewRG, SkewRB | Skewness (asymmetry) of the same three measurements. |
+| KurtosisRR, KurtosisRG, KurtosisRB | Kurtosis (heaviness of the tails) of the same three measurements. |
+| PERIMETER, EQDIASQ, CONVEX_AREA, SHAPEFACTOR_1, SHAPEFACTOR_2 | Left out: size-related, abs(r) 0.82 to 0.97 with MAJOR_AXIS, so they would leak the PCR target. |
+| ECCENTRICITY, ASPECT_RATIO, ROUNDNESS, COMPACTNESS, SOLIDITY, EXTENT, SHAPEFACTOR_3, SHAPEFACTOR_4 | Left out: other shape descriptors of the same outline (formulas not tested here). |
+| EntropyRR, EntropyRG, EntropyRB | Left out: very large variance inflation (91 to 317) and a scale from -1e8 to -1e11. |
+| ALLdaub4RR, ALLdaub4RG, ALLdaub4RB | Left out: correlation 1.0 with MeanRR, MeanRG, MeanRB (duplicates). |
 
 ## Working rules for everyone (suggested)
 

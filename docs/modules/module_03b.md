@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Petr (can be swapped) |
-| Suggested dates | Dec 12-15 |
+| Suggested dates | Dec 15-17 |
 | Notebook | `notebooks/module_03b_mean_vectors_manova.ipynb` |
 | Conclusion file | `docs/conclusions/module_03b_conclusion.md` |
 

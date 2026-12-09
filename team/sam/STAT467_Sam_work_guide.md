@@ -1,25 +1,51 @@
 # Sam: Assumptions, factor analysis and QDA
 
-Work guide, 09 Dec 2026. A suggestion, not a set of strict rules.
+Work guide, 12 Dec 2026. A suggestion, not a set of strict rules.
 
 Sam starts with the exploratory analysis and the assumption checks, because the tests and the MANOVA depend on them. After that come the factor analysis and the QDA, and at the end he assembles `main_analysis.ipynb`.
 
 > **Open items (not verified)**
-> (1) Date Fruit is a proposal; the group is registered on SkillCraft1 and the instructor or assistant has not approved Date Fruit. Fallback: SkillCraft1. (2) The guideline PDF says upload by Dec 18, 11:59 PM, no late submissions; an earlier README claimed Dec 25 by instructor email that we cannot find. The tables below show both dates. (3) The corresponding member is not named yet.
+> (1) Date Fruit is a proposal; the group is registered on SkillCraft1 and the instructor or assistant has not approved Date Fruit. Fallback: SkillCraft1. (2) The upload date is Dec 25 according to Petr; the guideline PDF says Dec 18, 11:59 PM and orals Dec 21 to 25, so confirm the date in writing and check the oral date. (3) The corresponding member is not named yet.
 
-| When (if upload is Dec 25) | If upload is Dec 18 | Your action |
-|---|---|---|
-| Now / 9-10 Dec | same | Pull the repository, run `uv sync`, read `docs/analysis_protocol.md`. Wait for Petr's module 01 (cleaned data). |
-| 10-12 Dec | 10-12 Dec | Module 02 (EDA): correlations, cultivar distributions, 4 to 6 research questions for the data slide. |
-| 11-13 Dec | 11-13 Dec | Module 03a (assumptions): normality, Mardia, Box's M, Levene. Send the Box's M result to Petr; module 03b waits for it. |
-| 13-16 Dec | 12-14 Dec | Module 04b (factor analysis). Use the component count from Liza's module 04a as a starting point. |
-| 15-17 Dec | 13-14 Dec | Module 05b (QDA). It calls `cv_classifier` from Liza's module 05a; ask her to push that function first. |
-| By 20 Dec | By 15-16 Dec | Assemble `main_analysis.ipynb` from the finished modules and run it top to bottom. |
-| Before the oral date | 19-20 Dec | Explain your modules to the group in about 2 minutes each; take part in the three timed rehearsals. |
+| When | Your action |
+|---|---|
+| Now / 12 Dec | Pull the repository, run `uv sync`, read `docs/analysis_protocol.md`. Wait for Petr's module 01 (cleaned data). |
+| 12-13 Dec | Module 02 (EDA): correlations, cultivar distributions, 4 to 6 research questions for the data slide. |
+| 13-14 Dec | Module 03a (assumptions): normality, Mardia, Box's M, Levene. Send the Box's M result to Petr; module 03b waits for it. |
+| 14-18 Dec | Module 04b (factor analysis). Use the component count from Liza's module 04a as a starting point. |
+| 15-19 Dec | Module 05b (QDA). It calls `cv_classifier` from Liza's module 05a; ask her to push that function first. |
+| By 21 Dec | Assemble `main_analysis.ipynb` from the finished modules and run it top to bottom. |
+| Before the oral date | Explain your modules to the group in about 2 minutes each; take part in the three timed rehearsals. |
 
 ## What depends on you
 
 Module 03a feeds 03b (Petr) and the assumption slide; module 04b uses the component count of 04a (Liza); module 05b uses Liza's `cv_classifier`. If you are blocked, say so in the group chat the same day and write it in `docs/work_log.md`.
+
+## The data, the predictors and the variables
+
+Date Fruit dataset (Koklu et al. 2021): 898 fruit images of 7 date varieties (cultivars), with 34 numeric attributes measured from the images and the label `Class`. No missing values, no duplicate rows. After removing one abnormal fruit (a SAFAVI with MINOR_AXIS 2.28 px) 897 rows remain. The source page does not say how the features were computed, so the meanings below are the usual reading of each name; check them against the paper before the slides.
+
+| Role | Variables |
+|---|---|
+| Group (7 cultivars) | `Class`: BERHI 65, DEGLET 98, DOKOL 204, IRAQI 72, ROTANA 166, SAFAVI 199 (198 after cleaning), SOGAY 94 |
+| Predictors, set P13 (13 continuous) | MINOR_AXIS, MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB, SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB |
+| Target of the regression (PCR) | MAJOR_AXIS |
+| Discrete variable (course requirement) | AREA |
+| Left out (19) | See the table below and `src/datefruit/config.py` |
+
+| Variable | Meaning (suggested reading) |
+|---|---|
+| AREA | Number of pixels inside the fruit outline (a count, so discrete). Not a predictor, because it is strongly tied to MAJOR_AXIS. |
+| MAJOR_AXIS | Length of the longer axis of the fruit outline, in pixels. The target of the PCR. |
+| MINOR_AXIS | Length of the shorter axis of the outline, in pixels. The only size variable among the predictors. |
+| MeanRR, MeanRG, MeanRB | Average of three colour measurements of the fruit image. What RR, RG and RB stand for is not stated on the source page. |
+| StdDevRR, StdDevRG, StdDevRB | Spread (standard deviation) of the same three colour measurements. |
+| SkewRR, SkewRG, SkewRB | Skewness (asymmetry) of the same three measurements. |
+| KurtosisRR, KurtosisRG, KurtosisRB | Kurtosis (heaviness of the tails) of the same three measurements. |
+| PERIMETER, EQDIASQ, CONVEX_AREA, SHAPEFACTOR_1, SHAPEFACTOR_2 | Left out: size-related, abs(r) 0.82 to 0.97 with MAJOR_AXIS, so they would leak the PCR target. |
+| ECCENTRICITY, ASPECT_RATIO, ROUNDNESS, COMPACTNESS, SOLIDITY, EXTENT, SHAPEFACTOR_3, SHAPEFACTOR_4 | Left out: other shape descriptors of the same outline (formulas not tested here). |
+| EntropyRR, EntropyRG, EntropyRB | Left out: very large variance inflation (91 to 317) and a scale from -1e8 to -1e11. |
+| ALLdaub4RR, ALLdaub4RG, ALLdaub4RB | Left out: correlation 1.0 with MeanRR, MeanRG, MeanRB (duplicates). |
 
 ## Working rules for everyone (suggested)
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Sam (can be swapped) |
-| Suggested dates | Dec 13-16 |
+| Suggested dates | Dec 14-18 |
 | Notebook | `notebooks/module_04b_factor_analysis.ipynb` |
 | Conclusion file | `docs/conclusions/module_04b_conclusion.md` |
 

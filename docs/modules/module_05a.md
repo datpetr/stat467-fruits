@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Suggested owner | Liza (can be swapped) |
-| Suggested dates | Dec 12-16 |
+| Suggested dates | Dec 13-17 |
 | Notebook | `notebooks/module_05a_lda.ipynb` |
 | Conclusion file | `docs/conclusions/module_05a_conclusion.md` |
 
