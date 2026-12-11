@@ -50,7 +50,7 @@ Open the brief for each of your modules: `docs/modules/module_02.md`, `docs/modu
 
 ## References and files
 
-- Repository: https://github.com/datpetr/stat467-skillcraft (check the name before sharing; the folder keeps its old name).
+- Repository: https://github.com/datpetr/stat467-fruits.
 - In the repository: `docs/analysis_protocol.md` (variables, decision rules, cheat sheet), `docs/modules/` (one brief per module), `docs/requirements_checklist.md`, `docs/modules/README.md` (owners and dates), `RECOMMENDATIONS.md`.
 - Course guideline: `docs/instructions/STAT467_Project_Guideline.pdf` (22.10.2026).
 - Data: Date Fruit dataset, https://muratkoklu.com/datasets/ ; Koklu M., Kursun R., Taspinar Y.S., Cinar I. (2021), Mathematical Problems in Engineering, article 4793293, https://doi.org/10.1155/2021/4793293 (check the reference before the final slide).

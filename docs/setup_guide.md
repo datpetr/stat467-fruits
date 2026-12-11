@@ -61,7 +61,7 @@ uv --version
 
 ```
 git clone <repository-url>
-cd stat467-skillcraft
+cd stat467-fruits
 uv sync
 ```
 
