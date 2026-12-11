@@ -7,6 +7,13 @@ No plotting, printing or file writing here.
 
 import numpy as np
 import pandas as pd
+from scipy.cluster.hierarchy import cophenet, linkage
+from scipy.spatial.distance import pdist
+from sklearn.cluster import AgglomerativeClustering, KMeans
+from sklearn.metrics import adjusted_rand_score, calinski_harabasz_score, davies_bouldin_score, silhouette_score
+from sklearn.mixture import GaussianMixture
+
+from datefruit import config
 
 # ---- Module 03a: assumptions ---------------------------------------------------------------------
 
@@ -123,19 +130,66 @@ def holdout_errors(df: pd.DataFrame, model: str) -> dict:
 # ---- Module 06: clustering --------------------------------------------------------------------------
 
 
-def kmeans_selection(df_z: pd.DataFrame, ks: range) -> pd.DataFrame:
-    """Silhouette, inertia, Calinski-Harabasz, ARI against Class for each k. Pilot: silhouette 0.441 at k = 2."""
-    raise NotImplementedError
+def cluster_labels(x: np.ndarray, method: str, k: int) -> np.ndarray:
+    """Cluster labels for method 'kmeans', 'ward' or 'gmm' (Gaussian mixture) with k groups."""
+    if method == "kmeans":
+        return KMeans(k, n_init=20, random_state=config.SEED).fit_predict(x)
+    if method == "ward":
+        return AgglomerativeClustering(k, linkage="ward").fit_predict(x)
+    return GaussianMixture(k, n_init=5, random_state=config.SEED).fit_predict(x)
+
+
+def kmeans_selection(df_z: pd.DataFrame, ks: range, method: str = "kmeans") -> pd.DataFrame:
+    """Quality of a clustering for each k. silhouette and calinski_harabasz: higher is better; davies_bouldin and
+    inertia (within-cluster sum of squares): lower is better. ari_class compares with the cultivars and is only
+    descriptive, never used to choose k. Pilot: k-means silhouette 0.441 at k = 2."""
+    x = df_z[config.PREDICTORS].to_numpy()
+    rows = []
+    for k in ks:
+        lab = cluster_labels(x, method, k)
+        centres = np.array([x[lab == g].mean(axis=0) for g in range(k)])
+        rows.append({"k": k, "silhouette": silhouette_score(x, lab), "calinski_harabasz": calinski_harabasz_score(x, lab),
+                     "davies_bouldin": davies_bouldin_score(x, lab), "inertia": ((x - centres[lab]) ** 2).sum(),
+                     "smallest_cluster": np.bincount(lab).min(),
+                     "ari_class": adjusted_rand_score(df_z[config.GROUP], lab)})
+    return pd.DataFrame(rows).set_index("k")
+
+
+def silhouette_without_groups(df_z: pd.DataFrame, ks: range, n_sim: int = 20) -> pd.DataFrame:
+    """Reality check: k-means silhouette on simulated data with the same means and correlations but only one group
+    (multivariate normal). Rows = simulations, columns = k."""
+    x = df_z[config.PREDICTORS].to_numpy()
+    rng = np.random.default_rng(config.SEED)
+    out = []
+    for _ in range(n_sim):
+        sim = rng.multivariate_normal(x.mean(axis=0), np.cov(x.T), len(x))
+        out.append({k: silhouette_score(sim, cluster_labels(sim, "kmeans", k)) for k in ks})
+    return pd.DataFrame(out)
 
 
 def ward_clustering(df_z: pd.DataFrame) -> dict:
-    """Linkage matrices and cophenetic correlations. Pilot: average 0.757, Ward 0.708, complete 0.629, single 0.447."""
-    raise NotImplementedError
+    """Hierarchical clustering of P13 with four linkage methods.
+    Keys: linkage (method -> linkage matrix), cophenetic (method -> correlation between the real distances
+    and the distances implied by the tree). Pilot: average 0.757, Ward 0.708, complete 0.629, single 0.447."""
+    x = df_z[config.PREDICTORS].to_numpy()
+    trees = {m: linkage(x, method=m) for m in ["single", "complete", "average", "ward"]}
+    distances = pdist(x)
+    return {"linkage": trees, "cophenetic": {m: cophenet(t, distances)[0] for m, t in trees.items()}}
 
 
-def cluster_stability(df_z: pd.DataFrame, k: int, n_rep: int = 50) -> float:
-    """Mean ARI between bootstrap refits. Pilot: 0.984 at k = 2."""
-    raise NotImplementedError
+def cluster_stability(df_z: pd.DataFrame, k: int, n_rep: int = 50) -> np.ndarray:
+    """Bootstrap stability of k-means. Each repeat refits on fruit resampled with replacement, assigns all fruit to the
+    new centres and compares with the original clusters (ARI, 1 = identical). Returns one ARI per repeat.
+    Pilot: mean 0.984, minimum 0.900 at k = 2."""
+    x = df_z[config.PREDICTORS].to_numpy()
+    reference = cluster_labels(x, "kmeans", k)
+    rng = np.random.default_rng(config.SEED)
+    scores = []
+    for _ in range(n_rep):
+        sample = x[rng.integers(0, len(x), len(x))]
+        model = KMeans(k, n_init=20, random_state=config.SEED).fit(sample)
+        scores.append(adjusted_rand_score(reference, model.predict(x)))
+    return np.array(scores)
 
 
 # ---- Module 07: CCA (bonus) -------------------------------------------------------------------------

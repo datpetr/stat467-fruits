@@ -76,6 +76,13 @@ Every figure and every table is followed by exactly three short lines:
 
 Define every technical term in one or two plain sentences (these are graded). Every number written anywhere must come from a notebook cell; no number from memory.
 
+### Charts and labels (all modules)
+
+- **Plain names.** A reader must understand a label without explanation: "Light fruit", "Dark fruit", "Safavi", "number of groups". Never "cluster 1", "cluster 2", "group 0", "class_3" or a bare variable code without saying what it is. If there are many groups, name each by its main cultivar and a plain property ("Mostly Safavi, brightness 52").
+- **One palette.** Import colours from `datefruit.plotting`; never type hex codes in a notebook. Light fruit = blue, dark fruit (very dark) = orange, medium dark = green (`GROUP_COLORS`). Cultivars use `CULTIVAR_COLORS`. **Different things get different main colours** (groups, methods, values of k, branches of a tree); do not grey some out to highlight the chosen one. For groups ordered by brightness use `plotting.by_brightness(k)`. `INK` is only for reference lines, `NEUTRAL` only for background or reference data, `HEATMAP` for heatmaps.
+- A colour keeps its meaning in every chart. Always add a legend or direct label, so colour is never the only clue.
+- Titles say what the chart shows; axes say what is measured, with units.
+
 ## 4. Finishing a module (definition of done)
 
 - [ ] Functions are in `src/datefruit/`; notebook runs top to bottom (`uv run jupyter nbconvert --to notebook --execute --inplace notebooks/<file>.ipynb`) with outputs saved.
@@ -152,7 +159,7 @@ Status as of 2026-12-09. The order follows the dependencies, so nobody waits for
 | 5 | 03b mean vectors and MANOVA | Petr | Needs the Box's M result of 03a. | waits for 03a |
 | 5 | 04b factor analysis | Sam | Needs the component count of 04a. | waits for 04a |
 | 5 | 05b QDA | Sam | Needs `cv_classifier` from 05a. | waits for 05a |
-| 6 | 06 clustering | Petr | Independent; uses `clean_z.csv`. | open |
+| 6 | 06 clustering | Petr | Independent; uses `clean_z.csv`. | done, awaiting review |
 | 7 | 07 CCA (bonus) | whoever is free | Only after the others have results. | not assigned |
 | 8 | Review, robustness reruns, explain-backs (Dec 20), freeze (Dec 21) | Petr | After the freeze no new analysis; the deck is built from the conclusion files. | open |
 | 9 | Deck, number trace, rehearsals, upload (Dec 22 to 24) | Liza, corresponding member | Deadline Dec 25. | open |

@@ -12,5 +12,5 @@ Evidence of equal contribution (the guideline asks for it). Suggested: fill in p
 | Module 04b | | | |
 | Module 05a | | | |
 | Module 05b | | | |
-| Module 06 | | | |
+| Module 06 | Petr | | |
 | Deck | | | |

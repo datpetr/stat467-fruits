@@ -17,4 +17,13 @@
 | 13 | References and data sources | on screen | - |
 | | Buffer | 0.75 | |
 
+## Key message per finished module
+
+- Slide 10, clustering (`figures/clustering_groups.png`): **two main groups, light and dark fruit; the dark fruit have two subtypes** (mostly Safavi; mostly Iraqi and Berhi). We say two, not three, because the subtype split is weaker and exists only inside the dark group.
+
+## Rules for every slide
+
+- Plain names on charts and in text ("Light fruit", "Dark fruit", cultivar names), never "cluster 1" or "group 0".
+- The same colours everywhere: blue = light fruit, orange = dark fruit (very dark), green = medium dark. Different things get different main colours; nothing is greyed out to highlight a choice.
+
 The guideline asks the group to present together and cover all slides; everyone speaks.

@@ -28,6 +28,11 @@ P13; `Class` used only afterwards for ARI.
 ## Compare
 k vs k; k-means vs Ward; clusters vs cultivars.
 
+## Result (2026-12-11)
+**Two main groups: light fruit (550) and dark fruit (347). The dark fruit have two subtypes:** very dark, mostly Safavi (211) and medium dark, mostly Iraqi and Berhi (136).
+
+We report two main groups, not three, because light against dark is better separated (silhouette 0.441 against 0.357), more stable (0.983 against 0.952), was found from all fruit, and asking for three groups on all fruit splits the light fruit instead and is unstable. Full reasoning: `docs/conclusions/module_06_conclusion.md`.
+
 ## Reference values (pilot run, Claude 2026-12-06)
 silhouette k-means 0.441 at k = 2 (Ward 0.418); bootstrap ARI 0.984 (min 0.900); ARI vs cultivar 0.262 at k = 2, never above 0.503; cophenetic average 0.757, Ward 0.708, complete 0.629, single 0.447; clusters: dark large fruit n = 347 vs light small n = 550.
 

@@ -4,3 +4,8 @@ module 01,1 fruit removed (aspect ratio 535.5 vs max 2.33); 897 rows,notebooks/m
 module 01,max abs skew 4.457 -> 0.303,notebooks/module_01_data_cleaning.ipynb section 4,
 module 01,LDA CV accuracy 0.925 (Yeo-Johnson) vs 0.912 (raw),notebooks/module_01_data_cleaning.ipynb section 4 compare_transforms,
 module 01,11 multivariate outliers beyond chi-square 0.999 (34.5),notebooks/module_01_data_cleaning.ipynb section 5,
+module 06,silhouette 0.441 at k = 2 (random data at most 0.346),notebooks/module_06_clustering.ipynb section 2,
+module 06,mean bootstrap ARI 0.983 at k = 2,notebooks/module_06_clustering.ipynb section 3,
+module 06,ARI against cultivar 0.262,notebooks/module_06_clustering.ipynb section 4,
+module 06,cluster sizes 550 light and 347 dark,notebooks/module_06_clustering.ipynb section 4,
+module 06,dark subtypes 211 (mostly Safavi) and 136 (mostly Iraqi and Berhi); silhouette 0.357 vs 0.271,notebooks/module_06_clustering.ipynb section 5,

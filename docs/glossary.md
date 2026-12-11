@@ -18,3 +18,6 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Canonical correlation | correlation between the best linear combinations of two sets of variables |
 | Leakage | a predictor that is calculated from the target, or is not available when predicting |
 | Bootstrap | resampling the data with replacement to see how much a result varies by chance |
+| k-means | splits the data into k groups, each fruit joining the nearest group centre |
+| Bootstrap stability | whether the same clusters appear when the data are resampled |
+| Main group and subtype | a main group is one of the two big clusters (light, dark fruit); a subtype is a weaker split inside one of them |
