@@ -57,7 +57,8 @@ One block per figure or table. Every number comes from your notebook.
 
 ## Limitations
 - The best k (2) differs from the 7 cultivars; the labels are not the only structure.
-- Results depend on the scaling and on the variable set.
+- Results depend on the scaling and on the variable set: 12 of 13 variables are colour (colour alone reproduces the 2 clusters, ARI 0.96; width alone does not, 0.05).
+- The preprocessing was compared using `Class`, so the pipeline is not fully unsupervised.
 - A low agreement with `Class` does not mean the clusters are wrong.
 
 ## References

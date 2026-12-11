@@ -50,7 +50,8 @@ One block per figure or table. Every number comes from your notebook.
 
 ## Limitations
 - Maximum likelihood assumes multivariate normality, which fails here.
-- A fourth factor gave a Heywood case in the pilot.
+- With four factors one uniqueness is close to zero (near the boundary, not negative).
+- KMO and Bartlett show the data suit factor analysis, not that the model is right.
 - Naming the factors is an interpretation, not a test result.
 
 ## References

@@ -1,6 +1,6 @@
 # Module 01 conclusion: Data cleaning
 
-Owner: Petr. Status: done, awaiting review (notebook `notebooks/module_01_data_cleaning.ipynb`, run 2026-12-09). Open: D06 (predictor set).
+Owner: Petr. Status: done, awaiting review (notebook `notebooks/module_01_data_cleaning.ipynb`, run 2026-12-11). Open: D06 (add SOLIDITY and EXTENT or not).
 
 ## Objective
 Produce one trusted cleaned file that every other module can read.
@@ -33,16 +33,16 @@ Every number comes from the module 01 notebook.
 **Conclusion:** the whole object is wrong (not one cell), most likely a segmentation artifact, so the row is removed instead of imputed (D04); 897 rows remain; logged in `data/processed/cleaning_log.csv`. Other modules rerun key results with it kept.
 
 ### Variables kept and dropped, with the reason (`config.DROPPED`)
-**Observation:** ALLdaub4 columns duplicate the Mean columns; Entropy columns are almost fully explained by other colour variables; five shape variables are tied to `MAJOR_AXIS`; eight shape variables are exact functions of AREA, PERIMETER, MAJOR_AXIS and MINOR_AXIS.
+**Observation:** ALLdaub4 columns are rescaled copies of the Mean columns; Entropy columns are almost fully explained by other colour variables; nine shape variables are exact functions of AREA, PERIMETER, MAJOR_AXIS and MINOR_AXIS, and six of them use the PCR target `MAJOR_AXIS`.
 
-**Statistical evidence:** correlation with the ALLdaub4 copy 1.0; VIF of EntropyRR/RG/RB 257.5 / 316.6 / 90.0 (pilot 259.6 / 316.9 / 90.8, different variable set); |r| with MAJOR_AXIS: PERIMETER 0.965, SHAPEFACTOR_2 0.961, EQDIASQ 0.920, CONVEX_AREA 0.906, SHAPEFACTOR_1 0.823; formula check r = 1.00 (SHAPEFACTOR_1 0.999, SHAPEFACTOR_2 0.998).
+**Statistical evidence:** ALLdaub4 / Mean ratio 0.4998 to 0.5001, correlation 1.0; VIF of EntropyRR/RG/RB 257.5 / 316.6 / 90.0 (pilot 259.6 / 316.9 / 90.8, different variable set); formula check r = 1.00 (SHAPEFACTOR_1 0.999, SHAPEFACTOR_2 0.998); |r| with MAJOR_AXIS: PERIMETER 0.965, SHAPEFACTOR_2 0.961, EQDIASQ 0.920, CONVEX_AREA 0.906, SHAPEFACTOR_1 0.823, SHAPEFACTOR_4 0.034.
 
-**Conclusion:** the reasons hold (D03). No variable is dropped for being unrelated to `Class`, because selecting on the labels would bias tests and classifiers. SOLIDITY, EXTENT and SHAPEFACTOR_4 (|r| with MAJOR_AXIS 0.15, 0.29, 0.03) are not derivable from the other shape variables and could be added; P13 has one size variable against 12 colour variables. Open for the group (D06).
+**Conclusion:** P13 stays (D03, D11). SHAPEFACTOR_1, SHAPEFACTOR_3, SHAPEFACTOR_4, ASPECT_RATIO, ECCENTRICITY and COMPACTNESS are leakage because they are calculated from `MAJOR_AXIS`; a low correlation does not make them safe. PERIMETER, CONVEX_AREA, EQDIASQ and SHAPEFACTOR_2 are legitimate predictors left out by choice: we predict length from width and colour. No variable is dropped for being unrelated to `Class`.
 
 ### Transform comparison, distributions and spread (`figures/dist_before_after.png`)
 **Observation:** z-score and median/IQR leave the shape unchanged; Yeo-Johnson removes the heavy right tails of the Skew and Kurtosis variables; quantile-to-normal creates extreme values. The remaining non-normality is two-peaked size and mean variables (cultivar mixture) and unequal spread between cultivars.
 
-**Statistical evidence:** max |skew| 4.457 (raw, z, median/IQR), 0.303 (Yeo-Johnson), 0.000 (quantile); extreme cells 486 / 486 / 486 / 0 / 26; LDA CV accuracy 0.912 / 0.912 / 0.912 / 0.926 / 0.894; k-means ARI with `Class` 0.528 raw, 0.457 z, 0.256 median/IQR, 0.493 Yeo-Johnson; |skew| smaller for 12 of 13 variables; KurtosisRB excess kurtosis 43.95 to -0.82; max |z| 3.84; within-class SD ratio up to 2.8 (MeanRR) and 2.7 (MeanRG); tail rule flags 0 variables.
+**Statistical evidence:** max |skew| 4.457 (raw, z, median/IQR), 0.303 (Yeo-Johnson), 0.015 (quantile); extreme cells 486 / 486 / 486 / 0 / 27; LDA CV accuracy (transform refitted in each fold) 0.912 / 0.912 / 0.912 / 0.925 / 0.889; k-means ARI with `Class` 0.528 raw, 0.457 z, 0.256 median/IQR, 0.493 Yeo-Johnson; |skew| smaller for 12 of 13 variables; KurtosisRB excess kurtosis 43.95 to -0.82; max |z| 3.84; within-class SD ratio up to 2.8 (MeanRR) and 2.7 (MeanRG); tail rule flags 0 variables.
 
 **Conclusion:** the transform matters, the scaler does not for scale-invariant methods; Yeo-Johnson then z-score is kept, no second transform is needed. The Kurtosis exponents (about -1.1 to -1.8) are hard to interpret, so profiles use `clean_raw.csv`.
 
@@ -54,7 +54,7 @@ Every number comes from the module 01 notebook.
 **Conclusion:** the 11 are kept and listed in `data/processed/flagged_outliers.csv` so every module drops the same fruit in its robustness rerun; the near-singular matrix is the reason for PCA, PCR and factor analysis.
 
 ## Module conclusion
-The raw file is complete (898 x 35, no missing values, no duplicates) but sorted by class. One thin object (2.28 px wide, aspect ratio 535.5) is a measurement artifact and was removed, leaving 897 rows. The 19 variables kept out of P13 are excluded for structural reasons, not for their relation to `Class`. Yeo-Johnson plus z-score cuts the largest |skew| from 4.457 to 0.303 and gives the best LDA accuracy (0.926) of five options; the remaining issues are two-peaked variables and unequal spread between cultivars. Eleven multivariate outliers are kept and flagged. Four files are written in `data/processed/`.
+The raw file is complete (898 x 35, no missing values, no duplicates) but sorted by class. One thin object (2.28 px wide, aspect ratio 535.5) is a measurement artifact and was removed, leaving 897 rows. The 19 variables kept out of P13 are redundant, calculated from the PCR target, or left out by choice; none because of their relation to `Class`. Yeo-Johnson plus z-score cuts the largest |skew| from 4.457 to 0.303 and gives the best LDA accuracy (0.925) of five options; the remaining issues are two-peaked variables and unequal spread between cultivars. Eleven multivariate outliers are kept and flagged. Four files are written in `data/processed/`.
 
 ## Assumptions checked and what was done when they failed
 Heavy tails and skew: Yeo-Johnson. Normality itself is tested in module 03a. Unequal spread between cultivars is handled in 03a and 03b.
@@ -63,10 +63,12 @@ Heavy tails and skew: Yeo-Johnson. Normality itself is tested in module 03a. Une
 Cleaning itself: the abnormal fruit is documented, not imputed. The effect of keeping it and of dropping the 11 flagged fruit is checked in each module that uses the data (notably 04a PCR).
 
 ## Limitations
-- The transform is fitted on all rows, so tests that use cross-validation carry a small leakage; the PCR module refits it inside each fold.
-- SOLIDITY, EXTENT, SHAPEFACTOR_4 and CONVEX_AREA were not derivable from the other variables; the first three were left out without a decision by the group (D06).
+- `clean_z.csv` is transformed using all rows, so it must not be used for cross-validation: PCR, LDA and QDA start from `clean_raw.csv` and fit the transform inside each training fold.
+- The preprocessing was compared using `Class` (LDA accuracy, k-means agreement), so it is not fully label-free.
+- The data have no tree or batch identifier, so independence of fruit is assumed and cannot be checked.
+- SOLIDITY and EXTENT cannot be derived from the other variables and were left out without a decision by the group (D06).
 - Lengths are in pixels, not in physical units.
-- The raw file has no id column; a fruit is identified by its 0-based row position in `data/raw/dates.csv` (`raw_row`).
+- The raw file has no id column; a fruit is identified by its 0-based row position in `data/raw/dates.csv`, stored as `raw_row` in the cleaned files.
 
 ## References
 - Yeo, I.-K., Johnson, R. A. (2000). A new family of power transformations to improve normality or symmetry. Biometrika 87(4), 954-959.

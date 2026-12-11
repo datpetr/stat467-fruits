@@ -18,8 +18,8 @@ P13.
 
 ## Suggested steps
 1. Bartlett test and KMO with MSA per variable; drop variables with MSA < 0.5 if any.
-2. Number of factors: Kaiser, parallel analysis, fit; four factors hit a Heywood case in the pilot.
-3. Maximum likelihood with varimax and promax; communalities; factor correlations.
+2. Number of factors: decide independently of the PCA count, using residual correlations (RMSR) and interpretability; show parallel analysis too (for PCA it says 2, the factor version says 7 or more, so it does not settle it).
+3. Maximum likelihood with varimax and promax, compared with minres or principal-axis factoring; communalities; factor correlations. Do not lean on the ML fit test (it assumes normality).
 4. Name the factors; list weak variables.
 
 ## Output
@@ -29,7 +29,7 @@ loading tables, `figures/factor_loadings.png`, conclusion file.
 varimax vs promax; 2 vs 3 vs 4 factors.
 
 ## Reference values (pilot run, Claude 2026-12-06)
-KMO 0.855 (MINOR_AXIS lowest 0.60); Bartlett chi2 18,610, df 78; 3 factors cumulative 0.804; promax F1 colour level, F2 colour spread, F3 mixed; factor correlations 0.58 / -0.66 / -0.49; MINOR_AXIS communality 0.26.
+KMO 0.855 (MINOR_AXIS lowest 0.60); Bartlett chi2 18,610, df 78; RMSR for 3 factors 0.037 (ML), 0.030 (minres); 3 factors cumulative 0.804; promax F1 colour level, F2 colour spread, F3 mixed; factor correlations 0.58 / -0.66 / -0.49; MINOR_AXIS communality 0.26.
 
 These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
 

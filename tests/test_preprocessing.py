@@ -12,12 +12,13 @@ def test_drop_abnormal_removes_one_fruit_and_logs_it():
     assert log.loc[0, "raw_row"] == 615 and 615 not in clean.index
 
 
-def test_built_files_have_expected_shape_and_no_id_column():
+def test_built_files_have_expected_shape_and_raw_row():
     pp.build_clean_datasets()
     raw, z = pd.read_csv(config.CLEAN_RAW), pd.read_csv(config.CLEAN_Z)
-    assert raw.shape == (897, 16) and z.shape == (897, 14)
-    assert list(z.columns) == config.PREDICTORS + [config.GROUP]
-    assert not {"raw_row", "row_id"} & (set(raw.columns) | set(z.columns))
+    assert raw.shape == (897, 17) and z.shape == (897, 15)
+    assert list(z.columns) == ["raw_row"] + config.PREDICTORS + [config.GROUP]
+    clean, _ = pp.drop_abnormal(pp.load_raw())
+    assert list(raw["raw_row"]) == list(clean.index) == list(z["raw_row"])
 
 
 def test_z_columns_are_standardized_and_not_heavy_tailed():
@@ -26,16 +27,15 @@ def test_z_columns_are_standardized_and_not_heavy_tailed():
     assert not pp.tail_check(z)["flagged"].any()
 
 
-def test_drop_flagged_removes_the_listed_fruit():
+def test_drop_flagged_removes_the_listed_fruit_in_any_row_order():
     pp.build_clean_datasets()
-    z, flagged = pd.read_csv(config.CLEAN_Z), pd.read_csv(config.FLAGGED_OUTLIERS)
-    out = pp.drop_flagged(z)
-    assert len(out) == 886
-    raw = pp.load_raw()  # the mapping must hit the same fruit: compare class and one value with the raw file
-    clean, _ = pp.drop_abnormal(raw)
-    pos = [clean.index.get_loc(r) for r in flagged["raw_row"]]
-    assert list(z.loc[pos, config.GROUP]) == list(flagged[config.GROUP])
-    assert set(z.index) - set(out.index) == set(pos)
+    z, flagged = pd.read_csv(config.CLEAN_Z), set(pd.read_csv(config.FLAGGED_OUTLIERS)["raw_row"])
+    for frame in (z, z.sample(frac=1, random_state=config.SEED).reset_index(drop=True), z.sort_values("MINOR_AXIS")):
+        out = pp.drop_flagged(frame)
+        assert len(out) == 886
+        assert set(frame["raw_row"]) - set(out["raw_row"]) == flagged
+    subset = z[z[config.GROUP] != "BERHI"]
+    assert set(subset["raw_row"]) - set(pp.drop_flagged(subset)["raw_row"]) == flagged
 
 
 def test_flagged_outliers_are_raw_rows_of_the_data():

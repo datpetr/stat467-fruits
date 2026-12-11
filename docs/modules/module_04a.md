@@ -20,7 +20,7 @@ PCA on P13. PCR: predictors P13, target `MAJOR_AXIS` (px).
 1. Eigenvalues of the correlation matrix, scree plot, Kaiser rule, parallel analysis, cumulative variance.
 2. Loadings of the first three components; name them.
 3. VIF table.
-4. PCR with 5-fold CV stratified by cultivar, k = 1 to 13, transform and PCA refitted inside each training fold; compare with OLS and with MINOR_AXIS alone; 70/30 holdout check.
+4. PCR with 5-fold CV stratified by cultivar, k = 1 to 13, transform and PCA refitted inside each training fold. Compare with OLS **on the same transformed predictors** (identical to PCR with all 13), OLS on raw predictors, and MINOR_AXIS alone. Choose k inside the training folds (nested CV). If k = 13, say there is no dimension reduction.
 
 ## Output
 `figures/pca_and_pcr.png`, loadings table, PCR table, conclusion file.
@@ -29,7 +29,7 @@ PCA on P13. PCR: predictors P13, target `MAJOR_AXIS` (px).
 k components vs all 13; PCR vs OLS vs MINOR_AXIS alone vs mean baseline.
 
 ## Reference values (pilot run, Claude 2026-12-06)
-eigenvalues 8.474, 1.717, 1.087 (65.2 / 78.4 / 86.8 percent); Kaiser keeps 3, parallel analysis keeps 2; PCR CV RMSE 64.62 px, R2 0.796 at k = 13; holdout RMSE 61.03; OLS 67.29; MINOR_AXIS alone 95.05.
+eigenvalues 8.474, 1.717, 1.087 (65.2 / 78.4 / 86.8 percent); Kaiser keeps 3, parallel analysis keeps 2; CV RMSE: PCR k = 3 95.0 px, PCR k = 13 = OLS on transformed 64.6, OLS on raw 67.3, MINOR_AXIS alone 95.0. The gain over raw OLS comes from the transform, not from PCA.
 
 These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
 

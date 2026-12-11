@@ -10,13 +10,14 @@ One sentence for each technical term used below.
 - Hotelling's T2: the multivariate version of the t-test for a mean vector.
 - Simultaneous confidence interval: an interval for each variable that holds for all of them together.
 - Wilks lambda, Pillai trace, Hotelling-Lawley, Roy root: four MANOVA statistics; Pillai is the least sensitive to unequal covariances.
-- Permutation test: a p-value from reshuffling the group labels.
+- Bootstrap: resampling the data with replacement to see how much a statistic varies by chance.
+- Separate-covariance test: compares means while letting each group have its own spread.
 - Eta squared: the share of a variable's variance explained by the cultivar.
 
 ## Results
 One block per figure or table. Every number comes from your notebook.
 
-### One-sample T2: random half against the other half, and a shifted-mean check
+### Mean vector of one cultivar (DOKOL): what the data say
 **Observation:** 
 
 **Statistical evidence:** 
@@ -30,7 +31,7 @@ One block per figure or table. Every number comes from your notebook.
 
 **Conclusion:** 
 
-### Two-sample T2: DOKOL against SAFAVI with a permutation p-value
+### Two cultivars: DOKOL against SAFAVI, separate-covariance T2 with bootstrap
 **Observation:** 
 
 **Statistical evidence:** 
@@ -44,14 +45,14 @@ One block per figure or table. Every number comes from your notebook.
 
 **Conclusion:** 
 
-### Permutation test of Pillai's trace
+### Separate-covariance Wald statistic for 7 cultivars, with bootstrap
 **Observation:** 
 
 **Statistical evidence:** 
 
 **Conclusion:** 
 
-### ANOVA with Bonferroni and eta squared per variable
+### Welch ANOVA with Holm correction and eta squared per variable
 **Observation:** 
 
 **Statistical evidence:** 
@@ -62,7 +63,8 @@ One block per figure or table. Every number comes from your notebook.
 (Summary: three to five sentences. Every number comes from the results above.)
 
 ## Limitations
-- Covariance matrices differ between cultivars, so Pillai's trace and a bootstrap check are preferred.
+- Covariance matrices differ between cultivars, so classical p-values are approximate and are backed by a separate-covariance bootstrap.
+- No tree or batch identifier: independence of fruit is assumed.
 - A tiny p-value with n = 897 says little about size; use eta squared and the mean differences in pixels.
 - The fruit are not a random sample of all date fruit; the result describes this dataset.
 

@@ -48,7 +48,7 @@ One block per figure or table. Every number comes from your notebook.
 
 ## Limitations
 - Both sets come from the same pixels, so a high first correlation is expected and is not independent evidence.
-- Multivariate normality fails; the held-out check supports the tests.
+- Multivariate normality fails, so the Wilks p-values are approximate. The permutation test covers the first correlation only.
 - At most 6 canonical pairs exist.
 
 ## References

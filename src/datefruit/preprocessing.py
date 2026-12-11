@@ -2,7 +2,7 @@
 
 Row identity: the raw file has no id column and stays untouched, so a fruit is identified by its
 0-based row position in data/raw/dates.csv, called `raw_row` in the log files.
-The cleaned files have no id column and keep the raw order (the raw file is sorted by class).
+The cleaned files carry it in a `raw_row` column, so rows can be sorted or filtered safely (the raw file is sorted by class).
 """
 
 import numpy as np
@@ -12,6 +12,7 @@ from sklearn.cluster import KMeans
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.metrics import adjusted_rand_score
 from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PowerTransformer, QuantileTransformer, RobustScaler, StandardScaler
 
 from datefruit import config
@@ -65,45 +66,44 @@ def flag_outliers(z: pd.DataFrame, alpha: float = 0.001) -> pd.DataFrame:
 
 
 def drop_flagged(df: pd.DataFrame) -> pd.DataFrame:
-    """Robustness helper: remove the fruit listed in flagged_outliers.csv from a dataframe read from clean_raw.csv or
-    clean_z.csv (same row order). Maps raw_row to the cleaned position by subtracting the rows removed before it.
-    Expected: 897 rows in, 886 out."""
-    flagged = pd.read_csv(config.FLAGGED_OUTLIERS)["raw_row"].to_numpy()
-    removed = np.sort(pd.read_csv(config.CLEANING_LOG)["raw_row"].to_numpy())
-    positions = flagged - np.searchsorted(removed, flagged)
-    return df.drop(df.index[positions])
+    """Robustness helper: remove the fruit listed in flagged_outliers.csv, matched by the raw_row column, so row order
+    and earlier filtering do not matter. Expected: 897 rows in, 886 out."""
+    flagged = pd.read_csv(config.FLAGGED_OUTLIERS)["raw_row"]
+    return df[~df["raw_row"].isin(flagged)]
 
 
 def compare_transforms(df: pd.DataFrame, cols: list[str], group: str) -> pd.DataFrame:
     """Raw, z-score, median/IQR, Yeo-Johnson + z, quantile-to-normal: shape, extreme cells, k-means ARI, LDA CV accuracy.
-    Expected: z and median/IQR keep the raw shape; Yeo-Johnson has the smallest skew and the best LDA accuracy."""
+    Expected: z and median/IQR keep the raw shape; Yeo-Johnson has the smallest skew and the best LDA accuracy.
+    The LDA accuracy refits the transform inside each training fold; the shape and k-means columns use all rows."""
     x, y = df[cols], df[group]
     options = {"raw": None, "z-score": StandardScaler(), "median/IQR": RobustScaler(),
                "Yeo-Johnson + z": PowerTransformer("yeo-johnson"),
-               "quantile to normal": QuantileTransformer(output_distribution="normal", n_quantiles=len(df), random_state=config.SEED)}
+               "quantile to normal": QuantileTransformer(output_distribution="normal", n_quantiles=len(df) * 4 // 5, random_state=config.SEED)}
     cv = StratifiedKFold(5, shuffle=True, random_state=config.SEED)
     rows = []
     for name, scaler in options.items():
         a = x.to_numpy() if scaler is None else scaler.fit_transform(x)
         med, mad = np.median(a, axis=0), stats.median_abs_deviation(a, axis=0, scale="normal")
         km = KMeans(y.nunique(), n_init=10, random_state=config.SEED).fit(a)
+        model = LinearDiscriminantAnalysis() if scaler is None else make_pipeline(scaler, LinearDiscriminantAnalysis())
         rows.append({"option": name, "max_abs_skew": pd.DataFrame(a).skew().abs().max(),
                      "mean_abs_excess_kurtosis": pd.DataFrame(a).kurt().abs().mean(),
                      "extreme_cells": int((np.abs((a - med) / mad) > 3.5).sum()),
                      "kmeans_ARI": adjusted_rand_score(y, km.labels_),
-                     "LDA_cv_accuracy": cross_val_score(LinearDiscriminantAnalysis(), a, y, cv=cv).mean()})
+                     "LDA_cv_accuracy": cross_val_score(model, x, y, cv=cv).mean()})
     return pd.DataFrame(rows).set_index("option").round(3)
 
 
 def shape_formula_check(df: pd.DataFrame) -> pd.Series:
     """Correlation of each shape variable with its formula from AREA, PERIMETER, MAJOR_AXIS, MINOR_AXIS.
-    A value near 1 means the variable adds no information. Expected: 1.0 for the eight tested; SOLIDITY, EXTENT,
-    SHAPEFACTOR_4, CONVEX_AREA cannot be derived from those four."""
+    A value near 1 means the variable adds no information. Expected: 1.0 for the nine tested; SOLIDITY, EXTENT
+    and CONVEX_AREA cannot be derived from those four."""
     a, p, big, small = df["AREA"], df["PERIMETER"], df["MAJOR_AXIS"], df["MINOR_AXIS"]
     formulas = {"ASPECT_RATIO": big / small, "ECCENTRICITY": np.sqrt(1 - (small / big) ** 2),
                 "COMPACTNESS": np.sqrt(4 * a / np.pi) / big, "ROUNDNESS": 4 * np.pi * a / p**2,
                 "SHAPEFACTOR_1": big / a, "SHAPEFACTOR_2": small / a, "SHAPEFACTOR_3": a / ((big / 2) ** 2 * np.pi),
-                "EQDIASQ": np.sqrt(4 * a / np.pi)}
+                "SHAPEFACTOR_4": 4 * a / (np.pi * big * small), "EQDIASQ": np.sqrt(4 * a / np.pi)}
     return pd.Series({k: df[k].corr(v) for k, v in formulas.items()})
 
 
@@ -114,6 +114,6 @@ def build_clean_datasets() -> None:
     z = yeo_johnson_standardize(clean, config.PREDICTORS)
     flag_outliers(z).merge(clean[[config.GROUP]], left_on="raw_row", right_index=True).to_csv(config.FLAGGED_OUTLIERS, index=False)
     keep = config.PREDICTORS + [config.PCR_TARGET, config.DISCRETE, config.GROUP]
-    clean[keep].to_csv(config.CLEAN_RAW, index=False)
-    z.assign(**{config.GROUP: clean[config.GROUP]}).to_csv(config.CLEAN_Z, index=False)
+    clean[keep].rename_axis("raw_row").to_csv(config.CLEAN_RAW)
+    z.assign(**{config.GROUP: clean[config.GROUP]}).rename_axis("raw_row").to_csv(config.CLEAN_Z)
     log.to_csv(config.CLEANING_LOG, index=False)

@@ -17,7 +17,7 @@ How are the mean and spread of the colour channels related to their skewness and
 Set A: MeanRR, MeanRG, MeanRB, StdDevRR, StdDevRG, StdDevRB. Set B: SkewRR, SkewRG, SkewRB, KurtosisRR, KurtosisRG, KurtosisRB.
 
 ## Suggested steps
-1. CCA by SVD; sequential Wilks tests; confirm with a held-out or permutation check.
+1. CCA by SVD; sequential Wilks tests labelled approximate (they assume normality); permutation test for the first correlation and bootstrap intervals. A held-out check shows generalization, not significance.
 2. Canonical loadings; note that both sets come from the same pixels, so a high first correlation is expected.
 
 ## Output

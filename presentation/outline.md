@@ -13,7 +13,7 @@
 | 9 | LDA and QDA | 1.5 | Liza |
 | 10 | Clustering | 1 | Petr |
 | 11 | CCA (if done) | 0.5 | whoever owns it |
-| 12 | Main conclusions | 1.5 | Petr |
+| 12 | Main conclusions | 1 | Petr |
 | 13 | References and data sources | on screen | - |
 | | Buffer | 0.75 | |
 

@@ -28,7 +28,7 @@ def box_m(groups: list[np.ndarray]) -> dict:
 
 
 def levene_by_variable(df: pd.DataFrame, cols: list[str], group: str) -> pd.DataFrame:
-    """Median-centred Levene test per variable. Pilot: 13 of 13 reject raw, 11 of 13 transformed."""
+    """Median-centred Levene test per variable. Expected: 13 of 13 reject raw, 12 of 13 transformed."""
     raise NotImplementedError
 
 
@@ -36,12 +36,14 @@ def levene_by_variable(df: pd.DataFrame, cols: list[str], group: str) -> pd.Data
 
 
 def hotelling_one_sample(x: np.ndarray, mu0: np.ndarray) -> dict:
-    """T2, F, p. Pilot: mean of a random half vs the other half (n = 449): T2 = 2.23, p = 0.529."""
+    """T2, F, p. mu0 must be a fixed reference, never a mean estimated from data (that rejects far too often).
+    Module 03b reports simultaneous_ci instead."""
     raise NotImplementedError
 
 
 def hotelling_two_sample(x: np.ndarray, y: np.ndarray) -> dict:
-    """Two-sample T2 with permutation p. Pilot DOKOL (204) vs SAFAVI (198): T2 about 7,755, F about 578.7."""
+    """Separate-covariance T2 with null-centred bootstrap p (permutation is invalid when covariances differ).
+    DOKOL (204) vs SAFAVI (198): about 7,793 (pooled T2 about 7,755)."""
     raise NotImplementedError
 
 
@@ -56,13 +58,14 @@ def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
     raise NotImplementedError
 
 
-def permutation_pillai(df_z: pd.DataFrame, n_perm: int = 2000) -> dict:
-    """Permutation test of Pillai's trace. Pilot: observed 2.959, largest permuted value 0.131."""
+def bootstrap_wald(df_z: pd.DataFrame, n_boot: int = 2000) -> dict:
+    """Separate-covariance Wald statistic for the 7 cultivars; p from a bootstrap with every group shifted to a
+    common mean. Expected: about 31,096, bootstrap 95% cutoff about 124."""
     raise NotImplementedError
 
 
 def anova_eta2(df_z: pd.DataFrame) -> pd.DataFrame:
-    """Univariate ANOVA per variable: F, p, eta2. Pilot: MINOR_AXIS 0.888, MeanRR 0.772, KurtosisRG 0.757, StdDevRG 0.406."""
+    """Welch ANOVA per variable (Holm-adjusted p) and eta2. Expected eta2: MINOR_AXIS 0.888, MeanRR 0.772, KurtosisRG 0.757, StdDevRG 0.406."""
     raise NotImplementedError
 
 
@@ -86,7 +89,7 @@ def vif_table(df: pd.DataFrame) -> pd.DataFrame:
 
 def pcr_cv(df: pd.DataFrame, y: pd.Series, max_k: int = 13) -> pd.DataFrame:
     """5-fold CV (stratified by cultivar) RMSE and R2 for k = 1..max_k; transform and PCA refitted in each training fold.
-    Pilot: k = 13 gives RMSE 64.62 px, R2 0.796; OLS 67.29; MINOR_AXIS alone 95.05."""
+    k = 13 equals OLS on the transformed predictors (RMSE about 64.6 px); OLS on raw 67.3; MINOR_AXIS alone 95.0."""
     raise NotImplementedError
 
 
@@ -107,8 +110,8 @@ def fit_factor_model(df_z: pd.DataFrame, n_factors: int, rotation: str) -> dict:
 
 
 def cv_classifier(df: pd.DataFrame, model: str, priors: str = "proportional") -> dict:
-    """Repeated 5-fold stratified CV. model 'lda' or 'qda'. Keys: cv_acc, cv_sd, confusion, per-class sensitivity.
-    Pilot: LDA 0.925 (SD 0.016), QDA 0.919, majority-class baseline 0.227."""
+    """Repeated 5-fold stratified CV on raw predictors, transform fitted inside each fold. model 'lda' or 'qda'. Keys: cv_acc, cv_sd, confusion, per-class sensitivity.
+    Expected: LDA and QDA about 0.92, majority-class baseline 0.227."""
     raise NotImplementedError
 
 

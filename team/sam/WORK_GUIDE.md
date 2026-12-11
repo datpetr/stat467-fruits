@@ -12,7 +12,7 @@ Sam starts with the exploratory analysis and the assumption checks, because the 
 | Now / 9-10 Dec | same | Pull the repository, run `uv sync`, read `docs/analysis_protocol.md`. Wait for Petr's module 01 (cleaned data). |
 | 10-12 Dec | 10-12 Dec | Module 02 (EDA): correlations, cultivar distributions, 4 to 6 research questions for the data slide. |
 | 11-13 Dec | 11-13 Dec | Module 03a (assumptions): normality, Mardia, Box's M, Levene. Send the Box's M result to Petr; module 03b waits for it. |
-| 13-16 Dec | 12-14 Dec | Module 04b (factor analysis). Use the component count from Liza's module 04a as a starting point. |
+| 13-16 Dec | 12-14 Dec | Module 04b (factor analysis). Choose the number of factors independently (residuals, interpretability); Liza's component count from 04a is only for comparison. |
 | 15-17 Dec | 13-14 Dec | Module 05b (QDA). It calls `cv_classifier` from Liza's module 05a; ask her to push that function first. |
 | By 20 Dec | By 15-16 Dec | Assemble `main_analysis.ipynb` from the finished modules and run it top to bottom. |
 | Before the oral date | 19-20 Dec | Explain your modules to the group in about 2 minutes each; take part in the three timed rehearsals. |

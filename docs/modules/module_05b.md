@@ -11,7 +11,7 @@
 Does allowing different covariance matrices improve the classification?
 
 ## Input
-`clean_z.csv`; `cv_classifier` from 05a.
+`clean_raw.csv` with the transform inside each fold; `cv_classifier` from 05a (same folds).
 
 ## Variables
 Predictors P13; target `Class`.
@@ -28,7 +28,7 @@ comparison table, conclusion file.
 LDA vs QDA.
 
 ## Reference values (pilot run, Claude 2026-12-06)
-QDA CV accuracy 0.919 vs LDA 0.925; APER 0.032, AER 0.085.
+QDA and LDA CV accuracy both about 0.92; their difference (0.2 points, 95% CI about -1.8 to 1.4) is not significant, so do not call either better. Any tuning of the regularization belongs inside the training folds.
 
 These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
 

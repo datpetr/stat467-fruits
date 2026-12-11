@@ -11,7 +11,7 @@
 How accurately can the cultivar be classified from size and colour?
 
 ## Input
-`clean_z.csv`.
+`clean_raw.csv`. The transform is fitted inside each training fold: `make_pipeline(PowerTransformer(), LinearDiscriminantAnalysis())`. Not `clean_z.csv`, which was transformed using all rows.
 
 ## Variables
 Predictors P13; target `Class` (7).
@@ -28,7 +28,7 @@ Predictors P13; target `Class` (7).
 LDA vs majority-class baseline; training vs test error.
 
 ## Reference values (pilot run, Claude 2026-12-06)
-baseline 0.227; LDA CV accuracy 0.925 (SD 0.016); APER 0.059, AER 0.089; most errors DEGLET with DOKOL (15) and SOGAY (16), SOGAY with DEGLET (11).
+baseline 0.227; LDA CV accuracy about 0.92 with the transform inside each fold; most errors DEGLET with DOKOL and SOGAY, SOGAY with DEGLET.
 
 These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
 

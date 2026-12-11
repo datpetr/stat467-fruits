@@ -17,10 +17,10 @@ Do the data meet the assumptions behind T2 and MANOVA, and which statistic shoul
 P13 as one vector; `Class` for covariance checks.
 
 ## Suggested steps
-1. Shapiro-Wilk per variable, Q-Q plots, raw vs transformed.
-2. Mardia skewness and kurtosis, Henze-Zirkler, squared Mahalanobis distance vs chi-square(13) Q-Q, raw vs transformed.
+1. Shapiro-Wilk per variable and Q-Q plots **within each cultivar**, raw vs transformed. Report max abs skew and excess kurtosis per cultivar; pooled values hide problems (SAFAVI).
+2. Mardia skewness and kurtosis, Henze-Zirkler, squared Mahalanobis distance vs chi-square(13) Q-Q, **per cultivar**; check each covariance matrix's condition number.
 3. Box's M across 7 cultivars, plus Levene (median) per variable.
-4. Write one paragraph: what fails, and the fix (CLT, permutation, bootstrap) from `docs/analysis_protocol.md` section 2.
+4. Write one paragraph: what fails, and the fix (CLT with bootstrap confirmation, separate covariances) from `docs/analysis_protocol.md` sections 3 and 3b.
 
 ## Output
 tables in the notebook; `figures/mvn_qq.png`; conclusion file.
@@ -29,7 +29,7 @@ tables in the notebook; `figures/mvn_qq.png`; conclusion file.
 raw vs transformed; cultivar vs cultivar (covariances).
 
 ## Reference values (pilot run, Claude 2026-12-06)
-Shapiro rejects 13/13 raw, 11/13 transformed; Mardia kurtosis z 136.2 to 16.1; Box's M 7,065.6 to 4,739.0 (df 546, p = 0); Levene 13/13 to 11/13.
+Pooled (pilot): Shapiro rejects 13/13 raw, 11/13 transformed; Mardia kurtosis z 136.2 to 16.1; Box's M 7,065.6 to 4,739.0 (df 546); Levene rejects 13/13 raw, 12/13 transformed (the pilot's 11 was wrong). Per cultivar, transformed: SAFAVI max abs skew 1.73, max excess kurtosis 7.12; BERHI skew 1.06; IRAQI skew 1.25.
 
 These are only a check. Reproduce them with your own code and `config.SEED`; if they differ, find out why and write it in `docs/decisions.md`.
 

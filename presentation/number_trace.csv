@@ -2,5 +2,5 @@ slide,number,source_file_or_notebook_cell,checked_by
 module 01,898 x 35; 0 missing; 0 duplicates,notebooks/module_01_data_cleaning.ipynb section 1,
 module 01,1 fruit removed (aspect ratio 535.5 vs max 2.33); 897 rows,notebooks/module_01_data_cleaning.ipynb section 2,
 module 01,max abs skew 4.457 -> 0.303,notebooks/module_01_data_cleaning.ipynb section 4,
-module 01,LDA CV accuracy 0.926 (Yeo-Johnson) vs 0.912 (raw),notebooks/module_01_data_cleaning.ipynb section 4 compare_transforms,
+module 01,LDA CV accuracy 0.925 (Yeo-Johnson) vs 0.912 (raw),notebooks/module_01_data_cleaning.ipynb section 4 compare_transforms,
 module 01,11 multivariate outliers beyond chi-square 0.999 (34.5),notebooks/module_01_data_cleaning.ipynb section 5,

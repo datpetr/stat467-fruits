@@ -46,7 +46,7 @@ One block per figure or table. Every number comes from your notebook.
 
 **Conclusion:** 
 
-### PCR cross-validation curve against OLS and `MINOR_AXIS` alone (`figures/pca_and_pcr.png`)
+### PCR cross-validation curve against OLS (same transform) and `MINOR_AXIS` alone (`figures/pca_and_pcr.png`)
 **Observation:** 
 
 **Statistical evidence:** 

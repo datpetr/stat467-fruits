@@ -20,7 +20,7 @@ P13; `Class` used only afterwards for ARI.
 1. Hierarchical clustering (single, complete, average, Ward) and cophenetic correlations.
 2. k-means for k = 2 to 10: silhouette, inertia, Calinski-Harabasz.
 3. Bootstrap stability of the chosen k.
-4. ARI of the clusters against Class; cluster profiles in original units.
+4. ARI of the clusters against Class; cluster profiles in original units. State that 12 of 13 variables are colour, so these are colour clusters, and that preprocessing was compared using `Class`, so the pipeline is not fully unsupervised.
 
 ## Output
 `figures/clustering_choice.png`, profile table, conclusion file.

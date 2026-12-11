@@ -21,10 +21,10 @@ Date Fruit dataset (Koklu et al. 2021): 898 fruit images of 7 date varieties (cu
 | StdDevRR, StdDevRG, StdDevRB | Spread (standard deviation) of the same three colour measurements. |
 | SkewRR, SkewRG, SkewRB | Skewness (asymmetry) of the same three measurements. |
 | KurtosisRR, KurtosisRG, KurtosisRB | Kurtosis (heaviness of the tails) of the same three measurements. |
-| PERIMETER, EQDIASQ, CONVEX_AREA, SHAPEFACTOR_1, SHAPEFACTOR_2 | Left out: size-related, abs(r) 0.82 to 0.97 with MAJOR_AXIS, so they would leak the PCR target. |
-| ECCENTRICITY, ASPECT_RATIO, ROUNDNESS, COMPACTNESS, SOLIDITY, EXTENT, SHAPEFACTOR_3, SHAPEFACTOR_4 | Left out: other shape descriptors of the same outline (formulas not tested here). |
+| SHAPEFACTOR_1, SHAPEFACTOR_3, SHAPEFACTOR_4, ASPECT_RATIO, ECCENTRICITY, COMPACTNESS | Left out: leakage, they are calculated from MAJOR_AXIS (the PCR target). |
+| PERIMETER, CONVEX_AREA, EQDIASQ, SHAPEFACTOR_2, ROUNDNESS, SOLIDITY, EXTENT | Left out by choice: we predict length from width and colour. |
 | EntropyRR, EntropyRG, EntropyRB | Left out: very large variance inflation (91 to 317) and a scale from -1e8 to -1e11. |
-| ALLdaub4RR, ALLdaub4RG, ALLdaub4RB | Left out: correlation 1.0 with MeanRR, MeanRG, MeanRB (duplicates). |
+| ALLdaub4RR, ALLdaub4RG, ALLdaub4RB | Left out: rescaled copies (half of MeanRR, MeanRG, MeanRB). |
 
 Do this once. It is a recommendation: if you already work another way (another editor, the terminal), keep it, as long as the project runs after `uv sync` and the notebooks open.
 

@@ -20,27 +20,30 @@ DISCRETE = "AREA"          # pixel count; discrete variable for the course requi
 # P13: the 13 continuous predictors used by every multivariate method (suggested).
 PREDICTORS = ['MINOR_AXIS', 'MeanRR', 'MeanRG', 'MeanRB', 'StdDevRR', 'StdDevRG', 'StdDevRB', 'SkewRR', 'SkewRG', 'SkewRB', 'KurtosisRR', 'KurtosisRG', 'KurtosisRB']
 
-# 19 variables kept out of the predictors, with the suggested reason.
+# 19 variables kept out of the predictors, with the reason.
+# Leakage = calculated from the PCR target. High correlation alone is not leakage; those are left out by choice.
+_LEAK = "leakage: calculated from MAJOR_AXIS, the PCR target"
+_CHOICE = "left out by choice (size measurement; we predict length from width and colour)"
 DROPPED = {
-    "ALLdaub4RR": "correlation 1.0 with MeanRR (duplicate)",
-    "ALLdaub4RG": "correlation 1.0 with MeanRG (duplicate)",
-    "ALLdaub4RB": "correlation 1.0 with MeanRB (duplicate)",
+    "ALLdaub4RR": "rescaled copy of MeanRR (half of it, r = 1.0)",
+    "ALLdaub4RG": "rescaled copy of MeanRG (half of it, r = 1.0)",
+    "ALLdaub4RB": "rescaled copy of MeanRB (half of it, r = 1.0)",
     "EntropyRR": "variance inflation factor 259.6 in the 19-variable set; scale from -1e8 to -1e11",
     "EntropyRG": "variance inflation factor 316.9 in the 19-variable set; scale from -1e8 to -1e11",
     "EntropyRB": "variance inflation factor 90.8 in the 19-variable set; scale from -1e8 to -1e11",
-    "PERIMETER": "abs(r) 0.82 to 0.97 with MAJOR_AXIS: would leak the PCR target",
-    "EQDIASQ": "abs(r) 0.82 to 0.97 with MAJOR_AXIS: would leak the PCR target",
-    "CONVEX_AREA": "abs(r) 0.82 to 0.97 with MAJOR_AXIS: would leak the PCR target",
-    "SHAPEFACTOR_1": "abs(r) 0.82 to 0.97 with MAJOR_AXIS: would leak the PCR target",
-    "SHAPEFACTOR_2": "abs(r) 0.82 to 0.97 with MAJOR_AXIS: would leak the PCR target",
-    "ECCENTRICITY": "shape descriptor of the same outline (formula not tested)",
-    "ASPECT_RATIO": "shape descriptor of the same outline (formula not tested)",
-    "ROUNDNESS": "shape descriptor of the same outline (formula not tested)",
-    "COMPACTNESS": "shape descriptor of the same outline (formula not tested)",
-    "SOLIDITY": "shape descriptor of the same outline (formula not tested)",
-    "EXTENT": "shape descriptor of the same outline (formula not tested)",
-    "SHAPEFACTOR_3": "shape descriptor of the same outline (formula not tested)",
-    "SHAPEFACTOR_4": "shape descriptor of the same outline (formula not tested)",
+    "SHAPEFACTOR_1": _LEAK,
+    "SHAPEFACTOR_3": _LEAK,
+    "SHAPEFACTOR_4": _LEAK,
+    "ASPECT_RATIO": _LEAK,
+    "ECCENTRICITY": _LEAK,
+    "COMPACTNESS": _LEAK,
+    "PERIMETER": _CHOICE,
+    "CONVEX_AREA": _CHOICE,
+    "EQDIASQ": _CHOICE + "; exact function of AREA",
+    "SHAPEFACTOR_2": _CHOICE + "; MINOR_AXIS / AREA",
+    "ROUNDNESS": "left out by choice (shape ratio of AREA and PERIMETER)",
+    "SOLIDITY": "left out by choice (shape descriptor; adding it did not improve LDA or QDA, D06)",
+    "EXTENT": "left out by choice (shape descriptor; adding it did not improve LDA or QDA, D06)",
 }
 
 # One fruit with MINOR_AXIS = 2.28 px (all others 228 to 766) is suggested for removal.
