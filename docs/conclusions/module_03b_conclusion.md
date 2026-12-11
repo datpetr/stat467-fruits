@@ -1,6 +1,6 @@
 # Module 03b conclusion: Mean vectors and MANOVA
 
-Owner: see `docs/modules/module_03b.md`. Status: not started. Suggested structure; keep what is useful.
+Owner: see `docs/modules/module_03b.md`. Status: draft (DOKOL intervals done; two-sample and MANOVA wait for 03a). Suggested structure; keep what is useful.
 
 ## Objective
 Test whether the cultivars differ in their mean vector and by how much.
@@ -18,18 +18,18 @@ One sentence for each technical term used below.
 One block per figure or table. Every number comes from your notebook.
 
 ### Mean vector of one cultivar (DOKOL): what the data say
-**Observation:** 
+**Observation:** The uncertainty about the average fruit is much smaller than the differences between single fruit.
 
-**Statistical evidence:** 
+**Statistical evidence:** n = 204; mean width 343 ± 6 px, red 124 ± 4, green 121 ± 4 (T2 95%); SD between fruit 31 px, 18, 21.
 
-**Conclusion:** 
+**Conclusion:** The average DOKOL fruit is about 343 px wide with red about 124 and green about 121. This describes the average, not a single fruit.
 
 ### Simultaneous and Bonferroni intervals for `MINOR_AXIS`, `MeanRR`, `MeanRG`
-**Observation:** 
+**Observation:** T2, Bonferroni and bootstrap intervals almost coincide; T2 is the widest.
 
-**Statistical evidence:** 
+**Statistical evidence:** T2: width 336.7 to 349.2 px, red 120.0 to 127.2, green 116.4 to 124.6. Bonferroni: 337.6 to 348.3, 120.6 to 126.7, 117.0 to 124.0. Bootstrap limits within 0.3 of Bonferroni.
 
-**Conclusion:** 
+**Conclusion:** The intervals can be trusted although normality is doubtful. Robustness: without the 5 flagged DOKOL fruit the means change by less than 1 unit; conclusion unchanged.
 
 ### Two cultivars: DOKOL against SAFAVI, separate-covariance T2 with bootstrap
 **Observation:** 

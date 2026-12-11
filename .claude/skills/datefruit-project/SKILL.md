@@ -156,7 +156,7 @@ Status as of 2026-12-09. The order follows the dependencies, so nobody waits for
 | 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | open |
 | 4 | 04a PCA and PCR | Liza | Collinearity (max abs r 0.982) is the reason for PCA; 04b needs its component count. | open |
 | 4 | 05a LDA, push `cv_classifier` early | Liza | 05b calls it. | open |
-| 5 | 03b mean vectors and MANOVA | Petr | Needs the Box's M result of 03a. | waits for 03a |
+| 5 | 03b mean vectors and MANOVA | Petr | Needs the Box's M result of 03a. | DOKOL intervals done; tests wait for 03a |
 | 5 | 04b factor analysis | Sam | Needs the component count of 04a. | waits for 04a |
 | 5 | 05b QDA | Sam | Needs `cv_classifier` from 05a. | waits for 05a |
 | 6 | 06 clustering | Petr | Independent; uses `clean_z.csv`. | done, awaiting review |

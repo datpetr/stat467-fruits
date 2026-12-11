@@ -7,6 +7,7 @@ No plotting, printing or file writing here.
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 from scipy.cluster.hierarchy import cophenet, linkage
 from scipy.spatial.distance import pdist
 from sklearn.cluster import AgglomerativeClustering, KMeans
@@ -54,9 +55,19 @@ def hotelling_two_sample(x: np.ndarray, y: np.ndarray) -> dict:
     raise NotImplementedError
 
 
-def simultaneous_ci(x: np.ndarray, alpha: float = 0.05) -> pd.DataFrame:
-    """T2-simultaneous and Bonferroni intervals per variable."""
-    raise NotImplementedError
+def simultaneous_ci(x: pd.DataFrame, alpha: float = 0.05, n_boot: int = 2000) -> pd.DataFrame:
+    """Confidence intervals for a mean vector, one row per variable, all holding together with level 1 - alpha:
+    T2-simultaneous (t2_), Bonferroni (bonf_), and a bootstrap check at the Bonferroni level (boot_)."""
+    n, p = x.shape
+    mean, se = x.mean(), x.sem()
+    t2 = np.sqrt(p * (n - 1) / (n - p) * stats.f.ppf(1 - alpha, p, n - p))
+    bonf = stats.t.ppf(1 - alpha / (2 * p), n - 1)
+    rng = np.random.default_rng(config.SEED)
+    boot = np.array([x.to_numpy()[rng.integers(0, n, n)].mean(axis=0) for _ in range(n_boot)])
+    low, high = np.quantile(boot, [alpha / (2 * p), 1 - alpha / (2 * p)], axis=0)
+    return pd.DataFrame({"mean": mean, "t2_low": mean - t2 * se, "t2_high": mean + t2 * se,
+                         "bonf_low": mean - bonf * se, "bonf_high": mean + bonf * se,
+                         "boot_low": low, "boot_high": high})
 
 
 def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
