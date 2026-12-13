@@ -20,4 +20,10 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Bootstrap | resampling the data with replacement to see how much a result varies by chance |
 | k-means | splits the data into k groups, each fruit joining the nearest group centre |
 | Bootstrap stability | whether the same clusters appear when the data are resampled |
+| Confidence interval (simultaneous) | a range of plausible values for a true mean; simultaneous ranges are right together for all variables |
+| Separate-covariance test | compares means while letting each group have its own spread |
+| Eta squared | the share of a variable's variation explained by the group |
+| Welch ANOVA | compares the means of several groups without assuming equal spread |
+| Holm correction | adjusts many p-values so the chance of any false alarm stays at 5% |
+| Mahalanobis distance | distance between two means measured in units of the spread inside the groups |
 | Main group and subtype | a main group is one of the two big clusters (light, dark fruit); a subtype is a weaker split inside one of them |

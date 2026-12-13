@@ -1,6 +1,6 @@
 # Module 03b conclusion: Mean vectors and MANOVA
 
-Owner: see `docs/modules/module_03b.md`. Status: draft (DOKOL intervals done; two-sample and MANOVA wait for 03a). Suggested structure; keep what is useful.
+Owner: Petr. Status: draft, all steps run (notebook `notebooks/module_03b_mean_vectors_manova.ipynb`, run 2026-12-13); waits for 03a to add the Box's M and normality evidence.
 
 ## Objective
 Test whether the cultivars differ in their mean vector and by how much.
@@ -32,38 +32,52 @@ One block per figure or table. Every number comes from your notebook.
 **Conclusion:** The intervals can be trusted although normality is doubtful. Robustness: without the 5 flagged DOKOL fruit the means change by less than 1 unit; conclusion unchanged.
 
 ### Two cultivars: DOKOL against SAFAVI, separate-covariance T2 with bootstrap
-**Observation:** 
+**Observation:** Safavi fruit are wider and much darker in red and green than Dokol fruit.
 
-**Statistical evidence:** 
+**Statistical evidence:** n = 204 and 198; T2 = 7793 against a bootstrap 95% cutoff of 24, p < 0.001 (pooled T2 = 7755); Mahalanobis D = 8.8; mean width 343 against 491 px, mean red 124 against 51.
 
-**Conclusion:** 
+**Conclusion:** The two cultivars have different mean vectors, and the difference is large.
 
 ### MANOVA across the 7 cultivars, four statistics
-**Observation:** 
+**Observation:** All four statistics reject equal mean vectors.
 
-**Statistical evidence:** 
+**Statistical evidence:** Wilks lambda 0.0016, Pillai trace 2.96, Hotelling-Lawley 21.97, Roy 10.59; all p < 0.001 (approximate, because spreads differ).
 
-**Conclusion:** 
+**Conclusion:** At least one cultivar has a different mean vector.
 
 ### Separate-covariance Wald statistic for 7 cultivars, with bootstrap
-**Observation:** 
+**Observation:** The observed statistic is far above what chance produces.
 
-**Statistical evidence:** 
+**Statistical evidence:** Wald 31,096 against a bootstrap 95% cutoff of 124, p < 0.001 (2000 resamples).
 
-**Conclusion:** 
+**Conclusion:** The result holds without assuming equal spread.
 
 ### Welch ANOVA with Holm correction and eta squared per variable
-**Observation:** 
+**Observation:** Every variable differs between cultivars; width, red colour and the kurtosis of the second colour channel separate them most.
 
-**Statistical evidence:** 
+**Statistical evidence:** all 13 Holm-adjusted p < 0.001; eta2 (transformed scale): MINOR_AXIS 0.89, MeanRR 0.77, KurtosisRG 0.76, lowest StdDevRG 0.41.
 
-**Conclusion:** 
+**Conclusion:** The cultivar explains most of the variation in width and much of it in colour.
+
+### Pairs of cultivars (separate-covariance T2, Holm over 21 pairs)
+**Observation:** Every pair differs, but some are much closer than others.
+
+**Statistical evidence:** 21 of 21 pairs differ (adjusted p = 0.011, the smallest possible with 2000 resamples). Closest: Deglet and Sogay (D = 2.3), Deglet and Dokol (3.1). Farthest: Dokol and Iraqi (11.3), Rotana and Safavi (11.0).
+
+**Conclusion:** All seven cultivars have different mean vectors; Deglet and Sogay are the most alike.
 
 ## Module conclusion
-(Summary: three to five sentences. Every number comes from the results above.)
+The seven cultivars have different mean vectors of width and colour (MANOVA Pillai 2.96; separate-covariance Wald 31,096 against a bootstrap cutoff of 124, p < 0.001). The differences are large: cultivar explains 89% of the variation in transformed width and 77% of that in mean red. All 21 pairs differ, with Deglet and Sogay the closest (D = 2.3) and Dokol and Iraqi the farthest (D = 11.3). For example, Safavi fruit average 491 px in width against 343 px for Dokol and are much darker (mean red 51 against 124).
+
+## Robustness (without outliers, with the abnormal fruit kept): unchanged or changed?
+Unchanged. Without the 11 flagged fruit: T2 7586, Wald 30,705, 21 of 21 pairs. With the abnormal fruit kept: T2 6359, Wald 28,693, 21 of 21 pairs.
+
+## Waiting for module 03a
+- Add the Box's M result (why the tests use separate covariances) and the normality result within cultivars (why they use a bootstrap). The tests themselves use no 03a result as input.
 
 ## Limitations
-- Covariance matrices differ between cultivars, so classical p-values are approximate and are backed by a separate-covariance bootstrap.
+- Covariance matrices differ between cultivars (evidence to be added from 03a), so classical p-values are approximate and are backed by a separate-covariance bootstrap.
+- Bootstrap p-values cannot go below 1/2001, so they are written as bounds.
 - No tree or batch identifier: independence of fruit is assumed.
 - A tiny p-value with n = 897 says little about size; use eta squared and the mean differences in pixels.
 - The fruit are not a random sample of all date fruit; the result describes this dataset.

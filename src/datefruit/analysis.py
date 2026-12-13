@@ -5,6 +5,8 @@ check for your own result; a mismatch means a mistake or a different choice, so 
 No plotting, printing or file writing here.
 """
 
+from itertools import combinations
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -13,6 +15,9 @@ from scipy.spatial.distance import pdist
 from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.metrics import adjusted_rand_score, calinski_harabasz_score, davies_bouldin_score, silhouette_score
 from sklearn.mixture import GaussianMixture
+from statsmodels.multivariate.manova import MANOVA
+from statsmodels.stats.multitest import multipletests
+from statsmodels.stats.oneway import anova_oneway
 
 from datefruit import config
 
@@ -49,10 +54,53 @@ def hotelling_one_sample(x: np.ndarray, mu0: np.ndarray) -> dict:
     raise NotImplementedError
 
 
-def hotelling_two_sample(x: np.ndarray, y: np.ndarray) -> dict:
-    """Separate-covariance T2 with null-centred bootstrap p (permutation is invalid when covariances differ).
-    DOKOL (204) vs SAFAVI (198): about 7,793 (pooled T2 about 7,755)."""
-    raise NotImplementedError
+def wald_statistic(groups: list[np.ndarray]) -> float:
+    """Separate-covariance Wald statistic: distance of each group mean from a weighted common mean, weighted by the
+    inverse of that group's own mean covariance S_i / n_i. With two groups it is the separate-covariance T2."""
+    means = [g.mean(axis=0) for g in groups]
+    weights = [len(g) * np.linalg.inv(np.atleast_2d(np.cov(g, rowvar=False))) for g in groups]
+    common = np.linalg.solve(sum(weights), sum(w @ m for w, m in zip(weights, means)))
+    return float(sum((m - common) @ w @ (m - common) for w, m in zip(weights, means)))
+
+
+def null_bootstrap(groups: list[np.ndarray], n_boot: int = 2000) -> dict:
+    """Bootstrap p-value of wald_statistic. Every group is shifted to mean zero (so H0 is true) and resampled within
+    itself, which keeps its own spread. Keys: statistic, boot_cutoff_95, p_boot (never below 1 / (n_boot + 1))."""
+    observed = wald_statistic(groups)
+    centred = [g - g.mean(axis=0) for g in groups]
+    rng = np.random.default_rng(config.SEED)
+    simulated = np.array([wald_statistic([g[rng.integers(0, len(g), len(g))] for g in centred]) for _ in range(n_boot)])
+    return {"statistic": observed, "boot_cutoff_95": float(np.quantile(simulated, 0.95)),
+            "p_boot": float((1 + (simulated >= observed).sum()) / (n_boot + 1))}
+
+
+def hotelling_two_sample(x: np.ndarray, y: np.ndarray, n_boot: int = 2000) -> dict:
+    """Separate-covariance T2 with null-centred bootstrap p (permutation is invalid when covariances differ), plus the
+    classical pooled T2 with its F p-value and the Mahalanobis distance D between the two means."""
+    x, y = np.asarray(x), np.asarray(y)
+    n1, n2, p = len(x), len(y), x.shape[1]
+    d = x.mean(axis=0) - y.mean(axis=0)
+    pooled = ((n1 - 1) * np.cov(x, rowvar=False) + (n2 - 1) * np.cov(y, rowvar=False)) / (n1 + n2 - 2)
+    d2 = float(d @ np.linalg.solve(np.atleast_2d(pooled), d))
+    t2_pooled = n1 * n2 / (n1 + n2) * d2
+    f_value = t2_pooled * (n1 + n2 - p - 1) / ((n1 + n2 - 2) * p)
+    boot = null_bootstrap([x, y], n_boot)
+    return {"n1": n1, "n2": n2, "t2_separate": boot["statistic"], "boot_cutoff_95": boot["boot_cutoff_95"],
+            "p_boot": boot["p_boot"], "t2_pooled": t2_pooled, "p_pooled": float(stats.f.sf(f_value, p, n1 + n2 - p - 1)),
+            "mahalanobis_d": float(np.sqrt(d2))}
+
+
+def pairwise_tests(df_z: pd.DataFrame, n_boot: int = 2000) -> pd.DataFrame:
+    """hotelling_two_sample for every pair of cultivars, bootstrap p-values Holm-adjusted over all pairs."""
+    groups = {name: g[config.PREDICTORS].to_numpy() for name, g in df_z.groupby(config.GROUP)}
+    rows = []
+    for a, b in combinations(groups, 2):
+        r = hotelling_two_sample(groups[a], groups[b], n_boot)
+        rows.append({"cultivar_a": a.title(), "cultivar_b": b.title(), "t2_separate": r["t2_separate"],
+                     "mahalanobis_d": r["mahalanobis_d"], "p_boot": r["p_boot"]})
+    out = pd.DataFrame(rows)
+    out["p_holm"] = multipletests(out["p_boot"], method="holm")[1]
+    return out.sort_values("mahalanobis_d").reset_index(drop=True)
 
 
 def simultaneous_ci(x: pd.DataFrame, alpha: float = 0.05, n_boot: int = 2000) -> pd.DataFrame:
@@ -73,18 +121,28 @@ def simultaneous_ci(x: pd.DataFrame, alpha: float = 0.05, n_boot: int = 2000) ->
 def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
     """Wilks, Pillai, Hotelling-Lawley, Roy for the 7 cultivars.
     Pilot: Wilks 0.001632, Pillai 2.9588, Hotelling-Lawley 21.9728, Roy 10.5903."""
-    raise NotImplementedError
+    fit = MANOVA.from_formula(f"{' + '.join(config.PREDICTORS)} ~ {config.GROUP}", data=df_z)
+    return fit.mv_test().results[config.GROUP]["stat"].astype(float)
 
 
 def bootstrap_wald(df_z: pd.DataFrame, n_boot: int = 2000) -> dict:
     """Separate-covariance Wald statistic for the 7 cultivars; p from a bootstrap with every group shifted to a
     common mean. Expected: about 31,096, bootstrap 95% cutoff about 124."""
-    raise NotImplementedError
+    return null_bootstrap([g[config.PREDICTORS].to_numpy() for _, g in df_z.groupby(config.GROUP)], n_boot)
 
 
 def anova_eta2(df_z: pd.DataFrame) -> pd.DataFrame:
     """Welch ANOVA per variable (Holm-adjusted p) and eta2. Expected eta2: MINOR_AXIS 0.888, MeanRR 0.772, KurtosisRG 0.757, StdDevRG 0.406."""
-    raise NotImplementedError
+    rows = {}
+    for col in config.PREDICTORS:
+        groups = [g[col].to_numpy() for _, g in df_z.groupby(config.GROUP)]
+        welch = anova_oneway(groups, use_var="unequal")
+        mean = df_z[col].mean()
+        between = sum(len(g) * (g.mean() - mean) ** 2 for g in groups)
+        rows[col] = {"welch_F": welch.statistic, "p": welch.pvalue, "eta2": between / ((df_z[col] - mean) ** 2).sum()}
+    out = pd.DataFrame.from_dict(rows, orient="index")
+    out["p_holm"] = multipletests(out["p"], method="holm")[1]
+    return out.sort_values("eta2", ascending=False)
 
 
 # ---- Module 04a: PCA and PCR ----------------------------------------------------------------------
