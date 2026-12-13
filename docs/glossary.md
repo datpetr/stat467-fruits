@@ -27,3 +27,17 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Holm correction | adjusts many p-values so the chance of any false alarm stays at 5% |
 | Mahalanobis distance | distance between two means measured in units of the spread inside the groups |
 | Main group and subtype | a main group is one of the two big clusters (light, dark fruit); a subtype is a weaker split inside one of them |
+| Cultivar | a cultivated variety of a plant; here the 7 kinds of date fruit (`Class`) |
+| Colour channels RR, RG, RB | three colour measurements of the fruit image; the source paper does not define the letters (probably red, green, blue) |
+
+## Cultivar names (ours and the source paper's)
+
+| Our data | Koklu et al. (2021) |
+|---|---|
+| Berhi | Barhee |
+| Deglet | Deglet Nour |
+| Dokol | Sukkary |
+| Iraqi | Rotab Mozafati |
+| Rotana | Ruthana |
+| Safavi | Safawi |
+| Sogay | Sagai |
