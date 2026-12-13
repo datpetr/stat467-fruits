@@ -3,7 +3,7 @@
 Owner: see `docs/modules/module_03a.md`. Status: not started. Suggested structure; keep what is useful.
 
 ## Objective
-Decide whether T2 and MANOVA assumptions hold and which statistic to trust.
+Decide whether $T^2$ and MANOVA assumptions hold and which statistic to trust.
 
 ## Definitions
 One sentence for each technical term used below.

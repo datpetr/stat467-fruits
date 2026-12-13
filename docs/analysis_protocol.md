@@ -26,8 +26,8 @@ All of this is a recommendation. The instructor's requirements are in `docs/requ
 | Mardia, Henze-Zirkler, Mahalanobis Q-Q | **within each cultivar** | P13 as one vector | `Class` | raw vs z |
 | Box's M; Levene per variable | 897 | P13 (z) | `Class` | cultivar vs cultivar |
 | VIF, correlation matrix | 897 | P13 | - | variable vs the others |
-| Confidence intervals for a mean vector (T2 and Bonferroni) | DOKOL 204 | MINOR_AXIS, MeanRR, MeanRG, original units | - | analytic vs bootstrap intervals |
-| Two-sample T2 | DOKOL 204 vs SAFAVI 198 | P13 | `Class` | the two cultivars |
+| Confidence intervals for a mean vector ($T^2$ and Bonferroni) | DOKOL 204 | MINOR_AXIS, MeanRR, MeanRG, original units | - | analytic vs bootstrap intervals |
+| Two-sample $T^2$ | DOKOL 204 vs SAFAVI 198 | P13 | `Class` | the two cultivars |
 | MANOVA; separate-covariance Wald with bootstrap | 897 | P13 (z) | `Class` (7) | 7 mean vectors |
 | Welch ANOVA (Holm) + eta2 | 897 | each of P13, one at a time | `Class` | cultivar vs cultivar |
 | PCA | 897 | P13 (z) | - | component vs variable |
@@ -55,8 +55,8 @@ Never choose a remedy from a normality test's p-value (with n = 897 it always re
 
 | Situation | Primary method | Confirm with | Reasoning (keep this on the slide or in the conclusion file) |
 |---|---|---|---|
-| Inference about **means** (CIs, two-sample T2, MANOVA) | **CLT**: the sample mean is close to normal even if the data are not | **Bootstrap within each group** (2000 times, `config.SEED`) | The CLT is about the distribution of the *mean*. Heavy tails remain inside some cultivars (SAFAVI), so the bootstrap check is required, not optional. |
-| Means, but covariances differ between groups (they do) | **Separate-covariance T2 / Wald** | **Null-centred bootstrap**: shift each group to a common mean, resample within the group, recompute the statistic | Keeps each group's own spread. Report classical MANOVA (with Pillai) as the course method. |
+| Inference about **means** (CIs, two-sample $T^2$, MANOVA) | **CLT**: the sample mean is close to normal even if the data are not | **Bootstrap within each group** (2000 times, `config.SEED`) | The CLT is about the distribution of the *mean*. Heavy tails remain inside some cultivars (SAFAVI), so the bootstrap check is required, not optional. |
+| Means, but covariances differ between groups (they do) | **Separate-covariance $T^2$ / Wald** | **Null-centred bootstrap**: shift each group to a common mean, resample within the group, recompute the statistic | Keeps each group's own spread. Report classical MANOVA (with Pillai) as the course method. |
 | A p-value for a **group difference** and groups are exchangeable under H0 (equal spread) | **Permutation test** (shuffle `Class`) | the parametric p-value | Only valid when spreads are equal, so not our case. |
 | Small groups (below about 30 fruit, or below 10 fruit per variable) or heavy tails remain | **Bootstrap or permutation, not the CLT** | rerun without the 11 flagged fruit | The CLT needs large n; with little data the resampling methods are the safer default. |
 | Outliers drive the result | rerun without `flagged_outliers.csv` fruit; robust estimate (MCD covariance) as a check | - | Shows whether the conclusion depends on a few fruit. |
@@ -91,8 +91,8 @@ Order of use: (1) state the assumption that fails, with the test and statistic; 
 
 | Question | Test | Variables | Assumes | If it fails |
 |---|---|---|---|---|
-| What is a cultivar's mean vector? | T2 and Bonferroni confidence intervals | MINOR_AXIS, MeanRR, MeanRG | MVN | bootstrap intervals |
-| Do 2 cultivars differ? | separate-covariance T2 | P13 | large n | null-centred bootstrap |
+| What is a cultivar's mean vector? | $T^2$ and Bonferroni confidence intervals | MINOR_AXIS, MeanRR, MeanRG | MVN | bootstrap intervals |
+| Do 2 cultivars differ? | separate-covariance $T^2$ | P13 | large n | null-centred bootstrap |
 | Do 7 cultivars differ? | MANOVA, Pillai | P13 by `Class` | MVN, equal covariance | separate-covariance Wald with bootstrap, eta2 |
 | Which variables differ? | Welch ANOVA + Holm | each of P13 | large n | eta2 for size |
 | How many dimensions? | PCA + parallel analysis | P13 | none for description | - |

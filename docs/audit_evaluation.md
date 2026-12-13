@@ -32,7 +32,7 @@ The PDF copies of the protocol, setup guide and work guides were not regenerated
 | 2 | "Leakage" used for mere correlation | Yes | No | 01 (Petr) |
 | 3 | `drop_flagged()` matches rows by position | Yes | Would corrupt robustness reruns | 01 (Petr) |
 | 4 | Normality checked on pooled data | Yes | Yes: "no heavy tails left" is false | 03a (Sam) |
-| 5 | One-sample T² uses an estimated reference | Yes | Yes: the test is invalid | 03b (Petr) |
+| 5 | One-sample $T^2$ uses an estimated reference | Yes | Yes: the test is invalid | 03b (Petr) |
 | 6 | Unequal covariances; permutation, MANOVA, follow-ups | Yes | No, cultivars still differ | 03b (Petr) |
 | 7 | Transform fitted before cross-validation | Yes | No (0.02 points) | 05a (Liza), 05b (Sam) |
 | 8 | PCR with 13 components is just OLS | Yes | Yes: PCA adds nothing to prediction | 04a (Liza) |
@@ -141,7 +141,7 @@ This replaces decision D09 (no ID column), so log a new decision. Add a test tha
 
 ---
 
-## Step 5: the one-sample Hotelling T² is invalid
+## Step 5: the one-sample Hotelling $T^2$ is invalid
 
 **Problem:** the plan splits the data in two and tests half A against the mean of half B, as if that mean were a known constant. It is itself uncertain.
 
@@ -149,8 +149,8 @@ This replaces decision D09 (no ID column), so log a new decision. Add a test tha
 
 | Method | False rejection rate | Should be |
 |---|---|---|
-| One-sample T² against the other half's mean | **27.0%** | 5% |
-| Two-sample T² between the halves | 4.8% | 5% |
+| One-sample $T^2$ against the other half's mean | **27.0%** | 5% |
+| Two-sample $T^2$ between the halves | 4.8% | 5% |
 
 Theory predicts 27.2% for the first.
 
@@ -158,7 +158,7 @@ Theory predicts 27.2% for the first.
 
 **Fix:** drop the split-half test. Report confidence intervals for one cultivar's mean vector. For DOKOL (original units, 95% simultaneous):
 
-| Variable | Mean | Hotelling T² interval | Bonferroni interval | Bootstrap interval |
+| Variable | Mean | Hotelling $T^2$ interval | Bonferroni interval | Bootstrap interval |
 |---|---|---|---|---|
 | `MINOR_AXIS` (px) | 342.95 | 336.72 to 349.18 | 337.64 to 348.26 | 337.72 to 348.45 |
 | `MeanRR` | 123.63 | 120.03 to 127.24 | 120.57 to 126.70 | 120.30 to 126.60 |
@@ -170,7 +170,7 @@ Bonferroni and bootstrap agree closely.
 
 ## Step 6: unequal covariances, MANOVA and follow-up tests
 
-**Covariance** describes how spread out a group is and how its variables move together. Classical T² and MANOVA assume it is the same in every group.
+**Covariance** describes how spread out a group is and how its variables move together. Classical $T^2$ and MANOVA assume it is the same in every group.
 
 ### 6a. Is it the same?
 
@@ -196,7 +196,7 @@ Largest/smallest SD between cultivars: `MeanRR` 2.80, `MeanRG` 2.70. **No, they 
 
 | Statistic | Value |
 |---|---|
-| Pooled T² (assumes equal covariance) | 7,755.5 |
+| Pooled $T^2$ (assumes equal covariance) | 7,755.5 |
 | Separate-covariance Wald statistic | 7,792.7 |
 | Largest of 2,000 bootstrap values when means are equal | 44.8 |
 | Bootstrap p | ≤ 0.0005 |
@@ -222,7 +222,7 @@ Welch ANOVA (does not assume equal variances) with Holm correction: all 13 varia
 | `KurtosisRG` | 0.757 |
 | `StdDevRG` (lowest) | 0.406 |
 
-All 21 cultivar pairs differ (separate-covariance T², Holm, all adjusted p < 0.001). The closest pair is DEGLET and SOGAY.
+All 21 cultivar pairs differ (separate-covariance $T^2$, Holm, all adjusted p < 0.001). The closest pair is DEGLET and SOGAY.
 
 **Conclusion:** the original conclusion survives; only the justification changes.
 

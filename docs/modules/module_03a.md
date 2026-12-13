@@ -8,7 +8,7 @@
 | Conclusion file | `docs/conclusions/module_03a_conclusion.md` |
 
 ## Question
-Do the data meet the assumptions behind T2 and MANOVA, and which statistic should we trust?
+Do the data meet the assumptions behind $T^2$ and MANOVA, and which statistic should we trust?
 
 ## Input
 `clean_raw.csv`, `clean_z.csv`.

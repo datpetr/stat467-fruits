@@ -7,7 +7,7 @@ Test whether the cultivars differ in their mean vector and by how much.
 
 ## Definitions
 One sentence for each technical term used below.
-- Hotelling's T2: the multivariate version of the t-test for a mean vector.
+- Hotelling's $T^2$: the multivariate version of the t-test for a mean vector.
 - Simultaneous confidence interval: an interval for each variable that holds for all of them together.
 - Wilks lambda, Pillai trace, Hotelling-Lawley, Roy root: four MANOVA statistics; Pillai is the least sensitive to unequal covariances.
 - Bootstrap: resampling the data with replacement to see how much a statistic varies by chance.
@@ -20,21 +20,21 @@ One block per figure or table. Every number comes from your notebook.
 ### Mean vector of one cultivar (DOKOL): what the data say
 **Observation:** The uncertainty about the average fruit is much smaller than the differences between single fruit.
 
-**Statistical evidence:** n = 204; mean width 343 ± 6 px, channel RR 124 ± 4, channel RG 121 ± 4 (T2 95%); SD between fruit 31 px, 18, 21.
+**Statistical evidence:** n = 204; mean width 343 ± 6 px, channel RR 124 ± 4, channel RG 121 ± 4 ($T^2$ 95%); SD between fruit 31 px, 18, 21.
 
 **Conclusion:** The average DOKOL fruit is about 343 px wide with channel means of about 124 (RR) and 121 (RG). This describes the average, not a single fruit.
 
 ### Simultaneous and Bonferroni intervals for `MINOR_AXIS`, `MeanRR`, `MeanRG`
-**Observation:** T2, Bonferroni and bootstrap intervals almost coincide; T2 is the widest.
+**Observation:** $T^2$, Bonferroni and bootstrap intervals almost coincide; $T^2$ is the widest.
 
-**Statistical evidence:** T2: width 336.7 to 349.2 px, channel RR 120.0 to 127.2, channel RG 116.4 to 124.6. Bonferroni: 337.6 to 348.3, 120.6 to 126.7, 117.0 to 124.0. Bootstrap limits within 0.3 of Bonferroni.
+**Statistical evidence:** $T^2$: width 336.7 to 349.2 px, channel RR 120.0 to 127.2, channel RG 116.4 to 124.6. Bonferroni: 337.6 to 348.3, 120.6 to 126.7, 117.0 to 124.0. Bootstrap limits within 0.3 of Bonferroni.
 
 **Conclusion:** The intervals can be trusted although normality is doubtful. Robustness: without the 5 flagged DOKOL fruit the means change by less than 1 unit; conclusion unchanged.
 
-### Two cultivars: DOKOL against SAFAVI, separate-covariance T2 with bootstrap
+### Two cultivars: DOKOL against SAFAVI, separate-covariance $T^2$ with bootstrap
 **Observation:** Safavi fruit are wider than Dokol fruit and have much lower means in channels RR and RG.
 
-**Statistical evidence:** n = 204 and 198; T2 = 7793 against a bootstrap 95% cutoff of 24, p < 0.001 (pooled T2 = 7755); Mahalanobis D = 8.8; mean width 343 against 491 px, mean of channel RR 124 against 51.
+**Statistical evidence:** n = 204 and 198; $T^2 = 7793$ against a bootstrap 95% cutoff of 24, p < 0.001 (pooled $T^2 = 7755$); Mahalanobis D = 8.8; mean width 343 against 491 px, mean of channel RR 124 against 51.
 
 **Conclusion:** The two cultivars have different mean vectors, and the difference is large.
 
@@ -59,7 +59,7 @@ One block per figure or table. Every number comes from your notebook.
 
 **Conclusion:** The cultivar explains most of the variation in width and much of it in colour.
 
-### Pairs of cultivars (separate-covariance T2, Holm over 21 pairs)
+### Pairs of cultivars (separate-covariance $T^2$, Holm over 21 pairs)
 **Observation:** Every pair differs, but some are much closer than others.
 
 **Statistical evidence:** 21 of 21 pairs differ (adjusted p = 0.011, the smallest possible with 2000 resamples). Closest: Deglet and Sogay (D = 2.3), Deglet and Dokol (3.1). Farthest: Dokol and Iraqi (11.3), Rotana and Safavi (11.0).
@@ -70,7 +70,7 @@ One block per figure or table. Every number comes from your notebook.
 The seven cultivars have different mean vectors of width and colour (MANOVA Pillai 2.96; separate-covariance Wald 31,096 against a bootstrap cutoff of 124, p < 0.001). The differences are large: cultivar explains 89% of the variation in transformed width and 77% of that in the mean of channel RR. All 21 pairs differ, with Deglet and Sogay the closest (D = 2.3) and Dokol and Iraqi the farthest (D = 11.3). For example, Safavi fruit average 491 px in width against 343 px for Dokol and have a much lower mean in channel RR (51 against 124).
 
 ## Robustness (without outliers, with the abnormal fruit kept): unchanged or changed?
-Unchanged. Without the 11 flagged fruit: T2 7586, Wald 30,705, 21 of 21 pairs. With the abnormal fruit kept: T2 6359, Wald 28,693, 21 of 21 pairs.
+Unchanged. Without the 11 flagged fruit: $T^2$ 7586, Wald 30,705, 21 of 21 pairs. With the abnormal fruit kept: $T^2$ 6359, Wald 28,693, 21 of 21 pairs.
 
 ## Waiting for module 03a
 - Add the Box's M result (why the tests use separate covariances) and the normality result within cultivars (why they use a bootstrap). The tests themselves use no 03a result as input.

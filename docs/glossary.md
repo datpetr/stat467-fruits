@@ -4,7 +4,7 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 
 | Term | Plain definition |
 |---|---|
-| Hotelling's T2 | multivariate version of the t-test for a mean vector |
+| Hotelling's $T^2$ | multivariate version of the t-test for a mean vector |
 | MANOVA | tests whether several groups have the same mean vector |
 | Pillai's trace | MANOVA statistic that is less sensitive than the others to unequal covariances |
 | Principal component | a new variable that is a weighted sum of the original ones and carries as much variance as possible |
