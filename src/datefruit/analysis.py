@@ -1,4 +1,4 @@
-"""Statistical functions for modules 03 to 07. Stubs: each owner writes their own.
+"""Statistical functions for modules 02 to 07. Stubs: each owner writes their own.
 
 Reference values in the docstrings are from the first pilot run (Claude, 2026-12-06). They are only a
 check for your own result; a mismatch means a mistake or a different choice, so find out which.
@@ -20,6 +20,45 @@ from statsmodels.stats.multitest import multipletests
 from statsmodels.stats.oneway import anova_oneway
 
 from datefruit import config
+
+
+def eda_variable_summary(raw: pd.DataFrame, standardized: pd.DataFrame) -> pd.DataFrame:
+    """Describe the variables and compare skewness before and after transformation."""
+    numeric = raw[[*config.PREDICTORS, config.PCR_TARGET, config.DISCRETE]]
+    summary = numeric.agg(["min", "max", "mean", "std", "skew"]).T
+    summary = summary.rename(columns={"skew": "Raw skew", "std": "SD"})
+    summary["Transformed skew"] = standardized[config.PREDICTORS].skew()
+    summary.insert(0, "Type", "Continuous")
+    summary.loc[config.DISCRETE, "Type"] = "Discrete"
+    summary.loc[config.GROUP, "Type"] = "Categorical"
+    summary["Distinct values"] = raw[summary.index].nunique()
+    descriptions = {
+        "MINOR_AXIS": "Fruit width, measured along the short axis of the fitted ellipse (pixels).",
+        config.PCR_TARGET: "Fruit length, measured along the long axis of the fitted ellipse (pixels).",
+        config.DISCRETE: "Number of pixels inside the fruit outline.",
+        config.GROUP: "Cultivar label assigned to the fruit.",
+    }
+    for channel in ("RR", "RG", "RB"):
+        descriptions[f"Mean{channel}"] = f"Average pixel intensity in the {channel} channel."
+        descriptions[f"StdDev{channel}"] = f"Spread of pixel intensities in the {channel} channel."
+        descriptions[f"Skew{channel}"] = f"Asymmetry of pixel intensities in the {channel} channel."
+        descriptions[f"Kurtosis{channel}"] = (
+            f"Weight of extreme pixel intensities in the {channel} channel."
+        )
+    summary.insert(1, "What it measures", summary.index.map(descriptions))
+    return summary
+
+
+def eda_collinearity(
+    predictors: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.Series, pd.Series]:
+    """Return Pearson correlations, ranked distinct pairs and centred VIFs."""
+    correlation = predictors.corr()
+    upper = np.triu(np.ones(correlation.shape, dtype=bool), k=1)
+    pairs = correlation.where(upper).stack().dropna()
+    pairs = pairs.sort_values(key=lambda values: values.abs(), ascending=False).rename("Pearson r")
+    vif = pd.Series(np.linalg.inv(correlation).diagonal(), index=correlation.index, name="VIF")
+    return correlation, pairs, vif.sort_values(ascending=False)
 
 # ---- Module 03a: assumptions ---------------------------------------------------------------------
 

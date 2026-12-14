@@ -12,3 +12,6 @@ module 06,mean bootstrap ARI 0.983 at k = 2,notebooks/module_06_clustering.ipynb
 module 06,ARI against cultivar 0.262,notebooks/module_06_clustering.ipynb section 4,
 module 06,cluster sizes 550 light and 347 dark,notebooks/module_06_clustering.ipynb section 4,
 module 06,dark subtypes 211 (mostly Safavi) and 136 (mostly Iraqi and Berhi); silhouette 0.357 vs 0.271,notebooks/module_06_clustering.ipynb section 5,
+module 02,545.5 px median Dokol length,notebooks/module_02_eda.ipynb section 3,
+module 02,883.5 px median Safavi length,notebooks/module_02_eda.ipynb section 3,
+module 02,0.982 transformed correlation between mean RR and mean RG,notebooks/module_02_eda.ipynb section 2,

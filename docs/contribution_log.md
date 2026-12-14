@@ -5,7 +5,7 @@ Evidence of equal contribution (the guideline asks for it). Suggested: fill in p
 | Item | Owner | Reviewer | Explained to the group on |
 |---|---|---|---|
 | Module 01 | | | |
-| Module 02 | | | |
+| Module 02 | Sam | | |
 | Module 03a | | | |
 | Module 03b | Petr | | |
 | Module 04a | | | |

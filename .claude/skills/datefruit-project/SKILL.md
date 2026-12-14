@@ -153,7 +153,7 @@ Status as of 2026-12-09. The order follows the dependencies, so nobody waits for
 | 1 | Module 01 cleaning: files in `data/processed/`, notebook, conclusion | Petr | Every other module reads `clean_raw.csv`, `clean_z.csv`, `flagged_outliers.csv`. | done, awaiting review |
 | 2 | Review module 01 with the group (2 minutes); commit and push | Petr | Others must start from the same files. | open |
 | 3 | 03a assumptions: normality, Mardia, Box's M, Levene; write which statistic to trust | Sam | Its result (normality fails, covariances differ) decides the method in 03b and 05b, using the rule in protocol 3b. | open |
-| 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | open |
+| 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | done, awaiting review (2026-12-14) |
 | 4 | 04a PCA and PCR | Liza | Collinearity (max abs r 0.982) is the reason for PCA; 04b needs its component count. | open |
 | 4 | 05a LDA, push `cv_classifier` early | Liza | 05b calls it. | open |
 | 5 | 03b mean vectors and MANOVA | Petr | Needs the Box's M result of 03a. | all steps run (2026-12-13); Box's M and normality text waits for 03a |
