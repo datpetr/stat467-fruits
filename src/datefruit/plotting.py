@@ -86,6 +86,9 @@ def eda_cultivar_figure(raw: pd.DataFrame) -> Figure:
     return fig
 
 
+_QQ_SERIES = (("Raw", "x", 19), ("Transformed", "o", 10))
+
+
 def normal_qq_figure(raw: pd.DataFrame, transformed: pd.DataFrame, cultivar: str) -> Figure:
     """Compare normal Q-Q plots on a common within-cultivar display scale."""
     fig, grid = plt.subplots(4, 4, figsize=(11, 8), layout="constrained")
@@ -95,14 +98,13 @@ def normal_qq_figure(raw: pd.DataFrame, transformed: pd.DataFrame, cultivar: str
         for measure in ("Mean", "SD of", "Skew of", "Kurtosis of")
         for channel in ("RR", "RG", "RB")
     ]
+    color = CULTIVAR_COLORS[cultivar.upper()]
     for ax, column, label in zip(axes, config.PREDICTORS, labels):
-        for measurements, color, name in (
-            (raw, BLUE, "Raw"), (transformed, ORANGE, "Yeo–Johnson"),
-        ):
+        for measurements, (name, marker, size) in zip((raw, transformed), _QQ_SERIES):
             values = measurements[column]
             scaled = (values - values.mean()) / values.std()
             expected, observed = stats.probplot(scaled, fit=False)
-            ax.scatter(expected, observed, s=7, color=color, label=name, alpha=0.65)
+            ax.scatter(expected, observed, s=size, marker=marker, color=color, label=name, alpha=0.65)
         ax.axline((0, 0), slope=1, color=INK, linewidth=0.8, linestyle="--")
         ax.set_title(label, fontsize=9)
     for ax in axes[len(labels):]:
@@ -118,9 +120,8 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
     """Compare within-cultivar squared distances to a normal-reference curve."""
     fig, grid = plt.subplots(2, 4, figsize=(12, 6), sharex=True, sharey=True, layout="constrained")
     axes = grid.ravel()
-    series = (("Raw", "x", 19), ("Transformed", "o", 10))
     for ax, (cultivar, color) in zip(axes, CULTIVAR_COLORS.items()):
-        for scale, marker, size in series:
+        for scale, marker, size in _QQ_SERIES:
             observed = np.sort(distances[scale, cultivar])
             expected = stats.chi2.ppf(
                 (np.arange(len(observed)) + 0.5) / len(observed), len(config.PREDICTORS),
@@ -131,7 +132,7 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
     axes[-1].set_axis_off()
     proxies = [
         Line2D([], [], color=INK, marker=marker, linestyle="none", label=scale)
-        for scale, marker, _ in series
+        for scale, marker, _ in _QQ_SERIES
     ]
     axes[-1].legend(handles=proxies, loc="center", frameon=False)
     fig.supxlabel("Expected chi-square quantile")

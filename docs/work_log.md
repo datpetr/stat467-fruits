@@ -15,3 +15,4 @@ One dated line per person per working session: who, what, which files. Suggested
 | 2026-12-14 | Sam + Codex | Module 03a: within-cultivar normality, covariance checks, sensitivity reruns and the evidence for Module 03b | src/datefruit/, notebooks/module_03a_assumptions.ipynb, figures/mvn_qq.png, docs/conclusions/module_03a_conclusion.md, presentation/ |
 | 2026-12-14 | Sam + Codex | Module 03a: compact raw-to-transformed comparisons and expandable diagnostic detail | notebooks/module_03a_assumptions.ipynb |
 | 2026-12-14 | Sam + Codex | Module 03a: separate raw and transformed columns with highlighted signed changes | notebooks/module_03a_assumptions.ipynb |
+| 2026-12-14 | Sam + Codex | Module 03a: bold changes and consistent cultivar colours across tables and Q–Q plots | notebooks/module_03a_assumptions.ipynb, src/datefruit/plotting.py |
