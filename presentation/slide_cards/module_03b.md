@@ -1,4 +1,4 @@
-# Slide card: module 03b (draft until 03a adds Box's M)
+# Slide card: module 03b
 
 - Module / owner / presenter: 03b Mean vectors and MANOVA / Petr / Petr
 - Question (one sentence): Do the cultivars differ in their average size and colour, and by how much?
@@ -8,5 +8,5 @@
   - Wald 31,096 against a chance cutoff of 124 (step 4)
 - One figure (file): `figures/module_03b_eta2.png`
 - Conclusion (one sentence): the seven cultivars differ clearly in width and colour, width most of all.
-- If asked "why not ordinary MANOVA only?": the spread differs between cultivars, so a second test keeps each cultivar's own spread and uses a bootstrap; both agree.
+- If asked "why not ordinary MANOVA only?": the spread differs between cultivars (Box's M, p < 0.001, module 03a), so a second test keeps each cultivar's own spread and uses a bootstrap; both agree.
 - Terms to define on the slide: MANOVA, eta squared, bootstrap

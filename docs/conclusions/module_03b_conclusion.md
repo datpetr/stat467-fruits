@@ -1,6 +1,6 @@
 # Module 03b conclusion: Mean vectors and MANOVA
 
-Owner: Petr. Status: draft, all steps run (notebook `notebooks/module_03b_mean_vectors_manova.ipynb`, run 2026-12-13); waits for 03a to add the Box's M and normality evidence.
+Owner: Petr. Status: done, awaiting review (notebook `notebooks/module_03b_mean_vectors_manova.ipynb`, run 2026-12-13; evidence from 03a added 2026-12-14).
 
 ## Objective
 Test whether the cultivars differ in their mean vector and by how much.
@@ -72,11 +72,14 @@ The seven cultivars have different mean vectors of width and colour (MANOVA Pill
 ## Robustness (without outliers, with the abnormal fruit kept): unchanged or changed?
 Unchanged. Without the 11 flagged fruit: $T^2$ 7586, Wald 30,705, 21 of 21 pairs. With the abnormal fruit kept: $T^2$ 6359, Wald 28,693, 21 of 21 pairs.
 
-## Waiting for module 03a
-- Add the Box's M result (why the tests use separate covariances) and the normality result within cultivars (why they use a bootstrap). The tests themselves use no 03a result as input.
+## Assumptions checked and what was done when they failed
+Source: `notebooks/module_03a_assumptions.ipynb`, sections 2 and 3.
+- Equal covariances fail (Box's M: corrected $\chi^2 = 4738.99$, 546 df, p < 0.001; Levene rejects for 12 of 13 variables after Holm). We therefore use separate-covariance tests and show classical MANOVA as the course method.
+- Multivariate normality fails (Henze-Zirkler rejects in all 7 cultivars, p < 0.001). We therefore rely on the central limit theorem for the means and confirm with a bootstrap within each cultivar.
+- Both approaches lead to the same decision.
 
 ## Limitations
-- Covariance matrices differ between cultivars (evidence to be added from 03a), so classical p-values are approximate and are backed by a separate-covariance bootstrap.
+- Covariance matrices differ between cultivars (Box's M, module 03a), so classical p-values are approximate and are backed by a separate-covariance bootstrap.
 - Bootstrap p-values cannot go below 1/2001, so they are written as bounds.
 - No tree or batch identifier: independence of fruit is assumed.
 - A tiny p-value with n = 897 says little about size; use eta squared and the mean differences in pixels.
