@@ -378,6 +378,31 @@ def cluster_stability(df_z: pd.DataFrame, k: int, n_rep: int = 50) -> np.ndarray
     return np.array(scores)
 
 
+def clustering_variable_check(df_z: pd.DataFrame, ks: range) -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
+    """Repeat k-means with other variable sets to see whether the best number of groups depends on them.
+    Returns a summary (one row per set) and the labels (set -> one column per k). Compare silhouettes only within
+    a row, because each set has its own distances."""
+    p13 = df_z[config.PREDICTORS]
+    sets = {"All 13 variables": p13}
+    for ch in ("RR", "RG", "RB"):
+        sets[f"Width + 4 colour variables, channel {ch}"] = p13[["MINOR_AXIS", *[f"{m}{ch}" for m in ("Mean", "StdDev", "Skew", "Kurtosis")]]]
+    # width times sqrt(12): its variance equals that of the 12 standardized colour variables together
+    sets["Width weighted like all colour together"] = p13.assign(MINOR_AXIS=p13["MINOR_AXIS"] * np.sqrt(len(config.PREDICTORS) - 1))
+    sets["Width + mean of channel RR"] = p13[["MINOR_AXIS", "MeanRR"]]
+    main = cluster_labels(p13.to_numpy(), "kmeans", 2)
+    rows, labels = {}, {}
+    for name, data in sets.items():
+        x = data.to_numpy()
+        lab = pd.DataFrame({k: cluster_labels(x, "kmeans", k) for k in ks}, index=df_z.index)
+        sil = lab.apply(lambda column: silhouette_score(x, column))
+        ari = lab.apply(lambda column: adjusted_rand_score(df_z[config.GROUP], column))
+        rows[name] = {"best number of groups": sil.idxmax(), "silhouette, 2 groups": sil[2], "silhouette, 3 groups": sil[3],
+                      "ARI with light/dark, 2 groups": adjusted_rand_score(main, lab[2]),
+                      "best ARI with cultivar": ari.max(), "at number of groups": ari.idxmax()}
+        labels[name] = lab
+    return pd.DataFrame(rows).T.astype({"best number of groups": int, "at number of groups": int}), labels
+
+
 # ---- Module 07: CCA (bonus) -------------------------------------------------------------------------
 
 

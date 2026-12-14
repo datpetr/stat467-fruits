@@ -1,6 +1,6 @@
 # Module 06 conclusion: Clustering
 
-Owner: Petr. Status: done, awaiting review (notebook `notebooks/module_06_clustering.ipynb`, run 2026-12-11).
+Owner: Petr. Status: done, awaiting review (notebook `notebooks/module_06_clustering.ipynb`, run 2026-12-14).
 
 ## Objective
 Find out whether natural groups exist without the cultivar labels and whether they match the cultivars.
@@ -60,6 +60,13 @@ Every number comes from the module 06 notebook.
 
 **Conclusion:** these are colour clusters. 12 of the 13 variables are colour, so this reflects the choice of variables as well as the fruit.
 
+### Does the best number of groups depend on the variables?
+**Observation:** using one colour channel instead of three still gives 2 groups. Giving width the same weight as all colour together gives 3: wide fruit (mostly Rotana, Iraqi and Berhi), narrow light fruit (mostly Dokol and Deglet) and very dark fruit (almost only Safavi). Sogay is split between the first two.
+
+**Statistical evidence:** silhouette for 2 against 3 groups: all 13 variables 0.441 / 0.289; one channel 0.440 / 0.358 (RR), 0.448 / 0.372 (RG), 0.386 / 0.376 (RB, almost a tie); width weighted like colour 0.372 / 0.408; width and the mean of channel RR only 0.417 / 0.498. With equal weight, the 2-group split is no longer light against dark (ARI 0.213), and 5 groups match the cultivars better (ARI 0.786, against at most 0.502 with all 13 variables).
+
+**Conclusion:** changed. The repeated colour channels do not create the light and dark groups, but the small weight of width (1 variable of 13) does matter. We therefore call them two main **colour** groups, and do not claim that 2 is the only natural number of groups.
+
 ### Subgroups within the two clusters (exploratory)
 **Observation:** the dark cluster splits into two subgroups: one is mostly SAFAVI (darker, narrower fruit), the other mostly IRAQI and BERHI (less dark, wider). The light cluster does not split convincingly.
 
@@ -67,21 +74,21 @@ Every number comes from the module 06 notebook.
 
 **Conclusion:** there is evidence for two subtypes among the dark fruit, matching SAFAVI against IRAQI and BERHI, and no comparable evidence among the light fruit. This is an exploratory follow-up, suggested by the t-SNE and UMAP pictures, and the subgroups are less clear-cut than the main two.
 
-## Why two main groups, and why two subtypes among the dark fruit
+## Why two main colour groups, and why two subtypes among the dark fruit
 
-**Why two main groups.** The largest difference between the fruit is how light or dark they are. Light fruit average 121 in brightness (MeanRR) and dark fruit 67, and their colour skewness and kurtosis differ just as much (about 1.7 standard deviations). Twelve of the 13 variables describe colour, so this difference dominates. Statistically, 2 groups give the best scores, three methods find nearly the same split, and it is stable under resampling.
+**Why two main colour groups.** The largest difference across the 13 variables is how light or dark the fruit are. Light fruit average 121 in brightness (MeanRR) and dark fruit 67, and their colour skewness and kurtosis differ just as much (about 1.7 standard deviations). Twelve of the 13 variables describe colour, so this difference dominates. Statistically, 2 groups give the best scores, three methods find nearly the same split, and it is stable under resampling. If width gets the same weight as colour, 3 groups score best, so this is a statement about colour.
 
 **Why the dark fruit have two subtypes.** Dark fruit are not all alike. Safavi are very dark and narrow (brightness 53, width 493 px); Iraqi and Berhi are less dark and clearly wider (brightness 88, width 620 px). This gap is large enough to be detected: silhouette 0.357 against at most 0.271 for data with no subgroups.
 
-**Why the light fruit do not.** Deglet, Dokol, Rotana and Sogay are much closer to each other in colour (average brightness 108 to 124), so no clear dividing line appears: silhouette 0.230 against at most 0.223 without subgroups, and the methods disagree.
+**Why the light fruit do not.** Deglet, Dokol, Rotana and Sogay are much closer to each other in colour (average brightness 108 to 124), so no clear dividing line appears: silhouette 0.230 against at most 0.223 without subgroups, and the methods disagree. Their widths do differ (343 px for Dokol, 600 px for Rotana), but width is only 1 of the 13 variables.
 
 **Why the subtypes are not counted as main groups.** Their separation (0.357) is weaker than that of light against dark (0.441), 3 groups on the whole dataset are unstable, and we looked for them only after seeing the t-SNE and UMAP pictures.
 
-![Two main groups and the two dark subtypes](../../figures/clustering_groups.png)
+![Two main colour groups and the two dark subtypes](../../figures/clustering_groups.png)
 
-## Why we say there are two main groups, even though the dark fruit have subtypes
+## Why we say there are two main colour groups, even though the dark fruit have subtypes
 
-| Check | Light against dark (main groups) | The two dark subtypes |
+| Check | Light against dark (main colour groups) | The two dark subtypes |
 |---|---|---|
 | How well separated (silhouette) | **0.441** | 0.357 |
 | Random data with no groups reaches at most | 0.346 | 0.271 |
@@ -89,19 +96,20 @@ Every number comes from the module 06 notebook.
 | Agreement between the three methods | **0.76 to 0.87** | 0.66 to 0.85 |
 | How it was found | from all fruit, planned in advance | inside the dark group only, after seeing the t-SNE and UMAP pictures |
 
-1. Light against dark is the **largest** difference in the data; the subtypes are a smaller difference **inside** one of the two groups.
+1. Light against dark is the **largest** difference across the 13 variables; the subtypes are a smaller difference **inside** one of the two groups.
 2. Asking for three groups on all fruit does not give "light + the two dark subtypes": it splits the light fruit instead, scores much lower (0.289) and is unstable (0.674).
-3. So the subtypes are a second, weaker level: **two main groups, one of which has two subtypes.**
+3. So the subtypes are a second, weaker level: **two main colour groups, one of which has two subtypes.**
+4. This holds for the 13 variables as they are. With width weighted like all colour together, 3 groups score best.
 
 ## Module conclusion
-The 897 date fruit form two main groups, found without using the cultivar names: 550 light fruit (mostly Dokol, Rotana, Deglet and Sogay) and 347 dark fruit (mostly Safavi, Iraqi and Berhi). Two groups give the best scores (silhouette 0.441, above 0.346 for random data), agree across three methods and are stable under resampling (0.983 out of 1). The dark fruit have two subtypes: 211 very dark, narrow fruit (mostly Safavi) and 136 medium dark, wider fruit (mostly Iraqi and Berhi); the light fruit show no such split. The groups are driven by colour and do not recover the seven cultivars (agreement 0.262), and the border between them is not sharp.
+The 897 date fruit form two main colour groups, found without using the cultivar names: 550 light fruit (mostly Dokol, Rotana, Deglet and Sogay) and 347 dark fruit (mostly Safavi, Iraqi and Berhi). Two groups give the best scores (silhouette 0.441, above 0.346 for random data), agree across three methods and are stable under resampling (0.983 out of 1). The dark fruit have two subtypes: 211 very dark, narrow fruit (mostly Safavi) and 136 medium dark, wider fruit (mostly Iraqi and Berhi); the light fruit show no such split. The groups do not recover the seven cultivars (agreement 0.262), and the border between them is not sharp. They depend on colour making up 12 of the 13 variables: with width weighted like all colour together, three groups score best (silhouette 0.408 against 0.372 for two).
 
 ## Robustness (without outliers, with the abnormal fruit kept): unchanged or changed?
 Unchanged. Without the 11 flagged fruit: ARI 1.000 with the main result, silhouette 0.444. With the abnormal fruit kept: ARI 0.991, silhouette 0.440.
 
 ## Limitations
 - The best k (2) differs from the 7 cultivars; the labels are not the only structure.
-- Results depend on the scaling and on the variable set: 12 of 13 variables are colour (colour alone reproduces the 2 clusters, ARI 0.96; width alone does not, 0.05).
+- Results depend on the scaling and on the variable set: 12 of 13 variables are colour (colour alone reproduces the 2 clusters, ARI 0.96; width alone does not, 0.05). The best number of groups changes from 2 to 3 when width is weighted like all colour together.
 - The preprocessing was compared using `Class`, so the pipeline is not fully unsupervised.
 - A low agreement with `Class` does not mean the clusters are wrong.
 

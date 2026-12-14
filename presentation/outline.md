@@ -19,7 +19,7 @@
 
 ## Key message per finished module
 
-- Slide 10, clustering (`figures/clustering_groups.png`): **two main groups, light and dark fruit; the dark fruit have two subtypes** (mostly Safavi; mostly Iraqi and Berhi). We say two, not three, because the subtype split is weaker and exists only inside the dark group.
+- Slide 10, clustering (`figures/clustering_groups.png`): **two main colour groups, light and dark fruit; the dark fruit have two subtypes** (mostly Safavi; mostly Iraqi and Berhi). We say two, not three, because the subtype split is weaker and exists only inside the dark group.
 
 ## Rules for every slide
 

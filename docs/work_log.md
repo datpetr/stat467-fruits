@@ -17,4 +17,5 @@ One dated line per person per working session: who, what, which files. Suggested
 | 2026-12-14 | Sam + Codex | Module 03a: separate raw and transformed columns with highlighted signed changes | notebooks/module_03a_assumptions.ipynb |
 | 2026-12-14 | Sam + Codex | Module 03a: bold changes and consistent cultivar colours across tables and Q–Q plots | notebooks/module_03a_assumptions.ipynb, src/datefruit/plotting.py |
 | 2026-12-14 | Sam + Codex | Module 03a: short descriptions and null and alternative hypotheses for the assumption tests | notebooks/module_03a_assumptions.ipynb |
-| 2026-12-14 | Petr + Claude | Module 03b: Box's M and normality evidence from 03a added, status done; module 06 slide card wording | notebooks/module_03b_mean_vectors_manova.ipynb, docs/conclusions/module_03b_conclusion.md, presentation/slide_cards/module_03b.md, presentation/slide_cards/module_06.md |
+| 2026-12-14 | Petr + Claude | Module 03b: Box's M and normality evidence from 03a added, status done | notebooks/module_03b_mean_vectors_manova.ipynb, docs/conclusions/module_03b_conclusion.md, presentation/slide_cards/module_03b.md |
+| 2026-12-14 | Petr + Claude | Module 06: check of how the number of groups depends on the variables; "colour groups" wording (D21) | src/datefruit/analysis.py, notebooks/module_06_clustering.ipynb, figures/, docs/, presentation/ |
