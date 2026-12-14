@@ -13,10 +13,16 @@ from scipy import stats
 from scipy.cluster.hierarchy import cophenet, linkage
 from scipy.spatial.distance import pdist
 from sklearn.cluster import AgglomerativeClustering, KMeans
-from sklearn.metrics import adjusted_rand_score, calinski_harabasz_score, davies_bouldin_score, silhouette_score
+from sklearn.metrics import (
+    adjusted_rand_score,
+    calinski_harabasz_score,
+    davies_bouldin_score,
+    silhouette_score,
+)
 from sklearn.mixture import GaussianMixture
 from statsmodels.multivariate.manova import MANOVA
 from statsmodels.stats.multitest import multipletests
+from statsmodels.stats.multivariate import test_cov_oneway
 from statsmodels.stats.oneway import anova_oneway
 
 from datefruit import config
@@ -63,25 +69,97 @@ def eda_collinearity(
 # ---- Module 03a: assumptions ---------------------------------------------------------------------
 
 
-def mardia_test(x: np.ndarray) -> dict:
-    """Mardia skewness and kurtosis. Keys: skew_stat, skew_p, kurt_b2, kurt_z.
-    Pilot (13 predictors): skewness 17,179 raw and 4,578 transformed; kurtosis z 136.2 and 16.1."""
-    raise NotImplementedError
+def univariate_normality(predictors: pd.DataFrame) -> pd.DataFrame:
+    """Return Shapiro-Wilk and shape diagnostics for a single sample."""
+    shapiro = stats.shapiro(predictors.to_numpy(), axis=0)
+    return pd.DataFrame({
+        "W": shapiro.statistic,
+        "Shapiro p": shapiro.pvalue,
+        "Skewness": predictors.skew(),
+        "Excess kurtosis": predictors.kurt(),
+    }).rename_axis("Variable")
 
 
-def mahalanobis_outliers(x: np.ndarray, alpha: float = 0.001) -> pd.Series:
-    """Squared Mahalanobis distance and flag above the chi-square cut-off. Pilot: 15 raw, 11 transformed."""
-    raise NotImplementedError
+def _whiten(x: np.ndarray, ddof: int) -> np.ndarray:
+    """Centre rows and give their covariance an identity matrix."""
+    centered = x - x.mean(axis=0)
+    lower = np.linalg.cholesky(np.atleast_2d(np.cov(x, rowvar=False, ddof=ddof)))
+    return np.linalg.solve(lower, centered.T).T
 
 
-def box_m(groups: list[np.ndarray]) -> dict:
-    """Box's M (use log-determinants). Keys: m, chi2, df, p. Pilot: 7,065.6 raw, 4,739.0 transformed, df 546, p = 0."""
-    raise NotImplementedError
+def mahalanobis_distances(x: np.ndarray) -> np.ndarray:
+    """Return squared distances from the sample centre using sample covariance."""
+    return np.sum(_whiten(x, ddof=1) ** 2, axis=1)
+
+
+def mardia_test(x: np.ndarray) -> dict[str, float]:
+    """Return Mardia's skewness chi-square and kurtosis z tests."""
+    n, p = x.shape
+    whitened = _whiten(x, ddof=0)
+    inner_products = whitened @ whitened.T
+    skew_stat = n / 6 * np.mean(inner_products ** 3)
+    skew_df = p * (p + 1) * (p + 2) // 6
+    kurt_b2 = np.mean(inner_products.diagonal() ** 2)
+    expected_kurt = p * (p + 2)
+    kurt_z = (kurt_b2 - expected_kurt) / np.sqrt(8 * expected_kurt / n)
+    return {
+        "skew_stat": skew_stat,
+        "skew_p": stats.chi2.sf(skew_stat, skew_df),
+        "kurt_b2": kurt_b2,
+        "kurt_z": kurt_z,
+        "kurt_p": 2 * stats.norm.sf(abs(kurt_z)),
+    }
+
+
+def henze_zirkler_test(x: np.ndarray) -> dict[str, float]:
+    """Return the Henze-Zirkler statistic and its lognormal tail probability."""
+    n, p = x.shape
+    whitened = _whiten(x, ddof=0)
+    d2 = np.sum(whitened ** 2, axis=1)
+    pair_d2 = pdist(whitened, metric="sqeuclidean")
+    beta = (n * (2 * p + 1) / 4) ** (1 / (p + 4)) / np.sqrt(2)
+    b2 = beta ** 2
+    pair_term = (n + 2 * np.exp(-b2 * pair_d2 / 2).sum()) / n ** 2
+    centre_term = np.exp(-b2 * d2 / (2 * (1 + b2))).mean()
+    hz = n * (
+        pair_term - 2 * (1 + b2) ** (-p / 2) * centre_term + (1 + 2 * b2) ** (-p / 2)
+    )
+
+    # Moments under the normal null, used to fit a lognormal reference.
+    a = 1 + 2 * b2
+    w = (1 + b2) * (1 + 3 * b2)
+    mu = 1 - a ** (-p / 2) * (1 + p * b2 / a + p * (p + 2) * b2 ** 2 / (2 * a ** 2))
+    a_term = 1 + 2 * p * b2 ** 2 / a ** 2 + 3 * p * (p + 2) * b2 ** 4 / (4 * a ** 4)
+    w_term = 1 + 3 * p * b2 ** 2 / (2 * w) + p * (p + 2) * b2 ** 4 / (2 * w ** 2)
+    variance = 2 * (1 + 4 * b2) ** (-p / 2) + 2 * a ** (-p) * a_term - 4 * w ** (-p / 2) * w_term
+    log_var = np.log1p(variance / mu ** 2)
+    hz_p = stats.lognorm.sf(hz, np.sqrt(log_var), scale=mu * np.exp(-log_var / 2))
+    return {"hz": hz, "hz_p": hz_p}
+
+
+def box_m(groups: list[np.ndarray]) -> dict[str, float]:
+    """Return Box's M and its corrected chi-square statistic."""
+    covariances = [np.atleast_2d(np.cov(group, rowvar=False)) for group in groups]
+    result = test_cov_oneway(covariances, [len(group) for group in groups])
+    return {
+        "m": result.statistic_base,
+        "chi2": result.statistic_chi2,
+        "df": int(result.df_chi2),
+        "p": result.pvalue_chi2,
+    }
 
 
 def levene_by_variable(df: pd.DataFrame, cols: list[str], group: str) -> pd.DataFrame:
-    """Median-centred Levene test per variable. Expected: 13 of 13 reject raw, 12 of 13 transformed."""
-    raise NotImplementedError
+    """Return median-centred Levene tests and the largest-to-smallest SD ratios."""
+    groups = [subset[cols].to_numpy() for _, subset in df.groupby(group)]
+    levene = stats.levene(*groups, center="median", axis=0)
+    group_sd = df.groupby(group)[cols].std()
+    return pd.DataFrame({
+        "F": levene.statistic,
+        "Levene p": levene.pvalue,
+        "Holm p": multipletests(levene.pvalue, method="holm")[1],
+        "Max/min SD": group_sd.max() / group_sd.min(),
+    }).rename_axis("Variable")
 
 
 # ---- Module 03b: mean vectors and MANOVA ----------------------------------------------------------

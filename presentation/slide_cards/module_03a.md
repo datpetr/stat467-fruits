@@ -1,0 +1,8 @@
+# Slide card for Module 03a · Distributional assumptions
+
+- **Owner and presenter.** Sam.
+- **Question.** Can we assume joint normality and equal covariance across date cultivars?
+- **Three results.** Henze–Zirkler rejects for all seven transformed cultivars (§2). Box's corrected χ² = 4,738.99 (546 df, p < 0.001) and Holm-adjusted Levene rejects for 12 of 13 transformed predictors (§3). Source is `notebooks/module_03a_assumptions.ipynb`.
+- **Figure.** `figures/mvn_qq.png`
+- **Conclusion.** Use separate cultivar covariances and confirm inference on mean differences with a within-cultivar bootstrap.
+- **Terms to define.** Q–Q plot, joint normality, Box's M.

@@ -32,6 +32,9 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Pearson correlation | strength and direction of a linear association, on a scale from −1 to 1 |
 | Variance inflation factor (VIF) | how much overlap with other predictors inflates the variance of a regression coefficient |
 | Colour channels RR, RG, RB | three colour measurements of the fruit image; the source paper does not define the letters (probably red, green, blue) |
+| Q–Q plot | compares observed quantiles with those expected under a reference distribution |
+| Joint normality | every linear combination of the variables follows a normal distribution |
+| Box's M | tests whether groups have the same covariance matrix, which describes their spread and how their variables vary together |
 
 ## Cultivar names (ours and the source paper's)
 

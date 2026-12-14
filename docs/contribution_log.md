@@ -6,7 +6,7 @@ Evidence of equal contribution (the guideline asks for it). Suggested: fill in p
 |---|---|---|---|
 | Module 01 | | | |
 | Module 02 | Sam | | |
-| Module 03a | | | |
+| Module 03a | Sam | | |
 | Module 03b | Petr | | |
 | Module 04a | | | |
 | Module 04b | | | |

@@ -15,3 +15,6 @@ module 06,dark subtypes 211 (mostly Safavi) and 136 (mostly Iraqi and Berhi); si
 module 02,545.5 px median Dokol length,notebooks/module_02_eda.ipynb section 3,
 module 02,883.5 px median Safavi length,notebooks/module_02_eda.ipynb section 3,
 module 02,0.982 transformed correlation between mean RR and mean RG,notebooks/module_02_eda.ipynb section 2,
+module 03a,Henze–Zirkler rejects for 7 of 7 transformed cultivars,notebooks/module_03a_assumptions.ipynb section 2,
+module 03a,"Box corrected chi-square 4,738.99 (546 df; p < 0.001)",notebooks/module_03a_assumptions.ipynb section 3,
+module 03a,Holm-adjusted Levene rejects for 12 of 13 transformed predictors,notebooks/module_03a_assumptions.ipynb section 3,

@@ -1,60 +1,77 @@
-# Module 03a conclusion: Distributional assumptions
+# Module 03a · Distributional assumptions
 
-Owner: see `docs/modules/module_03a.md`. Status: not started. Suggested structure; keep what is useful.
+Owner: Sam. Status: done, awaiting Petr's review and group explain-back.
 
 ## Objective
-Decide whether $T^2$ and MANOVA assumptions hold and which statistic to trust.
+
+Check whether the 13 predictors are jointly normal within date cultivars and whether the cultivars share a covariance matrix. Use the results to guide inference in Module 03b.
 
 ## Definitions
-One sentence for each technical term used below.
-- Shapiro-Wilk test: tests whether one variable is normal; H0: normal.
-- Q-Q plot: observed quantiles against normal quantiles; a straight line means normal.
-- Mardia test: tests multivariate skewness and kurtosis.
-- Squared Mahalanobis distance: distance of a point from the centre that accounts for correlations; roughly chi-square with p degrees of freedom under normality.
-- Box's M test: tests whether covariance matrices are equal in all groups.
-- Levene test: tests equal variances of one variable across groups.
+
+- **Shapiro–Wilk** checks the shape of one variable against a normal distribution.
+- **Q–Q plot** compares observed quantiles with quantiles expected under a reference distribution. Points near the diagonal agree with the reference.
+- **Mardia's tests** assess multivariate skewness and kurtosis. Skewness measures asymmetry, and excess kurtosis measures tail weight relative to a normal distribution.
+- **Henze–Zirkler** measures how far the joint distribution is from multivariate normality.
+- **Squared Mahalanobis distance** measures how far a fruit is from its cultivar centre, accounting for the variables' spreads and correlations.
+- **Covariance condition number** is the ratio of the largest variance to the smallest variance across directions. A large value indicates that estimates involving the inverse covariance can be sensitive to small changes in the data.
+- **Box's M** compares covariance matrices across cultivars. **Median-centred Levene** compares the variance of one variable across cultivars.
 
 ## Results
-One block per figure or table. Every number comes from your notebook.
 
-### Univariate normality table, raw and transformed
-**Observation:** 
+Source for all results: `notebooks/module_03a_assumptions.ipynb`.
 
-**Statistical evidence:** 
+### Univariate normality and normal Q–Q plots (§1)
 
-**Conclusion:** 
+**Observation.** The transformation reduced the largest absolute skew and excess kurtosis within every cultivar. In Safavi, the low tail of transformed RG intensity kurtosis still bends away from the normal Q–Q line.
 
-### Mardia and Henze-Zirkler tests
-**Observation:** 
+**Statistical evidence.** That predictor has skew −1.727, excess kurtosis 7.121 and Shapiro–Wilk W = 0.900 (p < 0.001). Shapiro–Wilk rejects for 9 of the 13 transformed Safavi predictors at the nominal 5% level.
 
-**Statistical evidence:** 
+**Conclusion.** The transformation improved the marginal distributions, and Safavi still shows substantial departure from normality.
 
-**Conclusion:** 
+### Mardia and Henze–Zirkler tests (§2)
 
-### Mahalanobis Q-Q plot (`figures/mvn_qq.png`)
-**Observation:** 
+**Observation.** Joint normality remains unsupported across cultivars after transformation.
 
-**Statistical evidence:** 
+**Statistical evidence.** On the transformed scale, Mardia's skewness test and Henze–Zirkler both reject in all seven cultivars (all p < 0.001). Mardia's kurtosis test rejects in four cultivars and has its largest z in Safavi (32.470). The transformed covariance condition numbers range from about 383 to 911.
 
-**Conclusion:** 
+**Conclusion.** Use the diagnostic plots and resampling evidence when interpreting mean-vector tests.
 
-### Box's M and Levene per variable
-**Observation:** 
+### Mahalanobis Q–Q plot (§2, `figures/mvn_qq.png`)
 
-**Statistical evidence:** 
+**Observation.** The upper-tail departures are smaller after transformation in most cultivars and remain particularly visible in Safavi.
 
-**Conclusion:** 
+**Statistical evidence.** The largest squared distance falls from 169.86 to 117.49 in Safavi and from 120.58 to 53.95 in Dokol.
+
+**Conclusion.** Some fruit remain much farther from their cultivar centre than the normal reference suggests.
+
+### Box's M and Levene (§3)
+
+**Observation.** Covariance differences persist after transformation, with large spread differences for individual intensity variables.
+
+**Statistical evidence.** Box's corrected χ² = 4,738.99 (546 df, p < 0.001). Median-centred Levene rejects for 12 of 13 transformed predictors after Holm adjustment, and the largest cultivar SD of mean RR intensity is 2.80 times the smallest.
+
+**Conclusion.** Use separate covariance estimates for the cultivars.
+
+### Sensitivity to unusual fruit (§4)
+
+**Observation.** Removing flagged fruit reduces the covariance contrast. Restoring the excluded Safavi fruit strongly changes the shape of its raw width distribution.
+
+**Statistical evidence.** Without the flagged fruit, Henze–Zirkler still rejects in all seven cultivars, and Box's corrected χ² is 4,549.34 (p < 0.001). Restoring the excluded width moves Safavi skew from 0.195 to −4.140, and raw width still differs in variance across cultivars (Levene p = 0.010).
+
+**Conclusion.** The joint-normality and covariance conclusions are unchanged after removing the flagged fruit. The restored-width check supports unequal variance for width. The cleaning log has partial measurements for the excluded fruit, so the check covers width only.
 
 ## Module conclusion
-(Summary: three to five sentences. Every number comes from the results above.)
+
+Joint normality remains unsupported after transformation, including in Safavi, where the transformed distance plot still has a pronounced upper tail. The central limit theorem motivates approximate inference for means, and a within-cultivar bootstrap checks it because the smallest cultivar has 65 fruit for 13 predictors and heavy tails remain. Box's M and the median-centred Levene tests support separate covariance estimates, with a null-centred within-cultivar bootstrap for differences in mean vectors. For Module 03b, report Pillai's trace as the course MANOVA statistic and use the bootstrapped Wald test to support the inference.
 
 ## Limitations
-- With n = 897 the tests reject for small deviations, so judge size with plots and effect sizes.
-- Box's M is itself sensitive to non-normality.
-- Residual-based checks are approximate because fitting creates dependence.
+
+- Box's M is sensitive to non-normality. The median-centred Levene tests corroborate differences in individual spreads.
+- Squared distances use the centre and covariance estimated from the same fruit. The chi-square line is an approximate visual reference.
+- The data have no tree, lot or imaging-batch identifiers, so independence cannot be checked.
 
 ## References
-- Mardia, K. V. (1970). Measures of multivariate skewness and kurtosis with applications. Biometrika 57(3), 519-530.
-- Box, G. E. P. (1949). A general distribution theory for a class of likelihood criteria. Biometrika 36, 317-346.
-- Software: Python with numpy, pandas, scipy, scikit-learn, statsmodels, factor-analyzer, matplotlib (versions in `uv.lock`).
-- Check every reference before the final slide.
+
+- Mardia, K. V. (1970). Measures of multivariate skewness and kurtosis with applications. *Biometrika*, 57(3), 519–530. [Paper](https://doi.org/10.1093/biomet/57.3.519)
+- Henze, N., & Zirkler, B. (1990). A class of invariant consistent tests for multivariate normality. *Communications in Statistics—Theory and Methods*, 19(10), 3595–3617. [Paper](https://doi.org/10.1080/03610929008830400)
+- Box, G. E. P. (1949). A general distribution theory for a class of likelihood criteria. *Biometrika*, 36(3–4), 317–346. [Paper](https://doi.org/10.1093/biomet/36.3-4.317)
