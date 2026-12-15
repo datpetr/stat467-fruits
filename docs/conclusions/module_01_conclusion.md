@@ -23,7 +23,7 @@ Every number comes from the module 01 notebook.
 
 **Statistical evidence:** 898 x 35; 0 missing; 0 duplicate rows; DOKOL 204, SAFAVI 199, ROTANA 166, DEGLET 98, SOGAY 94, IRAQI 72, BERHI 65; `Class` forms exactly 7 runs in file order.
 
-**Conclusion:** no imputation or de-duplication is needed; classification is judged against the majority-class baseline; every split or cross-validation must shuffle with `config.SEED`.
+**Conclusion:** no imputation or de-duplication is needed; every split, bootstrap sample or cross-validation fold must shuffle with `config.SEED`.
 
 ### Abnormal fruit (`MINOR_AXIS` 2.28 px) and its removal
 **Observation:** one SAFAVI fruit (raw row 615) is a very thin object, 1222.7 px long and 2.28 px wide; its area matches an ellipse of those axes, so it is internally consistent but not a date fruit.
@@ -42,19 +42,19 @@ Every number comes from the module 01 notebook.
 ### Transform comparison, distributions and spread (`figures/dist_before_after.png`)
 **Observation:** z-score and median/IQR leave the shape unchanged; Yeo-Johnson removes the heavy right tails of the Skew and Kurtosis variables; quantile-to-normal creates extreme values. The remaining non-normality is two-peaked size and mean variables (cultivar mixture) and unequal spread between cultivars.
 
-**Statistical evidence:** max |skew| 4.457 (raw, z, median/IQR), 0.303 (Yeo-Johnson), 0.015 (quantile); extreme cells 486 / 486 / 486 / 0 / 27; LDA CV accuracy (transform refitted in each fold) 0.912 / 0.912 / 0.912 / 0.925 / 0.889; k-means ARI with `Class` 0.528 raw, 0.457 z, 0.256 median/IQR, 0.493 Yeo-Johnson; |skew| smaller for 12 of 13 variables; KurtosisRB excess kurtosis 43.95 to -0.82; max |z| 3.84; within-class SD ratio up to 2.8 (MeanRR) and 2.7 (MeanRG); tail rule flags 0 variables.
+**Statistical evidence:** max |skew| 4.457 (raw, z, median/IQR), 0.303 (Yeo-Johnson), 0.015 (quantile); extreme cells 486 / 486 / 486 / 0 / 27; |skew| smaller for 12 of 13 variables; KurtosisRB excess kurtosis 43.95 to -0.82; max |z| 3.84; within-class SD ratio up to 2.8 (MeanRR) and 2.7 (MeanRG); tail rule flags 0 variables.
 
-**Conclusion:** the transform matters, the scaler does not for scale-invariant methods; Yeo-Johnson then z-score is kept, no second transform is needed. The Kurtosis exponents (about -1.1 to -1.8) are hard to interpret, so profiles use `clean_raw.csv`.
+**Conclusion:** Yeo-Johnson then z-score is kept: it removes the long tails without creating extreme values, and no second transform is needed. The Kurtosis exponents (about -1.1 to -1.8) are hard to interpret, so means and intervals use `clean_raw.csv`. A side check with the cultivar labels (LDA accuracy, k-means agreement) stays in the notebook but is not used for the decision, because classification and clustering were removed from the scope (D23).
 
 ### Multivariate outliers and collinearity
 **Observation:** 11 fruit are far from the centre, spread over five cultivars; the predictors are nearly linearly dependent.
 
 **Statistical evidence:** 11 fruit beyond chi-square 0.999, 13 df (34.5); largest d2 69.8 (raw row 262, DOKOL); DOKOL 5, ROTANA 2, SOGAY 2, DEGLET 1, SAFAVI 1; max |r| 0.982; determinant of the correlation matrix 8.6e-10.
 
-**Conclusion:** the 11 are kept and listed in `data/processed/flagged_outliers.csv` so every module drops the same fruit in its robustness rerun; the near-singular matrix is the reason for PCA, PCR and factor analysis.
+**Conclusion:** the 11 are kept and listed in `data/processed/flagged_outliers.csv` so every module drops the same fruit in its robustness rerun; the near-singular matrix is the reason for PCA and PCR.
 
 ## Module conclusion
-The raw file is complete (898 x 35, no missing values, no duplicates) but sorted by class. One thin object (2.28 px wide, aspect ratio 535.5) is a measurement artifact and was removed, leaving 897 rows. The 19 variables kept out of P13 are redundant, calculated from the PCR target, or left out by choice; none because of their relation to `Class`. Yeo-Johnson plus z-score cuts the largest |skew| from 4.457 to 0.303 and gives the best LDA accuracy (0.925) of five options; the remaining issues are two-peaked variables and unequal spread between cultivars. Eleven multivariate outliers are kept and flagged. Four files are written in `data/processed/`.
+The raw file is complete (898 x 35, no missing values, no duplicates) but sorted by class. One thin object (2.28 px wide, aspect ratio 535.5) is a measurement artifact and was removed, leaving 897 rows. The 19 variables kept out of P13 are redundant, calculated from the PCR target, or left out by choice; none because of their relation to `Class`. Yeo-Johnson plus z-score cuts the largest |skew| from 4.457 to 0.303 and leaves no extreme values (0 against 486 untransformed); the remaining issues are two-peaked variables and unequal spread between cultivars. Eleven multivariate outliers are kept and flagged. Four files are written in `data/processed/`.
 
 ## Assumptions checked and what was done when they failed
 Heavy tails and skew: Yeo-Johnson. Normality itself is tested in module 03a. Unequal spread between cultivars is handled in 03a and 03b.
@@ -63,8 +63,7 @@ Heavy tails and skew: Yeo-Johnson. Normality itself is tested in module 03a. Une
 Cleaning itself: the abnormal fruit is documented, not imputed. The effect of keeping it and of dropping the 11 flagged fruit is checked in each module that uses the data (notably 04a PCR).
 
 ## Limitations
-- `clean_z.csv` is transformed using all rows, so it must not be used for cross-validation: PCR, LDA and QDA start from `clean_raw.csv` and fit the transform inside each training fold.
-- The preprocessing was compared using `Class` (LDA accuracy, k-means agreement), so it is not fully label-free.
+- `clean_z.csv` is transformed using all rows, so it must not be used for cross-validation: PCR starts from `clean_raw.csv` and fits the transform inside each training fold.
 - The data have no tree or batch identifier, so independence of fruit is assumed and cannot be checked.
 - SOLIDITY and EXTENT cannot be derived from the other variables and were left out without a decision by the group (D06).
 - Lengths are in pixels, not in physical units.
