@@ -1,0 +1,58 @@
+# Module 04a · Liza · Slides 8 and 9
+
+[Notebook](../../notebooks/module_04a_pca_pcr.ipynb) · [Detailed findings](../../docs/conclusions/module_04a_conclusion.md) · [Number trace](../number_trace.csv)
+
+## Slide 8 · The first four components capture 90.8% of the variation
+
+**Presenter** · Liza · 90 seconds\
+**Question** · Can we summarize the fruit in fewer measurements while preserving width?\
+**Figure** · [Cumulative variance](../../figures/module_04a_cumulative.png)\
+**Terms** · A principal component combines measurements into a new variable. The score is one fruit’s value on that component. Cumulative explained variance is the share of total variation retained so far.
+
+| Key number | Meaning | Notebook cell |
+|---|---|---|
+| 13 | Original predictors, width and twelve colour summaries | `3f114de1` |
+| 86.8% | Variation retained by three PCs | `variance-table` |
+| 90.8% | Variation retained by four PCs | `variance-table` |
+
+**Conclusion** · Four scores reach our descriptive target and preserve width more closely than three.
+
+### Suggested explanation
+
+Sam showed that several colour measurements move together. We wanted to know how much detail we could keep if we replaced our original measurements with a shorter description of each fruit.
+
+We standardized the measurements so the units would give no single variable a head start. PCA then combines them into scores that are uncorrelated with one another. The first mainly reflects colour level, the second variation in colour across a fruit, and the third width.
+
+Follow the curve from three to four. That step takes us past our 90% target. We also checked what it buys us in pixels. Reconstructing width from three scores missed by about 34 pixels on average. With four, that fell to about 19. Width was already an input. Could the same number of scores predict a different measurement, the fruit’s length?
+
+## Slide 9 · Full PCR matches regression on transformed inputs
+
+**Presenter** · Liza · 90 seconds\
+**Question** · How many components predict length best on held-out fruit?\
+**Figure** · [Held-out length error](../../figures/module_04a_pcr_comparison.png)\
+**Terms** · PCR fits a regression on component scores. Ordinary least squares (OLS) minimizes squared training errors. RMSE measures prediction error in pixels and gives larger misses more weight.
+
+| Key number | Meaning | Notebook cell |
+|---|---|---|
+| 95.1 px | Width alone | `pcr-results` |
+| 86.5 px | PCR with four components | `pcr-results` |
+| 64.7 px | Selected PCR with all 13 components and OLS on transformed inputs | `pcr-results` |
+
+**Conclusion** · The full model improved on width alone overall, and keeping all components gave no reduction in dimension.
+
+### Suggested explanation
+
+We predicted length on fruit held out of training. Shorter bars mean smaller prediction errors. Every method faced the same fruit. We picked the number of scores inside the training data, repeating the transformation and PCA each time.
+
+The four scores from our descriptive choice beat width alone. But all five training sets selected all 13 components. A measurement can vary very little across the sample and still help predict length.
+
+Look at the last two bars. When we keep every component, PCA rotates the coordinates and preserves all the information available to a linear regression. That explains the tie. The small improvement over raw regression came from transforming the inputs.
+
+The overall result also hides differences. PCR substantially improved predictions for Safavi, while width alone worked better for three cultivars. We also saw systematic errors at different fruit sizes.
+
+## If asked
+
+- **Why four when Kaiser gives three and parallel analysis two?** We chose a compact description exceeding 90% and checked the width gain. These criteria ask different questions. PC4 adds the most detail for RR kurtosis and width.
+- **How did you avoid leakage?** The descriptive scores stay in PCA. We re-estimated all transformations and axes inside each training split. The inner folds chose the count. The outer folds measured error.
+- **How stable was the result?** Removing the 11 flagged fruit changed little. Restoring the measurement with width 2.28 pixels reversed the PCR comparison with raw OLS. The cleaning decision preceded regression.
+- **What can we generalize?** Errors varied by cultivar and size. We have no batch identifiers with which to test performance on a new imaging batch.

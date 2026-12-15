@@ -12,7 +12,7 @@ These are the instructor's requirements. Tick when done.
 - [ ] 1 Exploratory data analysis (module 02)
 - [ ] 2 Inference about a mean vector (03b)
 - [ ] 3 Comparison of several multivariate means (03b)
-- [ ] 4 PCA and PCR (04a); the email of 2026-12-15 names only PCA, so ask whether PCR is still required (D23)
+- [x] 4 PCA and PCR (04a) complete, pending team review. Liza confirmed that PCR is included (D29).
 - ~~5 Factor analysis and rotation~~ removed from the scope (D23)
 - ~~6 Discrimination and classification~~ removed (D23)
 - ~~7 Clustering~~ removed (D23)

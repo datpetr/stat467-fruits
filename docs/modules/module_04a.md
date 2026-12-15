@@ -23,7 +23,10 @@ PCA on P13. PCR: predictors P13, target `MAJOR_AXIS` (px).
 4. PCR with 5-fold CV stratified by cultivar, k = 1 to 13, transform and PCA refitted inside each training fold. Compare with OLS **on the same transformed predictors** (identical to PCR with all 13), OLS on raw predictors, and MINOR_AXIS alone. Choose k inside the training folds (nested CV). If k = 13, say there is no dimension reduction.
 
 ## Output
-`figures/pca_and_pcr.png`, loadings table, PCR table, conclusion file.
+- [PCA and PCR curves](../../figures/pca_and_pcr.png) and [executed notebook](../../notebooks/module_04a_pca_pcr.ipynb)
+- [Variance](../../figures/module_04a_variance.csv), [correlation loadings](../../figures/module_04a_loadings.csv) and [PCR results](../../figures/module_04a_pcr.csv)
+- [Conclusion and limitations](../conclusions/module_04a_conclusion.md) and [slide card for slides 8 and 9](../../presentation/slide_cards/module_04a.md)
+- [Slide 8 chart](../../figures/module_04a_cumulative.png) and [slide 9 chart](../../figures/module_04a_pcr_comparison.png)
 
 ## Compare
 k components vs all 13; PCR vs OLS vs MINOR_AXIS alone vs mean baseline.
@@ -37,10 +40,10 @@ These are only a check. Reproduce them with your own code and `config.SEED`; if 
 Question, three numbers with their source, one figure, one conclusion, terms to define.
 
 ## Suggested definition of done
-- [ ] Functions written in `src/datefruit/` and the notebook runs top to bottom.
-- [ ] Each figure and table has Observation, Statistical evidence, Conclusion.
-- [ ] Conclusion file filled in; slide card written; glossary terms added.
-- [ ] Key result rerun without the fruit flagged as outliers, and with the abnormal fruit kept where it matters (protocol section 4), and noted.
+- [x] Functions written in `src/datefruit/` and the notebook runs top to bottom.
+- [x] Each figure and table has Observation, Statistical evidence, Conclusion.
+- [x] Conclusion file filled in; slide card written; glossary terms added.
+- [x] Key result rerun without the fruit flagged as outliers, and with the abnormal fruit kept where it matters (protocol section 4), and noted.
 - [ ] Reviewed by Petr and explained to the group in about 2 minutes.
 
 ## Summary at the end of the module

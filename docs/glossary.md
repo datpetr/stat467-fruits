@@ -7,7 +7,19 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Hotelling's $T^2$ | multivariate version of the t-test for a mean vector |
 | MANOVA | tests whether several groups have the same mean vector |
 | Pillai's trace | MANOVA statistic that is less sensitive than the others to unequal covariances |
-| Principal component | a new variable that is a weighted sum of the original ones and carries as much variance as possible |
+| Principal component analysis (PCA) | combines measurements into uncorrelated variables called principal components. Each successive component captures as much remaining variance as possible |
+| Principal component and score | a component is a weighted sum of the measurements. A score is its value for one fruit |
+| Eigenvalue | the variance carried by one component |
+| Cumulative explained variance | the share of all predictor variation captured by the components kept together |
+| Scree plot and Kaiser rule | the plot orders eigenvalues from large to small. On a correlation matrix Kaiser keeps eigenvalues above one |
+| Correlation loading | the correlation between a measurement and a component score. Its square gives the share of that measurement’s variance the component captures |
+| Width reconstruction | approximate the input width from retained scores and convert the result back to pixels |
+| Ordinary least squares (OLS) | fits a linear regression by minimizing the sum of squared training errors |
+| Principal components regression (PCR) | uses the first few or all component scores as the predictors in a linear regression |
+| Nested cross-validation | inner training splits select the number of components. Outer held-out fruit measure prediction error |
+| Residual | observed length minus predicted length. A positive value means the prediction was too low |
+| Root mean squared error (RMSE) | the square root of the average squared error. Large misses carry extra weight. Here the units are pixels |
+| Mean absolute error (MAE) | the average size of the errors, ignoring their sign |
 | Parallel analysis | keeps components whose eigenvalue exceeds what random data would give |
 | Cross-validation | repeated train/test splits to estimate accuracy on new data |
 | Leakage | a predictor that is calculated from the target, or is not available when predicting |

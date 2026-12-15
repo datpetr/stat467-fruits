@@ -9,4 +9,5 @@ Evidence of equal contribution (the guideline asks for it). Suggested: fill in p
 | Module 03a | Sam | | |
 | Module 03b | Petr | | |
 | Module 04a | Liza | | |
+| Slide cards and figures for slides 8 and 9 (PCA and PCR) | Liza | | |
 | Deck | | | |

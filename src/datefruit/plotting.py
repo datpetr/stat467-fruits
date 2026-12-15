@@ -230,3 +230,48 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
     fig.supylabel("Observed squared Mahalanobis distance")
     fig.suptitle("Joint normality by cultivar before and after transformation")
     return fig
+
+
+def pca_variance_figure(summary: pd.DataFrame) -> Figure:
+    """Slide 8. Show the first crossing of the descriptive variance target."""
+    cumulative = summary["cumulative_pct"]
+    count = cumulative.ge(90).idxmax()
+    fig, ax = plt.subplots(figsize=(9.4, 4.6), layout="constrained")
+    ax.plot(cumulative.index, cumulative, "o-", color=BLUE, lw=2.8, ms=7,
+            markevery=[0, count - 2, count - 1, 6, 9, len(cumulative) - 1])
+    ax.axhline(90, color=INK, lw=1.1, linestyle="--", zorder=0)
+    ax.vlines(count, 58, cumulative[count], color=INK, lw=1.1, linestyle=":", zorder=0)
+    for k, offset in [(count - 1, (-31, -2)), (count, (32, -24))]:
+        ax.annotate(f"{cumulative[k]:.1f}%", (k, cumulative[k]), xytext=offset,
+                    textcoords="offset points", ha="center", size=13, weight="bold")
+    ax.set_title(f"The first {count} components capture {cumulative[count]:.1f}% of the variation",
+                 loc="left", weight="bold", fontsize=16, pad=14)
+    ax.set(xlim=(0.6, len(cumulative) + 0.3), ylim=(58, 103),
+           xticks=[1, count - 1, count, 7, 10, len(cumulative)])
+    ax.set_yticks([60, 75, 90, 100], labels=["60%", "75%", "90%", "100%"])
+    ax.set_xlabel("Number of components kept", fontsize=13, labelpad=8)
+    ax.set_ylabel("Cumulative variance explained", fontsize=13, labelpad=8)
+    ax.tick_params(labelsize=12, length=0, pad=7)
+    ax.spines[["top", "right"]].set_visible(False)
+    return fig
+
+
+def pcr_comparison_figure(metrics: pd.DataFrame, n_components: int) -> Figure:
+    """Slide 9. Compare the same held-out fruit on a common pixel scale."""
+    models = ["Width only", "PCR 4", "Raw OLS", f"PCR {n_components}", "Transformed OLS"]
+    names = ["Width alone", "PCR with 4 components", "OLS on raw inputs",
+             f"PCR with {n_components} components", "OLS on transformed inputs"]
+    errors = metrics.loc[models, "RMSE"]
+    fig, ax = plt.subplots(figsize=(9.4, 4.6), layout="constrained")
+    bars = ax.barh(names, errors, color=[YELLOW, PINK, ORANGE, BLUE, AQUA], height=0.63)
+    ax.bar_label(bars, fmt="%.1f", padding=7, weight="bold", fontsize=13)
+    ax.invert_yaxis()
+    ax.set_xlim(0, errors.max() * 1.14)
+    ax.set_xticks([0, 50, 100])
+    ax.tick_params(labelsize=12, length=0, pad=7)
+    ax.set_xlabel("Held-out length error (RMSE in pixels, lower is better)",
+                  fontsize=12, labelpad=9)
+    ax.set_title("Full PCR matches regression on transformed inputs",
+                 loc="left", weight="bold", fontsize=15, pad=12)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    return fig

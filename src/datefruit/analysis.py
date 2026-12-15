@@ -11,6 +11,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.spatial.distance import pdist
+from sklearn.decomposition import PCA
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import PowerTransformer
 from statsmodels.multivariate.manova import MANOVA
 from statsmodels.stats.multitest import multipletests
 from statsmodels.stats.multivariate import test_cov_oneway
@@ -346,21 +350,153 @@ def anova_eta2(df_z: pd.DataFrame) -> pd.DataFrame:
 
 
 def pca_summary(df_z: pd.DataFrame) -> pd.DataFrame:
-    """Eigenvalues, percent variance, cumulative. Pilot: 8.474, 1.717, 1.087; cumulative 65.2, 78.4, 86.8 percent."""
-    raise NotImplementedError
+    """Variance retained and lost when reconstructing P13 from the first k components."""
+    corr = df_z[config.PREDICTORS].corr()
+    eigenvalues = np.linalg.eigvalsh(corr)[::-1]
+    percent = 100 * eigenvalues / eigenvalues.sum()
+    cumulative = percent.cumsum()
+    return pd.DataFrame(
+        {
+            "eigenvalue": eigenvalues,
+            "variance_pct": percent,
+            "cumulative_pct": cumulative,
+            "lost_pct": 100 - cumulative,
+        },
+        index=pd.RangeIndex(1, len(eigenvalues) + 1, name="PC"),
+    )
+
+
+def pca_coordinates(df_z: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Return fruit scores, component coefficients and variable–score correlations."""
+    x = df_z[config.PREDICTORS]
+    # Sample standard deviations make the sample covariance exactly the correlation matrix.
+    z = (x - x.mean()) / x.std()
+    fit = PCA(svd_solver="full").fit(z)
+    names = [f"PC{i + 1}" for i in range(fit.n_components_)]
+    scores = pd.DataFrame(fit.transform(z), columns=names, index=x.index)
+    coefficients = pd.DataFrame(fit.components_.T, index=x.columns, columns=names)
+    loadings = coefficients * np.sqrt(fit.explained_variance_)
+    return scores, coefficients, loadings
+
+
+def reconstruct_width(
+    width_px: pd.Series, scores: pd.DataFrame, coefficients: pd.DataFrame
+) -> pd.DataFrame:
+    """Recover width in pixels from each successive set of PCs on the same fruit."""
+    if not width_px.index.equals(scores.index):
+        raise ValueError("Width and scores must refer to the same rows in the same order.")
+    # Recover the one-column transformation from module 01 for the inverse mapping.
+    transform = PowerTransformer(method="yeo-johnson")
+    width_z = transform.fit_transform(width_px.to_frame()).ravel()
+    contributions = scores.mul(coefficients.loc["MINOR_AXIS"], axis="columns")
+    recovered_z = contributions.cumsum(axis=1) * width_z.std(ddof=1) + width_z.mean()
+    pixels = transform.inverse_transform(recovered_z.to_numpy().reshape(-1, 1))
+    return pd.DataFrame(
+        pixels.reshape(scores.shape),
+        index=scores.index,
+        columns=pd.RangeIndex(1, scores.shape[1] + 1, name="PCs kept"),
+    )
 
 
 def parallel_analysis(n: int, p: int, n_sim: int = 200) -> np.ndarray:
-    """95th percentile of eigenvalues from random normal data. Pilot: keeps 2 components."""
-    raise NotImplementedError
+    """Rank-specific 95th percentiles for p independent normal variables on n rows."""
+    rng = np.random.default_rng(config.SEED)
+    eigenvalues = np.empty((n_sim, p))
+    for i in range(n_sim):
+        simulated = rng.standard_normal((n, p))
+        corr = np.corrcoef(simulated, rowvar=False)
+        eigenvalues[i] = np.linalg.eigvalsh(corr)[::-1]
+    return np.percentile(eigenvalues, 95, axis=0)
 
 
 def vif_table(df: pd.DataFrame) -> pd.DataFrame:
-    """VIF per variable. Pilot: MeanRR 47.8, MeanRG 41.9, SkewRG 40.7."""
-    raise NotImplementedError
+    """Measure how closely each predictor can be reconstructed from the other twelve."""
+    _, _, vif = eda_collinearity(df[config.PREDICTORS])
+    return vif.to_frame()
+
+
+def _pcr_path(
+    x_train: pd.DataFrame, y_train: pd.Series, x_test: pd.DataFrame, max_k: int
+) -> pd.DataFrame:
+    """Fit the transform and axes once per training split, then regress on each prefix."""
+    transform = PowerTransformer(method="yeo-johnson")
+    z_train = transform.fit_transform(x_train)
+    z_test = transform.transform(x_test)
+    pca = PCA(n_components=max_k, svd_solver="full")
+    train_scores = pca.fit_transform(z_train)
+    test_scores = pca.transform(z_test)
+    predictions = pd.DataFrame(index=x_test.index)
+    for k in range(1, max_k + 1):
+        model = LinearRegression().fit(train_scores[:, :k], y_train)
+        predictions[f"PCR {k}"] = model.predict(test_scores[:, :k])
+    predictions["Transformed OLS"] = LinearRegression().fit(z_train, y_train).predict(z_test)
+    return predictions
+
+
+def _pcr_select_k(x: pd.DataFrame, y: pd.Series, groups: pd.Series, max_k: int) -> int:
+    """Choose the smallest k attaining the lowest pooled inner validation RMSE."""
+    inner = StratifiedKFold(n_splits=5, shuffle=True, random_state=config.SEED)
+    squared_error = np.zeros(max_k)
+    for train, valid in inner.split(x, groups):
+        out = _pcr_path(x.iloc[train], y.iloc[train], x.iloc[valid], max_k)
+        errors = out.iloc[:, :max_k].sub(y.iloc[valid], axis="index")
+        squared_error += errors.pow(2).sum().to_numpy()
+    # The denominator and square root are common to all k and preserve the ranking.
+    return int(squared_error.argmin() + 1)
+
+
+def pcr_predictions(df: pd.DataFrame, y: pd.Series, max_k: int = 13) -> pd.DataFrame:
+    """One held-out length per fruit and method, using identical outer folds."""
+    x = df[config.PREDICTORS]
+    groups = df[config.GROUP]
+    if not df.index.is_unique or not df.index.equals(y.index):
+        raise ValueError("Match predictors and length by unique row index before validation.")
+    if not isinstance(max_k, int) or not 1 <= max_k <= x.shape[1]:
+        raise ValueError("max_k must be between 1 and the number of predictors.")
+    if groups.isna().any() or groups.value_counts().min() < 7:
+        raise ValueError("Nested five-fold validation needs at least seven fruits per cultivar.")
+    outer = StratifiedKFold(n_splits=5, shuffle=True, random_state=config.SEED)
+    parts = []
+    for fold, (train, test) in enumerate(outer.split(x, groups), start=1):
+        x_train, x_test = x.iloc[train], x.iloc[test]
+        y_train = y.iloc[train]
+        k = _pcr_select_k(x_train, y_train, groups.iloc[train], max_k)
+        out = _pcr_path(x_train, y_train, x_test, max_k)
+        out["Selected PCR"] = out[f"PCR {k}"]
+        out["Raw OLS"] = LinearRegression().fit(x_train, y_train).predict(x_test)
+        width = ["MINOR_AXIS"]
+        out["Width only"] = LinearRegression().fit(x_train[width], y_train).predict(x_test[width])
+        out["Training mean"] = y_train.mean()
+        out["fold"], out["selected_k"], out["observed"] = fold, k, y.iloc[test]
+        parts.append(out)
+    return pd.concat(parts).loc[df.index]
+
+
+def pcr_scores(predictions: pd.DataFrame) -> pd.DataFrame:
+    """Pool out-of-fold errors in pixels, retaining the mean fold RMSE for comparison."""
+    y = predictions["observed"]
+    errors = predictions.drop(columns=["fold", "selected_k", "observed"]).sub(y, axis=0)
+    squared = errors.pow(2)
+    return pd.DataFrame({
+        "RMSE": np.sqrt(squared.mean()),
+        "MAE": errors.abs().mean(),
+        "R2": 1 - squared.sum() / (y - y.mean()).pow(2).sum(),
+        "Mean fold RMSE": np.sqrt(squared.groupby(predictions["fold"]).mean()).mean(),
+    })
 
 
 def pcr_cv(df: pd.DataFrame, y: pd.Series, max_k: int = 13) -> pd.DataFrame:
-    """5-fold CV (stratified by cultivar) RMSE and R2 for k = 1..max_k; transform and PCA refitted in each training fold.
-    k = 13 equals OLS on the transformed predictors (RMSE about 64.6 px); OLS on raw 67.3; MINOR_AXIS alone 95.0."""
-    raise NotImplementedError
+    """Compare PCR with training-only selection and regression baselines on five folds."""
+    return pcr_scores(pcr_predictions(df, y, max_k))
+
+
+def pcr_by_cultivar(predictions: pd.DataFrame, cultivars: pd.Series) -> pd.DataFrame:
+    """Summarize held-out errors in pixels. Positive mean error means underprediction."""
+    if not predictions.index.equals(cultivars.index) or cultivars.isna().any():
+        raise ValueError("Match each held-out prediction to its cultivar before grouping.")
+    methods = ["Width only", "Raw OLS", "PCR 4", "Selected PCR"]
+    errors = predictions[methods].rsub(predictions["observed"], axis="index")
+    rmse = np.sqrt(errors.pow(2).groupby(cultivars).mean()).add_suffix(" RMSE")
+    signed = errors[["Width only", "Selected PCR"]].groupby(cultivars).mean()
+    return pd.concat([cultivars.value_counts().rename("n"), rmse,
+                      signed.add_suffix(" mean error")], axis=1).sort_index()
