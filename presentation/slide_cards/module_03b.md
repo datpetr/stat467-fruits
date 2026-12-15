@@ -9,5 +9,5 @@
 - One figure (file): `figures/module_03b_eta2.png`
 - Conclusion (one sentence): the seven cultivars differ clearly in width and colour, width most of all.
 - If asked "why not ordinary MANOVA only?": the spread differs between cultivars (Box's M, p < 0.001, also for Dokol and Safavi alone), so a second test keeps each cultivar's own spread and uses a bootstrap; both agree.
-- If asked "what about normality?": it fails in every cultivar (Henze-Zirkler p < 0.001), but each cultivar has at least 65 fruit, so the means are close to normal (central limit theorem), and the bootstrap needs no normality. Full table: notebook step 0.
+- If asked "what about normality?": it fails in every cultivar (Henze-Zirkler p < 0.001), but each cultivar has at least 65 fruit, so the means are close to normal (central limit theorem), and the bootstrap needs no normality. Checked directly: in Berhi, the smallest cultivar, skewness drops from 1.06 for single fruit to 0.09 for the means. Full table: notebook step 0.
 - Terms to define on the slide: MANOVA, eta squared, bootstrap

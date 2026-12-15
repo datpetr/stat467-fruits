@@ -301,6 +301,20 @@ def assumption_summary(df_raw: pd.DataFrame, df_z: pd.DataFrame) -> pd.DataFrame
     return pd.DataFrame(rows, columns=["Assumption", "Needed for", "Check", "Result"])
 
 
+def clt_check(df_z: pd.DataFrame, cultivar: str, n_boot: int = 2000) -> pd.DataFrame:
+    """Module 03b: does the central limit theorem work for one cultivar? Resample its fruit n_boot times and compare
+    the shape of single fruit with the shape of the resampled means, one row per predictor. Means close to normal
+    have skewness and excess kurtosis near 0."""
+    x = df_z.loc[df_z[config.GROUP] == cultivar, config.PREDICTORS]
+    rng = np.random.default_rng(config.SEED)
+    n = len(x)
+    means = pd.DataFrame([x.to_numpy()[rng.integers(0, n, n)].mean(axis=0) for _ in range(n_boot)], columns=x.columns)
+    return pd.DataFrame({
+        "fruit skewness": x.skew(), "means skewness": means.skew(),
+        "fruit excess kurtosis": x.kurt(), "means excess kurtosis": means.kurt(),
+    }).rename_axis(f"{cultivar.title()} (n = {n})")
+
+
 def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
     """Wilks, Pillai, Hotelling-Lawley, Roy for the 7 cultivars.
     Pilot: Wilks 0.001632, Pillai 2.9588, Hotelling-Lawley 21.9728, Roy 10.5903."""

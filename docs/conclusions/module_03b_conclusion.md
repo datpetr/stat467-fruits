@@ -79,6 +79,7 @@ Source: notebook step 0 (`figures/module_03b_assumptions.csv`), building on `not
 |---|---|---|---|
 | Independent fruit | all steps | cannot be tested (no tree or batch identifier) | stated as a limitation |
 | Enough fruit | all steps | Dokol 204 fruit for 3 variables; smallest cultivar Berhi 65 for 13 | central limit theorem for the means |
+| Central limit theorem works | steps 3 to 5 | resampled means of Berhi (smallest) and Safavi (heaviest tails): largest \|skewness\| 1.056 → 0.093 and 1.727 → 0.149; largest \|excess kurtosis\| 2.019 → 0.472 and 7.121 → 0.282 | means close to normal; p-values still from the bootstrap |
 | Normality, Dokol, 3 raw variables | step 1 | Shapiro-Wilk rejects 3 of 3; Henze-Zirkler p < 0.001 | bootstrap interval as a check; it agrees within 0.3 |
 | Normality, 13 variables | steps 3 to 5 | Henze-Zirkler rejects in 7 of 7 cultivars (p < 0.001) | p-values from a bootstrap within each cultivar |
 | Equal covariance, Dokol and Safavi | step 3 | Box's M corrected $\chi^2 = 2037.63$, 91 df, p < 0.001 | separate-covariance $T^2$ |
