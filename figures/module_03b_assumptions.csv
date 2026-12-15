@@ -1,0 +1,9 @@
+Assumption,Needed for,Check,Result
+Fruit are independent,all steps,cannot be tested: no tree or batch identifier,assumed
+Enough fruit for the number of variables,all steps,fruit per cultivar against variables,Dokol 204 for 3 (step 1); smallest cultivar Berhi 65 for 13
+"Normality, Dokol, 3 raw variables",step 1,Shapiro-Wilk per variable; Henze-Zirkler jointly,Shapiro rejects 3 of 3; Henze-Zirkler p < 0.001
+"Normality, Dokol and Safavi, 13 variables",step 3,Henze-Zirkler in each cultivar,Dokol p < 0.001; Safavi p < 0.001
+"Normality, all 7 cultivars, 13 variables",steps 4 and 5,Henze-Zirkler in each cultivar,rejects in 7 of 7
+"Equal covariance, Dokol and Safavi",step 3,"Box's M, two cultivars","corrected chi2 2037.63, 91 df, p < 0.001"
+"Equal covariance, all 7 cultivars",steps 4 and 5,Box's M; Levene per variable (Holm),"corrected chi2 4738.99, 546 df, p < 0.001; Levene rejects 12 of 13"
+Covariance matrices can be inverted,steps 3 to 5,condition number in each cultivar,383 to 911

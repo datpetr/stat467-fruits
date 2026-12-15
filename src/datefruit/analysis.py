@@ -259,6 +259,48 @@ def simultaneous_ci(x: pd.DataFrame, alpha: float = 0.05, n_boot: int = 2000) ->
                          "boot_low": low, "boot_high": high})
 
 
+def assumption_summary(df_raw: pd.DataFrame, df_z: pd.DataFrame) -> pd.DataFrame:
+    """Module 03b: every assumption behind steps 1 to 5, the check used and its result, one row each.
+    Step 1 uses the raw scale (3 variables, DOKOL); steps 3 to 5 use the transformed scale (13 variables)."""
+    group, p13 = config.GROUP, config.PREDICTORS
+    dokol_raw = df_raw.loc[df_raw[group] == "DOKOL", config.ONE_SAMPLE_VARS].to_numpy()
+    cultivars = {name: g[p13].to_numpy() for name, g in df_z.groupby(group)}
+    two = [cultivars[name] for name in config.TWO_SAMPLE_GROUPS]
+    sizes = {name.title(): len(x) for name, x in cultivars.items()}
+    smallest = min(sizes, key=sizes.get)
+
+    shapiro = stats.shapiro(dokol_raw, axis=0).pvalue
+    hz_dokol = henze_zirkler_test(dokol_raw)["hz_p"]
+    hz_two = [henze_zirkler_test(x)["hz_p"] for x in two]
+    hz_all = [henze_zirkler_test(x)["hz_p"] for x in cultivars.values()]
+    box_two, box_all = box_m(two), box_m(list(cultivars.values()))
+    levene = levene_by_variable(df_z, p13, group)
+    condition = [np.linalg.cond(np.cov(x, rowvar=False)) for x in cultivars.values()]
+
+    def p_text(p: float) -> str:
+        return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+
+    rows = [
+        ("Fruit are independent", "all steps", "cannot be tested: no tree or batch identifier", "assumed"),
+        ("Enough fruit for the number of variables", "all steps", "fruit per cultivar against variables",
+         f"Dokol {len(dokol_raw)} for 3 (step 1); smallest cultivar {smallest} {sizes[smallest]} for 13"),
+        ("Normality, Dokol, 3 raw variables", "step 1", "Shapiro-Wilk per variable; Henze-Zirkler jointly",
+         f"Shapiro rejects {int((shapiro < 0.05).sum())} of 3; Henze-Zirkler {p_text(hz_dokol)}"),
+        ("Normality, Dokol and Safavi, 13 variables", "step 3", "Henze-Zirkler in each cultivar",
+         f"Dokol {p_text(hz_two[0])}; Safavi {p_text(hz_two[1])}"),
+        ("Normality, all 7 cultivars, 13 variables", "steps 4 and 5", "Henze-Zirkler in each cultivar",
+         f"rejects in {sum(p < 0.05 for p in hz_all)} of 7"),
+        ("Equal covariance, Dokol and Safavi", "step 3", "Box's M, two cultivars",
+         f"corrected chi2 {box_two['chi2']:.2f}, {box_two['df']} df, {p_text(box_two['p'])}"),
+        ("Equal covariance, all 7 cultivars", "steps 4 and 5", "Box's M; Levene per variable (Holm)",
+         f"corrected chi2 {box_all['chi2']:.2f}, {box_all['df']} df, {p_text(box_all['p'])}; "
+         f"Levene rejects {int((levene['Holm p'] < 0.05).sum())} of 13"),
+        ("Covariance matrices can be inverted", "steps 3 to 5", "condition number in each cultivar",
+         f"{min(condition):.0f} to {max(condition):.0f}"),
+    ]
+    return pd.DataFrame(rows, columns=["Assumption", "Needed for", "Check", "Result"])
+
+
 def manova_table(df_z: pd.DataFrame) -> pd.DataFrame:
     """Wilks, Pillai, Hotelling-Lawley, Roy for the 7 cultivars.
     Pilot: Wilks 0.001632, Pillai 2.9588, Hotelling-Lawley 21.9728, Roy 10.5903."""

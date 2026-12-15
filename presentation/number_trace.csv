@@ -7,6 +7,8 @@ module 01,11 multivariate outliers beyond chi-square 0.999 (34.5),notebooks/modu
 module 03b,21 of 21 cultivar pairs differ; D from 2.3 to 11.3,notebooks/module_03b_mean_vectors_manova.ipynb pairs table,
 module 03b,eta2 MINOR_AXIS 0.89; MeanRR 0.77,notebooks/module_03b_mean_vectors_manova.ipynb step 5,
 module 03b,Wald 31096 vs bootstrap cutoff 124,notebooks/module_03b_mean_vectors_manova.ipynb step 4,
+module 03b,Box's M Dokol vs Safavi chi2 2037.63 (91 df) p < 0.001,notebooks/module_03b_mean_vectors_manova.ipynb step 0,
+module 03b,covariance condition numbers 383 to 911,notebooks/module_03b_mean_vectors_manova.ipynb step 0,
 module 02,0.749 pooled width–length correlation,notebooks/module_02_eda.ipynb section 3,
 module 02,0.808 width–length correlation in Dokol,notebooks/module_02_eda.ipynb section 3,
 module 02,0.084 width–length correlation in Iraqi,notebooks/module_02_eda.ipynb section 3,

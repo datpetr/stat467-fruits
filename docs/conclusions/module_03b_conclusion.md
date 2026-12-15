@@ -73,10 +73,20 @@ The seven cultivars have different mean vectors of width and colour (MANOVA Pill
 Unchanged. Without the 11 flagged fruit: $T^2$ 7586, Wald 30,705, 21 of 21 pairs. With the abnormal fruit kept: $T^2$ 6359, Wald 28,693, 21 of 21 pairs.
 
 ## Assumptions checked and what was done when they failed
-Source: `notebooks/module_03a_assumptions.ipynb`, sections 2 and 3.
-- Equal covariances fail (Box's M: corrected $\chi^2 = 4738.99$, 546 df, p < 0.001; Levene rejects for 12 of 13 variables after Holm). We therefore use separate-covariance tests and show classical MANOVA as the course method.
-- Multivariate normality fails (Henze-Zirkler rejects in all 7 cultivars, p < 0.001). We therefore rely on the central limit theorem for the means and confirm with a bootstrap within each cultivar.
-- Both approaches lead to the same decision.
+Source: notebook step 0 (`figures/module_03b_assumptions.csv`), building on `notebooks/module_03a_assumptions.ipynb`, sections 2 and 3.
+
+| Assumption | Needed for | Result | What we did |
+|---|---|---|---|
+| Independent fruit | all steps | cannot be tested (no tree or batch identifier) | stated as a limitation |
+| Enough fruit | all steps | Dokol 204 fruit for 3 variables; smallest cultivar Berhi 65 for 13 | central limit theorem for the means |
+| Normality, Dokol, 3 raw variables | step 1 | Shapiro-Wilk rejects 3 of 3; Henze-Zirkler p < 0.001 | bootstrap interval as a check; it agrees within 0.3 |
+| Normality, 13 variables | steps 3 to 5 | Henze-Zirkler rejects in 7 of 7 cultivars (p < 0.001) | p-values from a bootstrap within each cultivar |
+| Equal covariance, Dokol and Safavi | step 3 | Box's M corrected $\chi^2 = 2037.63$, 91 df, p < 0.001 | separate-covariance $T^2$ |
+| Equal covariance, all 7 | steps 4 and 5 | Box's M $\chi^2 = 4738.99$, 546 df, p < 0.001; Levene rejects 12 of 13 (Holm) | Pillai's trace plus a separate-covariance Wald test; Welch ANOVA |
+| Covariance can be inverted | steps 3 to 5 | condition numbers 383 to 911 | no action needed |
+| Outliers | all steps | robustness reruns | no decision changes |
+
+The classical tests (pooled $T^2$, MANOVA) and the tests without these assumptions lead to the same decisions.
 
 ## Limitations
 - Covariance matrices differ between cultivars (Box's M, module 03a), so classical p-values are approximate and are backed by a separate-covariance bootstrap.
