@@ -11,5 +11,6 @@ Short version:
 ## Chart rules (every figure, every slide)
 - Use plain names everyone understands ("Light fruit", "Dark fruit", cultivar names). Never "cluster 1", "cluster 2" or "group 0".
 - Use the one palette in `src/datefruit/plotting.py`; never type hex codes. Blue = light fruit, orange = dark fruit, green = medium dark; cultivars use `plotting.CULTIVAR_COLORS`. Different things get different main colours; never grey some out just to highlight the chosen one.
+- Slide charts make one point, stated in the title: one panel, about 10 numbers at most; big grids stay in the notebook.
 - Full rules: section "Charts and labels" in `.claude/skills/datefruit-project/SKILL.md`.
 

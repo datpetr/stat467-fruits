@@ -82,6 +82,7 @@ Define every technical term in one or two plain sentences (these are graded). Ev
 - **One palette.** Import colours from `datefruit.plotting`; never type hex codes in a notebook. Light fruit = blue, dark fruit (very dark) = orange, medium dark = green (`GROUP_COLORS`). Cultivars use `CULTIVAR_COLORS`. **Different things get different main colours** (groups, methods, values of k, branches of a tree); do not grey some out to highlight the chosen one. For groups ordered by brightness use `plotting.by_brightness(k)`. `INK` is only for reference lines, `NEUTRAL` only for background or reference data, `HEATMAP` for heatmaps.
 - A colour keeps its meaning in every chart. Always add a legend or direct label, so colour is never the only clue.
 - Titles say what the chart shows; axes say what is measured, with units.
+- **Keep slide charts simple.** A slide chart makes one point and says it in the title ("Width goes with length even inside a cultivar", not "Correlations"). Use one panel and about 10 numbers or bars at most. Group variables that behave alike, for example average the RR, RG and RB channels, instead of showing all 13. Big grids (many panels, full correlation matrices, one histogram per variable) stay in the notebook as detail, not on a slide. Test: someone who has not seen the data gets the point in 5 seconds. Examples: `figures/skew_before_after.png`, `team/sam/corr_length_proposal.png`.
 
 ## 4. Finishing a module (definition of done)
 
