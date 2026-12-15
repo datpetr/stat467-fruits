@@ -139,14 +139,15 @@ git push                      # end of every session
 ## 9. Course requirements (the instructor's, not ours to change)
 
 - No written report; 15-minute oral presentation by the whole group; all names on slide 1; all slides covered by the group.
-- 8 methods: EDA, mean vector, several means, PCA and PCR, factor analysis, discrimination and classification, clustering, CCA (bonus).
-- Upload to ODTUClass (never email) by the corresponding member only: slides named `Stat 467 Project Presentation Group 31`, code, updated dataset.
+- 4 methods since 2026-12-15: EDA, mean vector, several means, PCA (and PCR). Factor analysis, classification, clustering and CCA were removed (D23).
+- Upload to ODTUClass (never email) by the corresponding member only: slides named `Stat 467 Project Presentation Group 31`, code, updated dataset. Deadline Wednesday 6 January 2027, 23:59 (D22).
+- Online presentation on 11 or 12 January 2027; our slot is in the schedule file on ODTUClass.
 - References and data sources on a slide. Equal contribution.
-- Open items (dataset approval, deadline, corresponding member): `docs/decisions.md` D01, D02 and `docs/requirements_checklist.md`.
+- Open items (dataset approval, PCR still required?, corresponding member): `docs/decisions.md` D01, D23 and `docs/requirements_checklist.md`.
 
 ## 10. Next steps and why (update the status when a step is done; add the reason for any change)
 
-Status as of 2026-12-09. The order follows the dependencies, so nobody waits for another person.
+Status as of 2026-12-15. The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D24): the steps for 04b, 05a, 05b, 06 and 07 are stopped or off the slides.
 
 | # | Step | Owner | Why it comes now | Status |
 |---|---|---|---|---|
@@ -154,18 +155,15 @@ Status as of 2026-12-09. The order follows the dependencies, so nobody waits for
 | 2 | Review module 01 with the group (2 minutes); commit and push | Petr | Others must start from the same files. | open |
 | 3 | 03a assumptions: normality, Mardia, Box's M, Levene; write which statistic to trust | Sam | Its result (normality fails, covariances differ) decides the method in 03b and 05b, using the rule in protocol 3b. | done, awaiting review (2026-12-14) |
 | 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | done, awaiting review (2026-12-14) |
-| 4 | 04a PCA and PCR | Liza | Collinearity (max abs r 0.982) is the reason for PCA; 04b needs its component count. | open |
-| 4 | 05a LDA, push `cv_classifier` early | Liza | 05b calls it. | open |
+| 4 | 04a PCA and PCR | Liza | Collinearity (max abs r 0.982) is the reason for PCA. The only method still open. | open |
 | 5 | 03b mean vectors and MANOVA | Petr | Uses the Box's M result of 03a. | done, awaiting review (2026-12-14) |
-| 5 | 04b factor analysis | Sam | Needs the component count of 04a. | waits for 04a |
-| 5 | 05b QDA | Sam | Needs `cv_classifier` from 05a. | waits for 05a |
-| 6 | 06 clustering | Petr | Independent; uses `clean_z.csv`. | done, awaiting review |
-| 7 | 07 CCA (bonus) | whoever is free | Only after the others have results. | not assigned |
+| - | 04b factor analysis, 05a LDA, 05b QDA, 07 CCA | - | Removed from the scope (D23). | stopped |
+| - | 06 clustering | Petr | Removed from the scope (D23); kept in the repo, off the slides (D24). | done, not presented |
 | 8 | Review, robustness reruns, explain-backs (Dec 20), freeze (Dec 21) | Petr | After the freeze no new analysis; the deck is built from the conclusion files. | open |
-| 9 | Deck, number trace, rehearsals, upload (Dec 22 to 24) | Liza, corresponding member | Deadline Dec 25. | open |
+| 9 | Deck, number trace, rehearsals, upload (Dec 22 to 24) | Liza, corresponding member | Our own target, before the finals; official deadline Jan 6, 23:59; online talk on Jan 11 or 12. | open |
 
 Open decisions that affect these steps: D06 (predictor set, proposed: keep P13). Corresponding member not named.
 
 ## 11. Timeline
 
-Deadline Dec 25 (confirmed). Modules 02 to 06 delivered with their conclusion files by Dec 20; analysis frozen Dec 21 (no new analysis after it); deck by Dec 23; upload Dec 24. Details: `docs/modules/README.md`.
+Official deadline Wednesday 6 January 2027, 23:59 (D22), but we keep our earlier plan to finish before the finals: modules 02 to 04a delivered with their conclusion files by Dec 20; analysis frozen Dec 21 (no new analysis after it); deck by Dec 23; upload Dec 24. Online presentation on Jan 11 or 12. Details: `docs/modules/README.md`.

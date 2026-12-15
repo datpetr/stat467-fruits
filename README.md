@@ -6,12 +6,12 @@ Multivariate analysis of the Date Fruit dataset (Koklu et al.). METU STAT 467, f
 
 ## Open items (not verified)
 1. **Dataset approval.** Date Fruit is approved (reported by Petr, 2026-12-09); the group was registered on SkillCraft1. Still to record: who approved it and where the message is kept. See `docs/decisions.md` D01.
-2. **Deadline.** Upload by **Dec 25** (confirmed by Petr). The guideline PDF in `docs/instructions/` says Dec 18, 11:59 PM; the later date overrides it. The oral date is still unknown (the PDF says Dec 21 to 25, subject to change). See D02 and the timeline in `docs/modules/README.md`.
+2. **Deadline.** Upload by **Wednesday 6 January 2027, 23:59**. Online presentations are on 11 and 12 January; our slot is in the schedule file on ODTUClass. See D22 and the timeline in `docs/modules/README.md`.
 3. **Corresponding member** (the only person who uploads) is not named yet.
 
 ## Course requirements (from the instructor, `docs/instructions/STAT467_Project_Guideline.pdf`)
 These are the instructor's, not ours. Full ticklist: `docs/requirements_checklist.md`.
-- 8 methods: EDA, inference about a mean vector, comparison of several multivariate means, PCA and PCR, factor analysis and rotation, discrimination and classification, clustering, CCA (bonus).
+- 4 methods: EDA, inference about a mean vector, comparison of several multivariate means, PCA (and PCR). Factor analysis, classification, clustering and CCA were removed from the scope on 2026-12-15 (D23).
 - No written report. A 15-minute oral presentation by the group, covering all slides, names of all members on the first slide.
 - Upload to ODTUClass (not email), by the corresponding member only: presentation named `Stat 467 Project Presentation Group 31`, R/Python code, updated dataset.
 - Own analysis; no copying from literature (checked with Turnitin). Add references and data sources.

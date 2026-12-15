@@ -12,11 +12,11 @@ These are the instructor's requirements. Tick when done.
 - [ ] 1 Exploratory data analysis (module 02)
 - [ ] 2 Inference about a mean vector (03b)
 - [ ] 3 Comparison of several multivariate means (03b)
-- [ ] 4 PCA and PCR (04a)
-- [ ] 5 Factor analysis and rotation (04b)
-- [ ] 6 Discrimination and classification (05a, 05b)
-- [ ] 7 Clustering (06)
-- [ ] 8 CCA, bonus (07)
+- [ ] 4 PCA and PCR (04a); the email of 2026-12-15 names only PCA, so ask whether PCR is still required (D23)
+- ~~5 Factor analysis and rotation (04b)~~ removed from the scope (D23)
+- ~~6 Discrimination and classification (05a, 05b)~~ removed (D23)
+- ~~7 Clustering (06)~~ removed (D23); module 06 is done but stays off the slides (D24)
+- ~~8 CCA, bonus (07)~~ removed (D23)
 - [ ] Analyses are our own, nothing pasted from the literature (Turnitin)
 
 ## Presentation (no written report)
@@ -32,4 +32,7 @@ These are the instructor's requirements. Tick when done.
 - [ ] Presentation named `Stat 467 Project Presentation Group 31`
 - [ ] R/Python code
 - [ ] Updated (cleaned) dataset
-- [ ] Before the deadline (Dec 25, confirmed by Petr; the guideline PDF says Dec 18; see `docs/decisions.md` D02). No late submissions.
+- [ ] Before the deadline: Wednesday 6 January 2027, 23:59 (`docs/decisions.md` D22). No late submissions.
+
+## Online presentation
+- [ ] Our session and the meeting link found in the schedule file on ODTUClass (Mon 11 Jan 13:30-16:00, Tue 12 Jan 09:30-13:00 or 17:30-20:30)

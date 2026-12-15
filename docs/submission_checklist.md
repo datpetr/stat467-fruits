@@ -1,6 +1,7 @@
 # Submission checklist (suggested)
 
-- [x] Deadline: Dec 25, confirmed by Petr (see `docs/decisions.md` D02)
+- [x] Deadline: Wednesday 6 January 2027, 23:59 (see `docs/decisions.md` D22)
+- [ ] Our online presentation slot (11 or 12 January) checked on ODTUClass
 - [ ] Corresponding member named: ________
 - [ ] Slides named `Stat 467 Project Presentation Group 31`, names of all members on slide 1
 - [ ] Code: `src/`, `notebooks/`, `scripts/`, `pyproject.toml`
