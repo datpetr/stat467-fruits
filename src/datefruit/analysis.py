@@ -1,4 +1,4 @@
-"""Statistical functions for modules 02 to 07. Stubs: each owner writes their own.
+"""Statistical functions for modules 02 to 04a. Stubs: each owner writes their own.
 
 Reference values in the docstrings are from the first pilot run (Claude, 2026-12-06). They are only a
 check for your own result; a mismatch means a mistake or a different choice, so find out which.
@@ -10,16 +10,7 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 from scipy import stats
-from scipy.cluster.hierarchy import cophenet, linkage
 from scipy.spatial.distance import pdist
-from sklearn.cluster import AgglomerativeClustering, KMeans
-from sklearn.metrics import (
-    adjusted_rand_score,
-    calinski_harabasz_score,
-    davies_bouldin_score,
-    silhouette_score,
-)
-from sklearn.mixture import GaussianMixture
 from statsmodels.multivariate.manova import MANOVA
 from statsmodels.stats.multitest import multipletests
 from statsmodels.stats.multivariate import test_cov_oneway
@@ -316,130 +307,4 @@ def vif_table(df: pd.DataFrame) -> pd.DataFrame:
 def pcr_cv(df: pd.DataFrame, y: pd.Series, max_k: int = 13) -> pd.DataFrame:
     """5-fold CV (stratified by cultivar) RMSE and R2 for k = 1..max_k; transform and PCA refitted in each training fold.
     k = 13 equals OLS on the transformed predictors (RMSE about 64.6 px); OLS on raw 67.3; MINOR_AXIS alone 95.0."""
-    raise NotImplementedError
-
-
-# ---- Module 04b: factor analysis -------------------------------------------------------------------
-
-
-def kmo_bartlett(df_z: pd.DataFrame) -> dict:
-    """KMO, MSA per variable, Bartlett. Pilot: KMO 0.855, MINOR_AXIS lowest 0.60, Bartlett chi2 18,610, df 78."""
-    raise NotImplementedError
-
-
-def fit_factor_model(df_z: pd.DataFrame, n_factors: int, rotation: str) -> dict:
-    """Maximum likelihood factors; rotation 'varimax' or 'promax'. Pilot: 3 factors, cumulative variance 0.804."""
-    raise NotImplementedError
-
-
-# ---- Modules 05a/05b: LDA and QDA -----------------------------------------------------------------
-
-
-def cv_classifier(df: pd.DataFrame, model: str, priors: str = "proportional") -> dict:
-    """Repeated 5-fold stratified CV on raw predictors, transform fitted inside each fold. model 'lda' or 'qda'. Keys: cv_acc, cv_sd, confusion, per-class sensitivity.
-    Expected: LDA and QDA about 0.92, majority-class baseline 0.227."""
-    raise NotImplementedError
-
-
-def holdout_errors(df: pd.DataFrame, model: str) -> dict:
-    """70/30 stratified split: APER and AER. Pilot: LDA 0.059 / 0.089, QDA 0.032 / 0.085."""
-    raise NotImplementedError
-
-
-# ---- Module 06: clustering --------------------------------------------------------------------------
-
-
-def cluster_labels(x: np.ndarray, method: str, k: int) -> np.ndarray:
-    """Cluster labels for method 'kmeans', 'ward' or 'gmm' (Gaussian mixture) with k groups."""
-    if method == "kmeans":
-        return KMeans(k, n_init=20, random_state=config.SEED).fit_predict(x)
-    if method == "ward":
-        return AgglomerativeClustering(k, linkage="ward").fit_predict(x)
-    return GaussianMixture(k, n_init=5, random_state=config.SEED).fit_predict(x)
-
-
-def kmeans_selection(df_z: pd.DataFrame, ks: range, method: str = "kmeans") -> pd.DataFrame:
-    """Quality of a clustering for each k. silhouette and calinski_harabasz: higher is better; davies_bouldin and
-    inertia (within-cluster sum of squares): lower is better. ari_class compares with the cultivars and is only
-    descriptive, never used to choose k. Pilot: k-means silhouette 0.441 at k = 2."""
-    x = df_z[config.PREDICTORS].to_numpy()
-    rows = []
-    for k in ks:
-        lab = cluster_labels(x, method, k)
-        centres = np.array([x[lab == g].mean(axis=0) for g in range(k)])
-        rows.append({"k": k, "silhouette": silhouette_score(x, lab), "calinski_harabasz": calinski_harabasz_score(x, lab),
-                     "davies_bouldin": davies_bouldin_score(x, lab), "inertia": ((x - centres[lab]) ** 2).sum(),
-                     "smallest_cluster": np.bincount(lab).min(),
-                     "ari_class": adjusted_rand_score(df_z[config.GROUP], lab)})
-    return pd.DataFrame(rows).set_index("k")
-
-
-def silhouette_without_groups(df_z: pd.DataFrame, ks: range, n_sim: int = 20) -> pd.DataFrame:
-    """Reality check: k-means silhouette on simulated data with the same means and correlations but only one group
-    (multivariate normal). Rows = simulations, columns = k."""
-    x = df_z[config.PREDICTORS].to_numpy()
-    rng = np.random.default_rng(config.SEED)
-    out = []
-    for _ in range(n_sim):
-        sim = rng.multivariate_normal(x.mean(axis=0), np.cov(x.T), len(x))
-        out.append({k: silhouette_score(sim, cluster_labels(sim, "kmeans", k)) for k in ks})
-    return pd.DataFrame(out)
-
-
-def ward_clustering(df_z: pd.DataFrame) -> dict:
-    """Hierarchical clustering of P13 with four linkage methods.
-    Keys: linkage (method -> linkage matrix), cophenetic (method -> correlation between the real distances
-    and the distances implied by the tree). Pilot: average 0.757, Ward 0.708, complete 0.629, single 0.447."""
-    x = df_z[config.PREDICTORS].to_numpy()
-    trees = {m: linkage(x, method=m) for m in ["single", "complete", "average", "ward"]}
-    distances = pdist(x)
-    return {"linkage": trees, "cophenetic": {m: cophenet(t, distances)[0] for m, t in trees.items()}}
-
-
-def cluster_stability(df_z: pd.DataFrame, k: int, n_rep: int = 50) -> np.ndarray:
-    """Bootstrap stability of k-means. Each repeat refits on fruit resampled with replacement, assigns all fruit to the
-    new centres and compares with the original clusters (ARI, 1 = identical). Returns one ARI per repeat.
-    Pilot: mean 0.984, minimum 0.900 at k = 2."""
-    x = df_z[config.PREDICTORS].to_numpy()
-    reference = cluster_labels(x, "kmeans", k)
-    rng = np.random.default_rng(config.SEED)
-    scores = []
-    for _ in range(n_rep):
-        sample = x[rng.integers(0, len(x), len(x))]
-        model = KMeans(k, n_init=20, random_state=config.SEED).fit(sample)
-        scores.append(adjusted_rand_score(reference, model.predict(x)))
-    return np.array(scores)
-
-
-def clustering_variable_check(df_z: pd.DataFrame, ks: range) -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
-    """Repeat k-means with other variable sets to see whether the best number of groups depends on them.
-    Returns a summary (one row per set) and the labels (set -> one column per k). Compare silhouettes only within
-    a row, because each set has its own distances."""
-    p13 = df_z[config.PREDICTORS]
-    sets = {"All 13 variables": p13}
-    for ch in ("RR", "RG", "RB"):
-        sets[f"Width + 4 colour variables, channel {ch}"] = p13[["MINOR_AXIS", *[f"{m}{ch}" for m in ("Mean", "StdDev", "Skew", "Kurtosis")]]]
-    # width times sqrt(12): its variance equals that of the 12 standardized colour variables together
-    sets["Width weighted like all colour together"] = p13.assign(MINOR_AXIS=p13["MINOR_AXIS"] * np.sqrt(len(config.PREDICTORS) - 1))
-    sets["Width + mean of channel RR"] = p13[["MINOR_AXIS", "MeanRR"]]
-    main = cluster_labels(p13.to_numpy(), "kmeans", 2)
-    rows, labels = {}, {}
-    for name, data in sets.items():
-        x = data.to_numpy()
-        lab = pd.DataFrame({k: cluster_labels(x, "kmeans", k) for k in ks}, index=df_z.index)
-        sil = lab.apply(lambda column: silhouette_score(x, column))
-        ari = lab.apply(lambda column: adjusted_rand_score(df_z[config.GROUP], column))
-        rows[name] = {"best number of groups": sil.idxmax(), "silhouette, 2 groups": sil[2], "silhouette, 3 groups": sil[3],
-                      "ARI with light/dark, 2 groups": adjusted_rand_score(main, lab[2]),
-                      "best ARI with cultivar": ari.max(), "at number of groups": ari.idxmax()}
-        labels[name] = lab
-    return pd.DataFrame(rows).T.astype({"best number of groups": int, "at number of groups": int}), labels
-
-
-# ---- Module 07: CCA (bonus) -------------------------------------------------------------------------
-
-
-def run_cca(a: pd.DataFrame, b: pd.DataFrame) -> dict:
-    """Canonical correlations, sequential Wilks, loadings, held-out check.
-    Pilot: 0.955, 0.822, 0.640, 0.414, 0.318, 0.032; roots 1 to 5 significant, root 6 not."""
     raise NotImplementedError

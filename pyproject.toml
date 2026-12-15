@@ -9,12 +9,10 @@ dependencies = [
     "scipy",
     "scikit-learn",
     "statsmodels",
-    "factor-analyzer",
     "matplotlib",
     "seaborn",
     "ipykernel",
     "nbconvert",
-    "umap-learn>=0.6.0",
 ]
 
 [dependency-groups]

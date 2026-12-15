@@ -9,16 +9,12 @@ Effort points are rough (my estimate; edit freely). The aim of the split is roug
 | 03a Assumptions | support for 2 and 3 | Sam | 8 |
 | 03b Mean vectors, MANOVA | 2 Inference about a mean vector, 3 Several multivariate means | Petr | 12 |
 | 04a PCA, PCR | 4 | Liza | 10 |
-| ~~04b Factor analysis~~ | removed (D23) | - | - |
-| ~~05a LDA, 05b QDA~~ | removed (D23) | - | - |
-| ~~06 Clustering~~ | removed (D23); done, kept off the slides (D24) | Petr | - |
-| ~~07 CCA (bonus)~~ | removed (D23) | - | - |
 | Review, freeze, `conclusions.md` | - | Petr | 10 |
 | `main_analysis.ipynb` | - | Sam | 8 |
 | Deck, number trace, upload package | presentation | Liza | 18 |
 | **Totals after the scope change** | | Petr 30, Sam 24, Liza 28 | 82 |
 
-Earlier split (before 2026-12-15): Petr 40, Sam 40, Liza 38, with 04b, 05a, 05b and 06.
+Earlier split (before 2026-12-15): Petr 40, Sam 40, Liza 38, with 04b factor analysis, 05a LDA, 05b QDA, 06 clustering and 07 CCA. Those modules were removed from the scope and deleted (D23, D26).
 
 ## Timelines
 The official deadline is now **Wednesday 6 January 2027, 23:59** (`docs/decisions.md` D22). We keep our own earlier plan and finish before the finals:

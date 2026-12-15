@@ -49,8 +49,6 @@ DROPPED = {
 # One fruit with MINOR_AXIS = 2.28 px (all others 228 to 766) is suggested for removal.
 ABNORMAL_MINOR_AXIS_MAX = 10.0
 
-# Variable sets for the two-sample test and for CCA.
+# Variable sets for the one-sample intervals and the two-sample test.
 TWO_SAMPLE_GROUPS = ("DOKOL", "SAFAVI")
 ONE_SAMPLE_VARS = ["MINOR_AXIS", "MeanRR", "MeanRG"]
-CCA_SET_A = ["MeanRR", "MeanRG", "MeanRB", "StdDevRR", "StdDevRG", "StdDevRB"]
-CCA_SET_B = ["SkewRR", "SkewRG", "SkewRB", "KurtosisRR", "KurtosisRG", "KurtosisRB"]

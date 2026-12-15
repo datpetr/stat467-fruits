@@ -55,16 +55,16 @@ Do not create new top-level folders. Do not commit `.venv`, `.ipynb_checkpoints`
 
 - **Our own work.** The instructor checks with Turnitin; pasted literature gives all members zero. Write own code and own wording. Cite sources in the References part of the conclusion file.
 - **Variables.** Use `config.PREDICTORS` (P13). The exact variables, rows and groups per method are in `docs/analysis_protocol.md` section 2; follow that table. Do not add or drop variables silently; log it in `docs/decisions.md`.
-- **Data file per method.** Tests and descriptive methods use `clean_z.csv`. EDA, PCR, LDA, QDA (transform refitted inside each CV fold) and cluster profiles use `clean_raw.csv`. Module 01 alone reads `data/raw/dates.csv`.
-- **Seed and shuffling.** `config.SEED` (467) for anything random: permutations, bootstraps, CV splits, k-means, simulations. The raw and cleaned files are **sorted by class**, so every split, fold or "half" must be shuffled (stratified, `shuffle=True, random_state=config.SEED`); never use `head()` or the first rows as a sample.
+- **Data file per method.** Tests and descriptive methods use `clean_z.csv`. EDA, PCR (transform refitted inside each CV fold) and intervals in original units use `clean_raw.csv`. Module 01 alone reads `data/raw/dates.csv`.
+- **Seed and shuffling.** `config.SEED` (467) for anything random: permutations, bootstraps, CV splits, simulations. The raw and cleaned files are **sorted by class**, so every split, fold or "half" must be shuffled (stratified, `shuffle=True, random_state=config.SEED`); never use `head()` or the first rows as a sample.
 - **Flagged outliers.** The 11 multivariate outliers are listed in `data/processed/flagged_outliers.csv` (`raw_row` = 0-based position in the raw file). For the robustness rerun drop exactly these with `preprocessing.drop_flagged(df)` (the list is also written in `docs/analysis_protocol.md` section 4); do not compute your own list. They are kept in the main analysis (D10). The cleaned files carry `raw_row` (D12), so match fruit by that column, never by position.
-- **Assumptions.** Check them within each cultivar (module 03a), and when one fails use the decision table in `docs/analysis_protocol.md` section 3 and the non-normality rule in section 3b: CLT for means, confirmed by a bootstrap within each group; separate-covariance statistics when covariances differ (they do; label permutation is not valid then); cross-validation for prediction; no assumption for PCA and clustering. Always write the reasoning (why this remedy, which second method confirms it) in the conclusion file. Never choose a test by its p-value. Say it as: "assumption X fails (test, statistic); we therefore use Y and confirm with Z".
+- **Assumptions.** Check them within each cultivar (module 03a), and when one fails use the decision table in `docs/analysis_protocol.md` section 3 and the non-normality rule in section 3b: CLT for means, confirmed by a bootstrap within each group; separate-covariance statistics when covariances differ (they do; label permutation is not valid then); cross-validation for prediction; no assumption for PCA. Always write the reasoning (why this remedy, which second method confirms it) in the conclusion file. Never choose a test by its p-value. Say it as: "assumption X fails (test, statistic); we therefore use Y and confirm with Z".
 - **Effect sizes.** n is large, so p-values are tiny. Always add an effect size or practical size (eta2, mean difference in pixels, accuracy against baseline).
 - **Robustness (once per module).** Rerun the key result (a) without the fruit flagged by the Mahalanobis rule and (b) with the abnormal fruit removed in module 01 kept, where it matters. Write "unchanged / changed" in the conclusion file.
 - **Cross-validation.** Anything fitted (transform, PCA, scaler) is refitted inside each training fold. 5-fold stratified by `Class` unless the brief says otherwise.
 - **Reference values** in each brief are only a check. If your number differs, find out why and write it in `docs/decisions.md`. Do not tune your result to match them.
 - **Short code.** Code the author can explain in two minutes; every member answers for every line in the oral exam.
-- **Dependencies.** Module dependencies: 03b uses Box's M from 03a; 05b calls `cv_classifier` from 05a (push 05a first); 04b uses the component count from 04a; CCA starts only after the others.
+- **Dependencies.** 03b uses Box's M from 03a; 04a is independent. Modules 04b, 05a, 05b, 06 and 07 were removed from the scope and deleted (D23, D26).
 
 ## 3. How to write each result
 
@@ -147,7 +147,7 @@ git push                      # end of every session
 
 ## 10. Next steps and why (update the status when a step is done; add the reason for any change)
 
-Status as of 2026-12-15. The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D24): the steps for 04b, 05a, 05b, 06 and 07 are stopped or off the slides.
+Status as of 2026-12-15. The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D26): the modules 04b, 05a, 05b, 06 and 07 are deleted.
 
 | # | Step | Owner | Why it comes now | Status |
 |---|---|---|---|---|
@@ -157,8 +157,7 @@ Status as of 2026-12-15. The order follows the dependencies, so nobody waits for
 | 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | done, awaiting review (2026-12-14) |
 | 4 | 04a PCA and PCR | Liza | Collinearity (max abs r 0.982) is the reason for PCA. The only method still open. | open |
 | 5 | 03b mean vectors and MANOVA | Petr | Uses the Box's M result of 03a. | done, awaiting review (2026-12-14) |
-| - | 04b factor analysis, 05a LDA, 05b QDA, 07 CCA | - | Removed from the scope (D23). | stopped |
-| - | 06 clustering | Petr | Removed from the scope (D23); kept in the repo, off the slides (D24). | done, not presented |
+| - | 04b factor analysis, 05a LDA, 05b QDA, 06 clustering, 07 CCA | - | Removed from the scope (D23). | deleted (D26); still in the git history |
 | 8 | Review, robustness reruns, explain-backs (Dec 20), freeze (Dec 21) | Petr | After the freeze no new analysis; the deck is built from the conclusion files. | open |
 | 9 | Deck, number trace, rehearsals, upload (Dec 22 to 24) | Liza, corresponding member | Our own target, before the finals; official deadline Jan 6, 23:59; online talk on Jan 11 or 12. | open |
 

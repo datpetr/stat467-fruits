@@ -15,11 +15,7 @@
 | 11 | References and data sources | on screen | - |
 | | Buffer | 0.25 | |
 
-Changed on 2026-12-15 after the scope cut (D23, D24): factor analysis, LDA and QDA, clustering and CCA are no longer in the talk; their time goes to the four remaining methods. Proposed, the group decides.
-
-## Key message per finished module
-
-- Clustering (module 06) is not presented (D24).
+Changed on 2026-12-15 after the scope cut (D23, D26): factor analysis, LDA and QDA, clustering and CCA are no longer in the talk; their time goes to the four remaining methods. Proposed, the group decides.
 
 ## Rules for every slide
 

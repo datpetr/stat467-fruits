@@ -87,5 +87,5 @@ Source: `notebooks/module_03a_assumptions.ipynb`, sections 2 and 3.
 
 ## References
 - Hotelling, H. (1931). The generalization of Student's ratio. Annals of Mathematical Statistics 2(3), 360-378.
-- Software: Python with numpy, pandas, scipy, scikit-learn, statsmodels, factor-analyzer, matplotlib (versions in `uv.lock`).
+- Software: Python with numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib (versions in `uv.lock`).
 - Check every reference before the final slide.

@@ -64,5 +64,5 @@ One block per figure or table. Every number comes from your notebook.
 ## References
 - Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. Psychometrika 30, 179-185.
 - Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. Journal of Machine Learning Research 12, 2825-2830.
-- Software: Python with numpy, pandas, scipy, scikit-learn, statsmodels, factor-analyzer, matplotlib (versions in `uv.lock`).
+- Software: Python with numpy, pandas, scipy, scikit-learn, statsmodels, matplotlib (versions in `uv.lock`).
 - Check every reference before the final slide.

@@ -4,8 +4,8 @@ One folder per person with a short work guide (`STAT467_<Name>_work_guide.md`, a
 
 | Folder | Person | Modules |
 |---|---|---|
-| `petr/` | Petr | 01 cleaning, 03b mean vectors and MANOVA, 06 clustering, review and freeze |
-| `sam/` | Sam | 02 EDA, 03a assumptions, 04b factor analysis, 05b QDA, `main_analysis.ipynb` |
-| `liza/` | Liza | 04a PCA and PCR, 05a LDA, the deck and the upload package |
+| `petr/` | Petr | 01 cleaning, 03b mean vectors and MANOVA, review and freeze |
+| `sam/` | Sam | 02 EDA, 03a assumptions, `main_analysis.ipynb` |
+| `liza/` | Liza | 04a PCA and PCR, the deck and the upload package |
 
-Shared: `docs/analysis_protocol.md` (and `docs/STAT467_analysis_protocol.pdf`). CCA (module 07, bonus) is unassigned.
+Shared: `docs/analysis_protocol.md` (and `docs/STAT467_analysis_protocol.pdf`). Factor analysis, classification, clustering and CCA were removed from the scope on 2026-12-15 (D23, D26); the personal work guides still mention them and are out of date there.
