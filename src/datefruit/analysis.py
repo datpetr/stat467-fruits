@@ -66,6 +66,17 @@ def eda_collinearity(
     vif = pd.Series(np.linalg.inv(correlation).diagonal(), index=correlation.index, name="VIF")
     return correlation, pairs, vif.sort_values(ascending=False)
 
+
+def eda_cultivar_correlations(raw: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Return raw Pearson matrices for length and the predictors, pooled and by cultivar."""
+    columns = [config.PCR_TARGET, *config.PREDICTORS]
+    matrices = {"All fruit": raw[columns].corr()}
+    matrices.update({
+        cultivar: subset[columns].corr() for cultivar, subset in raw.groupby(config.GROUP)
+    })
+    return matrices
+
+
 # ---- Module 03a: assumptions ---------------------------------------------------------------------
 
 

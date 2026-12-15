@@ -18,7 +18,7 @@ P13, `MAJOR_AXIS`, `AREA`, `Class`.
 
 ## Suggested steps
 1. Variable table: type, range, mean, SD, skew before and after transform.
-2. Correlation heatmap of P13; list top pairs and VIFs.
+2. Compare each P13 predictor's correlation with fruit length, pooled and within each cultivar. Include the full pairwise matrices, top predictor pairs and VIFs.
 3. MAJOR_AXIS, MINOR_AXIS, MeanRR by cultivar (boxplots with points).
 4. Counts per cultivar; distribution of AREA (discrete).
 5. Write 4 to 6 research questions for the data slide (see `docs/analysis_protocol.md`).
@@ -27,7 +27,7 @@ P13, `MAJOR_AXIS`, `AREA`, `Class`.
 `figures/corr_heatmap.png`, `figures/cultivar_distributions.png`, variable table, research questions.
 
 ## Compare
-variable vs variable (correlation); cultivar vs cultivar (distributions).
+Fruit length vs each predictor, pooled and within cultivars. Compare predictor overlap and cultivar distributions.
 
 ## Reference values (pilot run, Claude 2026-12-06)
 max |r| 0.977; 15 variable pairs above 0.8; MAJOR_AXIS mean 750.3 px, SD 143.3 px.

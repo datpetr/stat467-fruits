@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from cycler import cycler
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from scipy import stats
@@ -37,22 +38,59 @@ def save_figure(fig: Figure, name: str) -> None:
     fig.savefig(config.FIGURES / f"{name}.png", dpi=300, bbox_inches="tight", facecolor="white")
 
 
-def eda_correlation_figure(correlation: pd.DataFrame) -> Figure:
-    """Plot the lower triangle of the predictor correlations."""
-    labels = ["Fruit width"] + [
+_CORRELATION_COLORS = LinearSegmentedColormap.from_list("pearson_r", [ORANGE, "white", BLUE])
+_EDA_CORRELATION_LABELS = {
+    config.PCR_TARGET: "Fruit length",
+    **dict(zip(config.PREDICTORS, ["Fruit width"] + [
         f"{measure} {channel}"
         for measure in ("Mean", "SD", "Skewness", "Kurtosis")
         for channel in ("RR", "RG", "RB")
-    ]
-    fig, ax = plt.subplots(figsize=(10, 8), layout="constrained")
+    ])),
+}
+
+
+def eda_target_correlation_figure(target_correlations: pd.DataFrame) -> Figure:
+    """Compare length correlations across cultivars on one signed colour scale."""
+    fig, ax = plt.subplots(figsize=(13, 5.8), layout="constrained")
+    labels = target_correlations.rename(columns=_EDA_CORRELATION_LABELS)
     sns.heatmap(
-        correlation, mask=np.triu(np.ones(correlation.shape, dtype=bool)),
-        cmap=HEATMAP, vmin=-1, vmax=1, square=True, linewidths=0.4,
-        xticklabels=labels, yticklabels=labels, cbar_kws={"label": "Pearson correlation"},
-        ax=ax,
+        labels, cmap=_CORRELATION_COLORS, vmin=-1, vmax=1,
+        annot=target_correlations.round(2) + 0.0, fmt=".2f",
+        annot_kws={"fontsize": 9, "color": "black"},
+        linewidths=0.6, linecolor=NEUTRAL,
+        cbar_kws={"label": "Pearson r", "ticks": [-1, -0.5, 0, 0.5, 1], "shrink": 0.86}, ax=ax,
     )
-    ax.set_title("Correlations among fruit width and colour measurements", pad=14)
-    ax.tick_params(axis="y", labelrotation=0)
+    for y, cultivar in enumerate(target_correlations.index):
+        if cultivar in CULTIVAR_COLORS:
+            ax.plot(-0.013, y + 0.5, marker="o", markersize=5, color=CULTIVAR_COLORS[cultivar],
+                    transform=ax.get_yaxis_transform(), clip_on=False)
+    ax.set_yticklabels([str(name).title() for name in labels.index], rotation=0)
+    ax.tick_params(axis="y", length=0, pad=20)
+    ax.tick_params(axis="x", labelrotation=45)
+    ax.axhline(1, color=INK, linewidth=1.2)
+    ax.set_title("What correlates with fruit length (MAJOR_AXIS)?", loc="left", pad=14)
+    return fig
+
+
+def eda_correlation_figure(correlations: dict[str, pd.DataFrame]) -> Figure:
+    """Show full pooled and cultivar-level Pearson matrices on the same colour scale."""
+    fig, grid = plt.subplots(2, 4, figsize=(16, 8), layout="constrained")
+    for ax, (cultivar, correlation) in zip(grid.flat, correlations.items()):
+        labels = correlation.rename(index=_EDA_CORRELATION_LABELS, columns=_EDA_CORRELATION_LABELS)
+        sns.heatmap(
+            labels, mask=np.triu(np.ones(labels.shape, dtype=bool)),
+            cmap=_CORRELATION_COLORS, vmin=-1, vmax=1, square=True, cbar=False,
+            xticklabels=True, yticklabels=True, ax=ax,
+        )
+        ax.set_title(cultivar.title(), loc="left", fontsize=11)
+        ax.tick_params(axis="both", length=0, labelsize=7)
+        ax.tick_params(axis="y", labelrotation=0)
+        ax.tick_params(axis="x", labelrotation=60)
+    legend = matplotlib.cm.ScalarMappable(
+        norm=matplotlib.colors.Normalize(-1, 1), cmap=_CORRELATION_COLORS,
+    )
+    fig.colorbar(legend, ax=list(grid.flat), label="Pearson r", shrink=0.65)
+    fig.suptitle("Pairwise correlations of fruit length, width and colour")
     return fig
 
 

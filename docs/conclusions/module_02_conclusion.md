@@ -4,7 +4,7 @@ Owner: Sam. Status: done, awaiting review.
 
 ## Objective
 
-Describe variation in fruit size and colour, and identify questions for the later modules.
+Identify size and colour measurements that may help predict fruit length (`MAJOR_AXIS`) and compare their relationships within cultivars.
 
 ## Definitions
 
@@ -23,19 +23,19 @@ Describe variation in fruit size and colour, and identify questions for the late
 
 **Conclusion.** Module 03a should assess the shape of the distributions within each cultivar.
 
-### Correlation heatmap
+### Correlations with fruit length
 
-**Observation.** The colour-channel means move together.
+**Observation.** Width has the strongest pooled linear association with length. Some associations change direction within cultivars.
 
-**Statistical evidence.** Mean RR and mean RG have the strongest Pearson correlation, 0.977 on the original scale and 0.982 after transformation.
+**Statistical evidence.** The width–length correlation is 0.749 pooled, 0.808 in Dokol, 0.084 in Iraqi and 0.109 in Safavi. Mean RG correlates with length at −0.552 pooled and +0.287 in Berhi. The full matrices show that mean RR and mean RG remain strongly correlated within cultivars, with raw correlations from 0.875 to 0.978.
 
-**Conclusion.** Several colour measurements carry overlapping information.
+**Conclusion.** Compare held-out length predictions against a width-only baseline and check errors by cultivar. Use held-out errors to assess the added predictive value of colour.
 
 ### Top correlated pairs and VIFs
 
 **Observation.** Strong predictor overlap persists after transformation.
 
-**Statistical evidence.** Fifteen pairs have an absolute correlation above 0.8 on each scale. The highest VIF is 47.85 for mean RR on the original scale and 45.86 for mean RG after transformation.
+**Statistical evidence.** Mean RR and mean RG have the strongest pooled predictor correlation, 0.977 raw and 0.982 transformed. Fifteen pairs have an absolute correlation above 0.8 on each scale. The highest VIF is 47.85 for mean RR on the original scale and 45.86 for mean RG after transformation.
 
 **Conclusion.** The overlap motivates PCA and an out-of-sample comparison of PCR with ordinary least squares.
 
@@ -45,7 +45,7 @@ Describe variation in fruit size and colour, and identify questions for the late
 
 **Statistical evidence.** Median length is 545.5 px for Dokol and 883.5 px for Safavi. Median RR intensity is 127.4 for Dokol and 50.7 for Safavi.
 
-**Conclusion.** Comparing multiple measurements together can capture cultivar differences that are harder to see in one measurement.
+**Conclusion.** Typical length differs by cultivar, so check prediction error by cultivar.
 
 ### Cultivar counts and area
 
@@ -59,13 +59,13 @@ Describe variation in fruit size and colour, and identify questions for the late
 
 **Observation.** Predictor overlap persists without the flagged fruit. Restoring the removed size measurement particularly affects the area range.
 
-**Statistical evidence.** Without flagged fruit, the strongest transformed correlation still rounds to 0.982, and the number of pairs above 0.8 goes from 15 to 16. With the removed measurement restored from the cleaning log, mean length moves from 750.3 to 750.8 px, the length–width correlation drops from 0.749 to 0.721, and minimum area drops from 60,039 to 1,987 pixels.
+**Statistical evidence.** Without flagged fruit, the strongest transformed correlation still rounds to 0.982, the number of pairs above 0.8 goes from 15 to 16, and pooled length–width correlation changes from 0.749 to 0.746. Restoring the removed measurement changes pooled length–width correlation to 0.721 and Safavi's from 0.109 to −0.178. Minimum area drops from 60,039 to 1,987 pixels.
 
-**Conclusion.** The conclusions about strong predictor overlap and typical length hold. The area range and the length–width association are sensitive to the removed measurement.
+**Conclusion.** The pooled length–width association and predictor overlap persist. The excluded fruit affects the area range and the length–width association within Safavi.
 
 ## Module conclusion
 
-The cleaned data show clear differences in typical fruit size and colour across cultivars. Fifteen predictor pairs have absolute correlation above 0.8 after transformation, supporting the use of methods that summarize overlapping measurements. Cultivar sample sizes range from 65 to 204, motivating stratified evaluation and results by cultivar. The notebook ends with six questions for the later modules.
+Width is the strongest pooled correlate of fruit length, but the association varies widely across cultivars. Colour correlations with length can change direction within a cultivar, so use held-out errors to assess whether colour improves prediction over width alone. Fifteen predictor pairs have absolute correlation above 0.8 after transformation, motivating a comparison of principal component regression with ordinary least squares on the same inputs. Report error in pixels and assess it by cultivar.
 
 ## Limitations
 
