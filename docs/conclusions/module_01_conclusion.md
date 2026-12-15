@@ -39,7 +39,7 @@ Every number comes from the module 01 notebook.
 
 **Conclusion:** P13 stays (D03, D11). SHAPEFACTOR_1, SHAPEFACTOR_3, SHAPEFACTOR_4, ASPECT_RATIO, ECCENTRICITY and COMPACTNESS are leakage because they are calculated from `MAJOR_AXIS`; a low correlation does not make them safe. PERIMETER, CONVEX_AREA, EQDIASQ and SHAPEFACTOR_2 are legitimate predictors left out by choice: we predict length from width and colour. No variable is dropped for being unrelated to `Class`.
 
-### Transform comparison, distributions and spread (`figures/dist_before_after.png`)
+### Transform comparison, distributions and spread (`figures/skew_before_after.png`)
 **Observation:** z-score and median/IQR leave the shape unchanged; Yeo-Johnson removes the heavy right tails of the Skew and Kurtosis variables; quantile-to-normal creates extreme values. The remaining non-normality is two-peaked size and mean variables (cultivar mixture) and unequal spread between cultivars.
 
 **Statistical evidence:** max |skew| 4.457 (raw, z, median/IQR), 0.303 (Yeo-Johnson), 0.015 (quantile); extreme cells 486 / 486 / 486 / 0 / 27; |skew| smaller for 12 of 13 variables; KurtosisRB excess kurtosis 43.95 to -0.82; max |z| 3.84; within-class SD ratio up to 2.8 (MeanRR) and 2.7 (MeanRG); tail rule flags 0 variables.

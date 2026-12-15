@@ -49,6 +49,31 @@ _EDA_CORRELATION_LABELS = {
 }
 
 
+PREDICTOR_LABELS = _EDA_CORRELATION_LABELS  # plain names for the predictors and the target
+
+
+def skew_before_after_figure(before: pd.DataFrame, after: pd.DataFrame) -> Figure:
+    """Module 01: |skewness| of each predictor before and after the transform, one row per variable."""
+    skew = pd.DataFrame({
+        "Before the transform": before[config.PREDICTORS].skew().abs(),
+        "After Yeo-Johnson": after[config.PREDICTORS].skew().abs(),
+    }).rename(index=_EDA_CORRELATION_LABELS).iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 5.5), layout="constrained")
+    y = np.arange(len(skew))
+    height = 0.4
+    for offset, (name, color) in zip((height / 2, -height / 2), (("Before the transform", NEUTRAL), ("After Yeo-Johnson", BLUE))):
+        ax.barh(y + offset, skew[name], height, color=color, label=name)
+    ax.axvline(1, color=INK, linewidth=0.8, linestyle="--")
+    ax.text(1.05, len(skew) - 0.6, "above 1 = strongly skewed", fontsize=9, color=INK)
+    ax.set_yticks(y, skew.index)
+    ax.set_xlabel("Skewness, absolute value (0 = symmetric)")
+    ax.set_title("The transform removes the long tails", loc="left")
+    ax.legend(frameon=False, loc="upper right")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    return fig
+
+
 def eda_target_correlation_figure(
     target_correlations: pd.DataFrame,
     title: str = "What correlates with fruit length (MAJOR_AXIS)?",
