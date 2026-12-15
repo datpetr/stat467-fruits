@@ -11,6 +11,8 @@ Identify size and colour measurements that may help predict fruit length (`MAJOR
 - Pearson correlation measures the strength and direction of a linear association on a scale from −1 to 1.
 - A boxplot shows the median, middle half, and typical range of a distribution. The overlaid points show individual fruit.
 - A correlation heatmap uses colour to show the strength and sign of pairwise correlations.
+- A residual is the observed length minus the length estimated by the fitted line.
+- Partial correlation measures the linear association that remains after removing the linear relationship of both variables with a third variable, here width.
 - The variance inflation factor (VIF) measures how much overlap with the other predictors inflates the variance of a regression coefficient.
 
 ## Results
@@ -23,6 +25,14 @@ Identify size and colour measurements that may help predict fruit length (`MAJOR
 
 **Conclusion.** Module 03a should assess the shape of the distributions within each cultivar.
 
+### Width-only fit by cultivar
+
+**Observation.** The dashed line in `figures/length_by_width.png` fits all fruit together and tends to underestimate Safavi lengths and overestimate Iraqi lengths.
+
+**Statistical evidence.** The mean observed-minus-fitted residual is +134.6 px for Safavi and −73.5 px for Iraqi.
+
+**Conclusion.** Check held-out error by cultivar as well as overall. The residuals describe the fruit used to fit the line.
+
 ### Correlations with fruit length
 
 **Observation.** Width has the strongest pooled linear association with length. Some associations change direction within cultivars.
@@ -30,6 +40,14 @@ Identify size and colour measurements that may help predict fruit length (`MAJOR
 **Statistical evidence.** The width–length correlation is 0.749 pooled, 0.808 in Dokol, 0.084 in Iraqi and 0.109 in Safavi. Mean RG correlates with length at −0.552 pooled and +0.287 in Berhi. The full matrices show that mean RR and mean RG remain strongly correlated within cultivars, with raw correlations from 0.875 to 0.978.
 
 **Conclusion.** Compare held-out length predictions against a width-only baseline and check errors by cultivar. Use held-out errors to assess the added predictive value of colour.
+
+### Colour associations after accounting for width
+
+**Observation.** Some colour measurements remain related to length after accounting for its linear association with width.
+
+**Statistical evidence.** The partial correlation of mean RG with length is −0.597 pooled and +0.226 in Berhi. The partial correlation of RR intensity standard deviation with length is +0.414 in Iraqi.
+
+**Conclusion.** Use cross-validation to test whether colour improves predictions over width alone.
 
 ### Top correlated pairs and VIFs
 
@@ -65,7 +83,7 @@ Identify size and colour measurements that may help predict fruit length (`MAJOR
 
 ## Module conclusion
 
-Width is the strongest pooled correlate of fruit length, but the association varies widely across cultivars. Colour correlations with length can change direction within a cultivar, so use held-out errors to assess whether colour improves prediction over width alone. Fifteen predictor pairs have absolute correlation above 0.8 after transformation, motivating a comparison of principal component regression with ordinary least squares on the same inputs. Report error in pixels and assess it by cultivar.
+Width is the strongest pooled correlate of fruit length, but the pooled width-only line tends to underestimate Safavi length and overestimate Iraqi length. Some colour associations persist after accounting for width, and these associations vary by cultivar. Fifteen predictor pairs have absolute correlation above 0.8 after transformation, motivating a comparison of principal component regression with ordinary least squares on the same inputs. Use held-out error in pixels to compare them with the width-only baseline and report errors by cultivar.
 
 ## Limitations
 

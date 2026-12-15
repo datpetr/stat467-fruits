@@ -8,7 +8,7 @@
 | Conclusion file | `docs/conclusions/module_02_conclusion.md` |
 
 ## Question
-What does the data look like and which questions does it raise?
+How much can width and colour tell us about fruit length, and how do the relationships vary by cultivar?
 
 ## Input
 `clean_raw.csv`, `clean_z.csv`.
@@ -17,14 +17,15 @@ What does the data look like and which questions does it raise?
 P13, `MAJOR_AXIS`, `AREA`, `Class`.
 
 ## Suggested steps
-1. Variable table: type, range, mean, SD, skew before and after transform.
-2. Compare each P13 predictor's correlation with fruit length, pooled and within each cultivar. Include the full pairwise matrices, top predictor pairs and VIFs.
-3. MAJOR_AXIS, MINOR_AXIS, MeanRR by cultivar (boxplots with points).
-4. Counts per cultivar; distribution of AREA (discrete).
-5. Write 4 to 6 research questions for the data slide (see `docs/analysis_protocol.md`).
+1. Define the length target, predictors and cultivar labels. Summarize variable types, ranges, means, SDs, skew and cultivar counts.
+2. Plot length, width and mean RR by cultivar, plus the distribution of pixel area.
+3. Use shared-axis width–length scatterplots and residuals from a pooled width-only line to compare cultivars.
+4. Compare raw length correlations and width-adjusted colour correlations, pooled and within cultivars.
+5. Compare leading predictor pairs and VIFs before and after transformation. Include full pairwise matrices in the appendix.
+6. Check sensitivity to unusual fruit and close with the research questions and held-out regression comparison.
 
 ## Output
-`figures/corr_heatmap.png`, `figures/cultivar_distributions.png`, variable table, research questions.
+`figures/corr_heatmap.png`, `figures/cultivar_distributions.png`, `figures/length_by_width.png`, variable summary, residual table, width-adjusted comparison and research questions.
 
 ## Compare
 Fruit length vs each predictor, pooled and within cultivars. Compare predictor overlap and cultivar distributions.

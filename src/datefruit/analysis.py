@@ -77,6 +77,28 @@ def eda_cultivar_correlations(raw: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return matrices
 
 
+def eda_width_fitted_length(raw: pd.DataFrame) -> pd.Series:
+    """Fit a pooled width-only line for exploratory residual diagnostics."""
+    width = raw["MINOR_AXIS"]
+    fit = stats.linregress(width, raw[config.PCR_TARGET])
+    return (fit.intercept + fit.slope * width).rename("Fitted length (px)")
+
+
+def eda_width_adjusted_correlations(correlations: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Return partial Pearson correlations of length and colour, controlling for width."""
+    width = "MINOR_AXIS"
+    target = config.PCR_TARGET
+    colours = [column for column in config.PREDICTORS if column != width]
+    adjusted = {}
+    for group, matrix in correlations.items():
+        width_colour = matrix.loc[colours, width]
+        width_length = matrix.loc[width, target]
+        numerator = matrix.loc[colours, target] - width_colour * width_length
+        variance = (1 - width_colour ** 2) * (1 - width_length ** 2)
+        adjusted[group] = numerator / np.sqrt(variance.where(variance > 0))
+    return pd.DataFrame(adjusted).T
+
+
 # ---- Module 03a: assumptions ---------------------------------------------------------------------
 
 

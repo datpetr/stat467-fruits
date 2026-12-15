@@ -2,7 +2,7 @@
 
 - **Owner and suggested presenter.** Sam owns the module. Liza presents the EDA slide in the current outline, and Sam presents the data and research questions.
 - **Question.** Which measurements help predict fruit length, and do the relationships hold within cultivars?
-- **Three numbers.** The width–length correlation is 0.749 pooled, 0.808 in Dokol and 0.084 in Iraqi (notebook §2).
+- **Three numbers.** The width–length correlation is 0.749 pooled, 0.808 in Dokol and 0.084 in Iraqi (notebook §3).
 - **Figure.** `figures/corr_heatmap.png`
 - **Conclusion.** Use width alone as a baseline. Check whether colour improves held-out predictions and report errors by cultivar.
 - **Terms to define.** Cultivar, major axis, Pearson correlation.

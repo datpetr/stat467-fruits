@@ -49,7 +49,11 @@ _EDA_CORRELATION_LABELS = {
 }
 
 
-def eda_target_correlation_figure(target_correlations: pd.DataFrame) -> Figure:
+def eda_target_correlation_figure(
+    target_correlations: pd.DataFrame,
+    title: str = "What correlates with fruit length (MAJOR_AXIS)?",
+    correlation_label: str = "Pearson r",
+) -> Figure:
     """Compare length correlations across cultivars on one signed colour scale."""
     fig, ax = plt.subplots(figsize=(13, 5.8), layout="constrained")
     labels = target_correlations.rename(columns=_EDA_CORRELATION_LABELS)
@@ -58,7 +62,8 @@ def eda_target_correlation_figure(target_correlations: pd.DataFrame) -> Figure:
         annot=target_correlations.round(2) + 0.0, fmt=".2f",
         annot_kws={"fontsize": 9, "color": "black"},
         linewidths=0.6, linecolor=NEUTRAL,
-        cbar_kws={"label": "Pearson r", "ticks": [-1, -0.5, 0, 0.5, 1], "shrink": 0.86}, ax=ax,
+        cbar_kws={"label": correlation_label, "ticks": [-1, -0.5, 0, 0.5, 1], "shrink": 0.86},
+        ax=ax,
     )
     for y, cultivar in enumerate(target_correlations.index):
         if cultivar in CULTIVAR_COLORS:
@@ -68,7 +73,7 @@ def eda_target_correlation_figure(target_correlations: pd.DataFrame) -> Figure:
     ax.tick_params(axis="y", length=0, pad=20)
     ax.tick_params(axis="x", labelrotation=45)
     ax.axhline(1, color=INK, linewidth=1.2)
-    ax.set_title("What correlates with fruit length (MAJOR_AXIS)?", loc="left", pad=14)
+    ax.set_title(title, loc="left", pad=14)
     return fig
 
 
@@ -121,6 +126,29 @@ def eda_cultivar_figure(raw: pd.DataFrame) -> Figure:
     axes[0].set_yticks(range(len(CULTIVAR_COLORS)), [name.title() for name in CULTIVAR_COLORS])
     axes[0].invert_yaxis()
     fig.suptitle("Fruit size and colour by cultivar")
+    return fig
+
+
+def eda_width_length_figure(raw: pd.DataFrame, fitted_length: pd.Series) -> Figure:
+    """Compare width and length on shared axes with the same pooled fit in each panel."""
+    fig, grid = plt.subplots(2, 4, figsize=(12, 6), sharex=True, sharey=True, layout="constrained")
+    pooled, *cultivar_axes = grid.flat
+    width = "MINOR_AXIS"
+    target = config.PCR_TARGET
+    line = raw[width].sort_values()
+    for ax, (name, color) in zip(cultivar_axes, CULTIVAR_COLORS.items()):
+        fruit = raw.loc[raw[config.GROUP].eq(name)]
+        for panel in (pooled, ax):
+            panel.scatter(fruit[width], fruit[target], color=color, s=12, alpha=0.65, linewidths=0)
+        ax.set_title(f"{name.title()} (n={len(fruit)})", loc="left")
+    pooled.set_title(f"All fruit (n={len(raw)})", loc="left")
+    for ax in grid.flat:
+        ax.plot(line, fitted_length.reindex(line.index), linestyle="--", color=INK, linewidth=1)
+        ax.grid(linewidth=0.5, alpha=0.22)
+        ax.set_axisbelow(True)
+    fig.supxlabel("Fruit width (px)")
+    fig.supylabel("Fruit length (px)")
+    fig.suptitle("Fruit length versus width by cultivar\nDashed line shows the fit across all fruit")
     return fig
 
 
