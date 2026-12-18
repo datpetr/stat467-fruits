@@ -21,6 +21,11 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Root mean squared error (RMSE) | the square root of the average squared error. Large misses carry extra weight. Here the units are pixels |
 | Mean absolute error (MAE) | the average size of the errors, ignoring their sign |
 | Parallel analysis | keeps components whose eigenvalue exceeds what random data would give |
+| Pooled PCA | combines fruit from all cultivars so differences in cultivar averages contribute to the variation |
+| Within-cultivar centering | subtract each cultivar’s own average for every measurement. The remaining values show how each fruit differs from its cultivar average |
+| KMO index | compares ordinary correlations with the correlations left after accounting for other measurements. A value near one suggests a shared pattern |
+| Quadratic fit | adds a squared term to a straight line so that the fitted relationship can bend |
+| Axis similarity | the absolute cosine compares two sets of component weights. One means the same direction even if the signs are reversed |
 | Cross-validation | repeated train/test splits to estimate accuracy on new data |
 | Leakage | a predictor that is calculated from the target, or is not available when predicting |
 | Bootstrap | resampling the data with replacement to see how much a result varies by chance |

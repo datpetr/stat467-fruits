@@ -349,6 +349,62 @@ def anova_eta2(df_z: pd.DataFrame) -> pd.DataFrame:
 # ---- Module 04a: PCA and PCR ----------------------------------------------------------------------
 
 
+def pca_kmo(x: pd.DataFrame) -> float:
+    """Overall KMO from the squared correlations and partial correlations of the inputs."""
+    corr = x.corr().to_numpy()
+    precision = np.linalg.inv(corr)
+    scale = np.sqrt(np.diag(precision))
+    partial = -precision / np.outer(scale, scale)
+    pairs = np.triu_indices(len(corr), k=1)
+    ordinary = np.sum(corr[pairs] ** 2)
+    return float(ordinary / (ordinary + np.sum(partial[pairs] ** 2)))
+
+
+def pca_curvature(x: pd.DataFrame) -> pd.DataFrame:
+    """Compare straight and quadratic fits for each pair, in both directions."""
+    rows = []
+    for first, second in combinations(x.columns, 2):
+        u, v = x[first].to_numpy(), x[second].to_numpy()
+        line = np.corrcoef(u, v)[0, 1] ** 2
+        curves = []
+        for predictor, response in ((u, v), (v, u)):
+            fit = np.polynomial.Polynomial.fit(predictor, response, 2)
+            error = np.sum((response - fit(predictor)) ** 2)
+            total = np.sum((response - response.mean()) ** 2)
+            curves.append(1 - error / total)
+        rows.append((first, second, line, *curves))
+    return pd.DataFrame(rows, columns=["x", "y", "line", "quadratic", "reverse_quadratic"])
+
+
+def shuffled_parallel_analysis(x: pd.DataFrame, n_sim: int = 2000) -> np.ndarray:
+    """95th percentiles by rank after independently shuffling each measurement."""
+    rng = np.random.default_rng(config.SEED)
+    values = x.to_numpy()
+    eigenvalues = np.empty((n_sim, x.shape[1]))
+    for i in range(n_sim):
+        shuffled = rng.permuted(values, axis=0)
+        eigenvalues[i] = np.linalg.eigvalsh(np.corrcoef(shuffled.T))[::-1]
+    return np.percentile(eigenvalues, 95, axis=0)
+
+
+def bootstrap_pca_axes(
+    df_z: pd.DataFrame, reference: pd.DataFrame, n_boot: int = 2000
+) -> pd.DataFrame:
+    """Compare same-rank unit axes after resampling transformed fruit within cultivar."""
+    rng = np.random.default_rng(config.SEED)
+    groups = list(df_z.groupby(config.GROUP).indices.values())
+    values = df_z[config.PREDICTORS].to_numpy()
+    weights = reference.loc[config.PREDICTORS].to_numpy()
+    similarities = np.empty((n_boot, weights.shape[1]))
+    for i in range(n_boot):
+        rows = np.concatenate([rng.choice(g, size=len(g)) for g in groups])
+        # Correlation PCA re-standardizes each draw. eigh orders axes by increasing variance.
+        _, vectors = np.linalg.eigh(np.corrcoef(values[rows].T))
+        axes = vectors[:, ::-1][:, :weights.shape[1]]
+        similarities[i] = np.abs((weights * axes).sum(axis=0))
+    return pd.DataFrame(similarities, columns=reference.columns)
+
+
 def pca_summary(df_z: pd.DataFrame) -> pd.DataFrame:
     """Variance retained and lost when reconstructing P13 from the first k components."""
     corr = df_z[config.PREDICTORS].corr()

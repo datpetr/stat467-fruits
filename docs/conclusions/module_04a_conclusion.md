@@ -11,15 +11,33 @@ How compactly can we describe a date? How many components help us predict its le
 
 The 897 cleaned fruit each have 13 measurements in P13. One is width. The other twelve summarize pixel intensities within each fruit in channels RR, RG and RB. Each channel supplies a mean, a standard deviation, skewness (asymmetry) and kurtosis (sensitivity to extreme intensities relative to the spread). The source leaves the exact channel definitions unclear.
 
-For description we used the correlation matrix of the Yeo–Johnson transformed and standardized measurements in `clean_z.csv`. A principal component (PC) is a weighted sum of these measurements. Successive components capture as much remaining variation as possible while staying uncorrelated with earlier components. A fruit’s value on an axis is its score. We used `raw_row` to match files. Neither cultivar, length, area nor row number entered the components. All random steps use `config.SEED` (467).
+For description we used the correlation matrix of the Yeo–Johnson transformed and standardized measurements in `clean_z.csv`. A principal component (PC) is a weighted sum of these measurements. Successive components capture as much remaining variation as possible while staying uncorrelated with earlier components. A fruit’s value on an axis is its score. We used `raw_row` to match files. The main PCA uses only the 13 measurements. Cultivar labels help us check how much the pooled results depend on differences between cultivars. All random steps use `config.SEED` (467).
 
 ## PCA · How much information repeats?
 
+### What PCA needs · notebook opening checks
+
+Our question concerns variation across all fruit. Descriptive PCA finds linear combinations and does not require normally distributed measurements. Yeo–Johnson reduces skew and the influence of extreme values. Standardization gives a measurement in pixels the same initial variance as each colour measurement.
+
+**Observation** · We checked the predictors without row identifiers and repeated the transformation on the matched fruit.\
+**Statistical evidence** · Both files have 13 numeric inputs, zero missing entries and zero duplicate predictor rows. All transformed variances equal one using divisor *n*. Repeating the transformation reproduces the saved values within one millionth. Maximum absolute skew falls from 4.46 to 0.30.\
+**Conclusion** · The saved inputs match the intended preparation. We check the effect of the transformation separately in section 4.
+
 ### Predictor correlations · notebook section 1
 
+The Kaiser–Meyer–Olkin (KMO) index compares ordinary correlations with those left after accounting for the other variables. Values closer to one indicate more shared variation.
+
 **Observation** · The three channel means tend to move together.\
-**Statistical evidence** · 15 of the 78 pairs have an absolute correlation above 0.8. Mean RR and mean RG have the strongest correlation, 0.982.\
+**Statistical evidence** · KMO is 0.855. Of the 78 pairs, 15 have an absolute correlation above 0.8. Mean RR and mean RG have the strongest correlation, 0.982.\
 **Conclusion** · Several measurements carry similar information. PCA can summarize this overlap.
+
+### [Where a line misses the pattern](../../figures/module_04a_curvature.png) · notebook section 1
+
+We flag a pair when adding a squared term raises R² by at least ten percentage points on the observed fruit. R² measures the share of variation in the vertical variable explained by the fit. We put the earlier P13 column on the horizontal axis first, then check the reverse direction. The cutoff is an exploratory choice.
+
+**Observation** · RR kurtosis tends to rise at both ends of the RR skewness range.\
+**Statistical evidence** · A line explains 24.1% of the variation in RR kurtosis and a quadratic curve explains 66.2%. In P13 order, 16 of 78 pairs meet the cutoff, nine involving kurtosis. Counting each pair once if either direction qualifies gives 18.\
+**Conclusion** · A linear summary can miss curved relationships even after transformation. The two R² values describe this pair alone.
 
 ### Variance inflation · notebook section 1
 
@@ -45,11 +63,17 @@ For description we used the correlation matrix of the Yeo–Johnson transformed 
 **Statistical evidence** · PC3 has eigenvalue 1.087, below the 95th percentile of 1.143 from 2,000 simulations. PC4 has eigenvalue 0.523.\
 **Conclusion** · Kaiser suggests three and parallel analysis two. Neither rule identifies four as the number of underlying dimensions. We examine what an extra component preserves.
 
+### Shuffling the measured values · notebook section 3
+
+**Observation** · Shuffling each column independently preserves its distribution while breaking the original pairing of measurements.\
+**Statistical evidence** · Across 2,000 shuffles the PC3 cutoff is 1.146, close to the normal reference of 1.143 and above the observed 1.087.\
+**Conclusion** · Both versions of parallel analysis support the first two components. We use the 90% target and width reconstruction to judge a practical summary.
+
 ### [Component loadings](../../figures/module_04a_loadings.csv) · notebook section 4
 
 **Observation** · A coefficient weights a measurement in a score. A correlation loading measures how strongly the score tracks that measurement.\
-**Statistical evidence** · Channel means correlate 0.906 to 0.932 with PC1. Spread RG correlates 0.602 with PC2 and width correlates 0.763 with PC3. PC4 contrasts RR kurtosis (0.428) with width (−0.311).\
-**Conclusion** · The first three scores mainly describe colour level, variation in intensity within a fruit and width. The fourth combines smaller effects.
+**Statistical evidence** · Channel means correlate 0.906 to 0.932 with PC1. Spread RG correlates 0.602 with PC2. PC3 correlates 0.763 with width and 0.416 with RB kurtosis. PC4 contrasts RR kurtosis (0.428) with width (−0.311).\
+**Conclusion** · In the pooled sample, PC1 describes colour level and PC2 describes variation in intensity within a fruit. PC3 combines width with some colour variation. PC4 mixes smaller effects.
 
 ### [What PC4 adds](../../figures/module_04a_loadings.png) · notebook section 4
 
@@ -62,6 +86,22 @@ For description we used the correlation matrix of the Yeo–Johnson transformed 
 **Observation** · We refitted the transformation and PCA after omitting the 11 flagged fruit and, separately, after restoring the fruit excluded during cleaning.\
 **Statistical evidence** · Four components retain 90.78% in the main sample, 90.95% in the 886 unflagged fruit and 90.51% with all 898 fruit. Three remain below 90% each time.\
 **Conclusion** · The descriptive choice is unchanged in both checks.
+
+### Do the directions change? · notebook section 4
+
+We compare each new direction with the PC of the same rank in the main analysis. We use the absolute cosine, which equals one for identical directions even if the sign flips. We resample fruit with replacement within each cultivar, hold the transformation fixed and refit correlation PCA on each sample.
+
+**Observation** · The four directions are stable when we resample fruit or omit the flagged observations. The transformation affects the later directions more.\
+**Statistical evidence** · Across 2,000 resamples, median similarities range from 0.9934 to 0.9999. PC4 has the lowest fifth percentile at 0.9758. Removing the 11 flagged fruit gives similarities above 0.998. With standardization alone the similarities are 0.9985, 0.8316, 0.8092 and 0.8627 for PC1–PC4.\
+**Conclusion** · The first direction changes very little. The meanings of PC2–PC4 depend on how the measurements are transformed.
+
+### Does PC3 describe width within cultivars? · notebook section 4
+
+We subtract each cultivar’s mean from each transformed measurement, then standardize the deviations across all fruit and run one correlation PCA. This compares fruit with their own cultivar average. We use absolute correlations to identify which score tracks width most closely.
+
+**Observation** · Across all fruit, width is most closely associated with PC3 after Yeo–Johnson and with PC2 after standardization alone. Removing cultivar averages gives width almost an axis of its own on PC4.\
+**Statistical evidence** · The strongest width correlations in those three analyses are 0.763, 0.601 and 0.987. Four PCs retain 90.8% in the main analysis and 81.5% of the standardized within-cultivar variation. Six PCs reach 90% in the latter analysis.\
+**Conclusion** · We describe all fruit together, so differences between cultivars are part of the variation we want to keep. We interpret PC3 as a width and colour component for the pooled sample.
 
 ### [Cultivar overlap](../../figures/module_04a_scores.png) · notebook section 5
 
@@ -137,15 +177,16 @@ RMSE is the square root of the average squared error. It gives extra weight to l
 
 ## Module conclusion
 
-Four components capture 90.78% of the variation and preserve width more closely than three. For length prediction, every training set selected all 13 components. Full PCR matched transformed OLS at 64.66 pixels RMSE, with no reduction in dimension. The improvement over width alone varies by cultivar, and errors also depend on predicted size.
+Four components capture 90.78% of the pooled variation and preserve width more closely than three. Width is most strongly related to PC3 overall and to PC4 after we remove cultivar averages. For length prediction, every training set selected all 13 components. Full PCR matched transformed OLS at 64.66 pixels RMSE, with no reduction in dimension. The improvement over width alone varies by cultivar, and errors also depend on predicted size.
 
 ## Limitations
 
-PCA describes linear relationships on the transformed scale. Twelve of the 13 inputs describe colour, giving it substantial influence even after standardization. The 90% benchmark depends on the purpose of the summary. There are no tree, lot or imaging-batch identifiers. We cannot check independence or estimate performance on an entirely new batch from these random folds.
+The RR example shows that a linear summary misses some curvature. The weights of PC2–PC4 also depend on the transformation. Twelve of the 13 inputs describe colour, giving it substantial influence even after standardization. The 90% benchmark depends on the purpose of the summary. There are no tree, lot or imaging-batch identifiers. We cannot check independence or estimate performance on an entirely new batch from these random folds.
 
 ## References
 
 - STAT 467, lecture note 12 on principal components, scores and selection.
 - Koklu, M., Kursun, R., Taspinar, Y. S. and Cinar, I. (2021). [Classification of Date Fruits into Genetic Varieties Using Image Analysis](https://doi.org/10.1155/2021/4793293). *Mathematical Problems in Engineering*, 4793293. Figure 3 and Tables 1–3.
+- Kaiser, H. F. and Rice, J. (1974). Little Jiffy, Mark IV. *Educational and Psychological Measurement*, 34, 111–117. [KMO calculation](https://rdrr.io/cran/psych/man/KMO.html).
 - Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. *Psychometrika*, 30, 179–185. We used the 95th-percentile variant of parallel analysis.
 - Pedregosa, F. et al. (2011). [Scikit-learn: Machine Learning in Python](https://jmlr.org/papers/v12/pedregosa11a.html). *Journal of Machine Learning Research*, 12, 2825–2830. Software versions are recorded in `uv.lock`.

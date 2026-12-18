@@ -5,6 +5,45 @@ from sklearn.preprocessing import PowerTransformer
 from datefruit import analysis, config
 
 
+def test_kmo_and_quadratic_screen():
+    # Equicorrelation r=0.5 gives three partial correlations of 1/3.
+    factor = np.linalg.cholesky(0.5 * (np.eye(3) + np.ones((3, 3))))
+    centered = pd.DataFrame(np.vstack([factor.T, -factor.T]))
+    np.testing.assert_allclose(analysis.pca_kmo(centered), 9 / 13)
+
+    x = np.arange(-5, 6, dtype=float)
+    data = pd.DataFrame({"a": x, "b": x**2, "c": 3 * x + 1})
+    fits = analysis.pca_curvature(data).set_index(["x", "y"])
+    assert len(fits) == 3
+    np.testing.assert_allclose(fits.loc[("a", "b")], [0, 1, 0], atol=1e-12)
+    np.testing.assert_allclose(fits.loc[("a", "c")], [1, 1, 1], atol=1e-12)
+    np.testing.assert_allclose(fits.loc[("b", "c")], [0, 0, 1], atol=1e-12)
+
+
+def test_shuffled_parallel_uses_independent_columns():
+    # A joint row shuffle would leave this perfectly correlated pair unchanged.
+    x = pd.DataFrame({"a": np.arange(60), "b": np.arange(60)})
+    cutoffs = analysis.shuffled_parallel_analysis(x, n_sim=40)
+    assert 1 < cutoffs[0] < 1.6 and 0 < cutoffs[1] < 1
+    np.testing.assert_array_equal(cutoffs, analysis.shuffled_parallel_analysis(x, n_sim=40))
+
+
+def test_bootstrap_recomputes_same_rank_axes_and_ignores_signs():
+    rng = np.random.default_rng(config.SEED)
+    df = pd.DataFrame(rng.normal(size=(60, 13)), columns=config.PREDICTORS)
+    df[config.GROUP] = ["A", "B"] * 30
+    df.index = 100 + 2 * df.index
+    weights = analysis.pca_coordinates(df)[1].iloc[:, :4]
+    draws = analysis.bootstrap_pca_axes(df, weights, n_boot=8)
+    flipped = analysis.bootstrap_pca_axes(df, -weights, n_boot=8)
+    pd.testing.assert_frame_equal(draws, flipped)
+    assert draws.shape == (8, 4)
+    rng = np.random.default_rng(config.SEED)
+    rows = np.r_[rng.choice(np.arange(0, 60, 2), 30), rng.choice(np.arange(1, 60, 2), 30)]
+    resampled = analysis.pca_coordinates(df.iloc[rows])[1].iloc[:, :4]
+    np.testing.assert_allclose(draws.iloc[0], (weights * resampled).sum().abs(), atol=1e-10)
+
+
 def test_pca_variance_and_width_reconstruction():
     """The plotted losses must match the actual errors after dropping components."""
     rng = np.random.default_rng(config.SEED)

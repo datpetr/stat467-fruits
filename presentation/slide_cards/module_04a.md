@@ -21,7 +21,7 @@
 
 Sam showed that several colour measurements move together. We wanted to know how much detail we could keep if we replaced our original measurements with a shorter description of each fruit.
 
-We standardized the measurements so the units would give no single variable a head start. PCA then combines them into scores that are uncorrelated with one another. The first mainly reflects colour level, the second variation in colour across a fruit, and the third width.
+We reduced skew and gave each measurement the same starting variance. PCA combines those measurements into uncorrelated scores. Across all fruit, the first mainly reflects colour level, the second variation in colour across a fruit, and the third width with some colour mixed in.
 
 Follow the curve from three to four. That step takes us past our 90% target. We also checked what it buys us in pixels. Reconstructing width from three scores missed by about 34 pixels on average. With four, that fell to about 19. Width was already an input. Could the same number of scores predict a different measurement, the fruit’s length?
 
@@ -52,7 +52,10 @@ The overall result also hides differences. PCR substantially improved prediction
 
 ## If asked
 
-- **Why four when Kaiser gives three and parallel analysis two?** We chose a compact description exceeding 90% and checked the width gain. These criteria ask different questions. PC4 adds the most detail for RR kurtosis and width.
+- **Would PC3 still mean width within a cultivar?** We describe all fruit together, so differences between cultivars are part of the variation. When we subtract each cultivar’s averages and standardize again, width tracks PC4 most closely. Four scores then capture 81.5% of the variation, compared with 90.8% overall.
+- **Does PCA require normal data?** No. We transformed to reduce skew and standardized so the units would not decide which measurement dominates. Skipping the transformation changes PC2–PC4 more than PC1.
+- **What can PCA miss?** The relationship between RR skewness and kurtosis bends. A line explains 24% of the variation in RR kurtosis, while a quadratic curve explains 66%.
+- **Why four when Kaiser gives three and parallel analysis two?** Both parallel analyses support two. We chose a compact description reaching 90% and checked the width gain. These criteria ask different questions. PC4 adds the most detail for RR kurtosis and width.
 - **How did you avoid leakage?** The descriptive scores stay in PCA. We re-estimated all transformations and axes inside each training split. The inner folds chose the count. The outer folds measured error.
-- **How stable was the result?** Removing the 11 flagged fruit changed little. Restoring the measurement with width 2.28 pixels reversed the PCR comparison with raw OLS. The cleaning decision preceded regression.
+- **How stable was the result?** The first four directions stayed similar in 2,000 resamples and after we removed the 11 flagged fruit. Restoring the measurement with width 2.28 pixels reversed the PCR comparison with raw OLS. The cleaning decision preceded regression.
 - **What can we generalize?** Errors varied by cultivar and size. We have no batch identifiers with which to test performance on a new imaging batch.
