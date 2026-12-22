@@ -148,7 +148,7 @@ git push                      # end of every session
 
 ## 10. Next steps and why (update the status when a step is done; add the reason for any change)
 
-Status as of 2026-12-15. The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D26): the modules 04b, 05a, 05b, 06 and 07 are deleted.
+Status as of 2026-12-22 (04a row only; other rows as of 2026-12-15). The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D26): the modules 04b, 05a, 05b, 06 and 07 are deleted.
 
 | # | Step | Owner | Why it comes now | Status |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ Status as of 2026-12-15. The order follows the dependencies, so nobody waits for
 | 2 | Review module 01 with the group (2 minutes); commit and push | Petr | Others must start from the same files. | open |
 | 3 | 03a assumptions: normality, Mardia, Box's M, Levene; write which statistic to trust | Sam | Its result (normality fails, covariances differ) decides the method in 03b and 05b, using the rule in protocol 3b. | done, awaiting review (2026-12-14) |
 | 3 | 02 EDA | Sam | Independent of 03a; reads `clean_raw.csv`; may send findings back to module 01 (log any change in `docs/decisions.md`). | done, awaiting review (2026-12-14) |
-| 4 | 04a PCA and PCR | Liza | PCA summarizes the overlapping predictors. PCR evaluates prediction of length separately. | done, awaiting Petr’s review and group explain-back (2026-12-15) |
+| 4 | 04a PCA and PCR | Liza | PCA summarizes the overlapping predictors. PCR evaluates prediction of length separately. | done; reviewed by Petr with Claude 2026-12-22 (rank check and assumptions table added, 20 tests pass); awaiting group explain-back. Small open points for Liza: add a row for pooling all cultivars to the assumptions table, fill `checked_by` in the number trace |
 | 5 | 03b mean vectors and MANOVA | Petr | Uses the Box's M result of 03a. | done, awaiting review (2026-12-14) |
 | - | 04b factor analysis, 05a LDA, 05b QDA, 06 clustering, 07 CCA | - | Removed from the scope (D23). | deleted (D26); still in the git history |
 | 8 | Review, robustness reruns, explain-backs (Dec 20), freeze (Dec 21) | Petr | After the freeze no new analysis; the deck is built from the conclusion files. | open |

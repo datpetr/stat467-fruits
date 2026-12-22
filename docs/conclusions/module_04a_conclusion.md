@@ -1,7 +1,7 @@
 # Module 04a · Principal components and regression
 
 Owner · Liza\
-Status · Done, awaiting Petr’s review and the group explain-back.
+Status · Done. Reviewed by Petr on 2026-12-22; awaiting the group explain-back.
 
 [Executed notebook](../../notebooks/module_04a_pca_pcr.ipynb) · [Slides 8 and 9](../../presentation/slide_cards/module_04a.md) · [Number trace](../../presentation/number_trace.csv)
 
