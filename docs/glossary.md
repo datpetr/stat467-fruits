@@ -38,6 +38,7 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Cultivar | a cultivated variety of a plant; here the 7 kinds of date fruit (`Class`) |
 | Boxplot | shows the median, middle half, and typical range of a distribution |
 | Pearson correlation | strength and direction of a linear association, on a scale from −1 to 1 |
+| Spearman correlation | Pearson correlation of the ranks. It measures how consistently one variable rises or falls as the other increases |
 | Variance inflation factor (VIF) | how much overlap with other predictors inflates the variance of a regression coefficient |
 | Colour channels RR, RG, RB | three colour measurements of the fruit image; the source paper does not define the letters (probably red, green, blue) |
 | Q–Q plot | compares observed quantiles with those expected under a reference distribution |

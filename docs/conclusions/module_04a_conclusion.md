@@ -15,7 +15,7 @@ For description we used the correlation matrix of the Yeo–Johnson transformed 
 
 ## PCA · How much information repeats?
 
-### What PCA needs · notebook opening checks
+### PCA assumptions and checks · notebook section 0
 
 Our question concerns variation across all fruit. Descriptive PCA finds linear combinations and does not require normally distributed measurements. Yeo–Johnson reduces skew and the influence of extreme values. Standardization gives a measurement in pixels the same initial variance as each colour measurement.
 
@@ -74,6 +74,12 @@ We flag a pair when adding a squared term raises R² by at least ten percentage 
 **Observation** · A coefficient weights a measurement in a score. A correlation loading measures how strongly the score tracks that measurement.\
 **Statistical evidence** · Channel means correlate 0.906 to 0.932 with PC1. Spread RG correlates 0.602 with PC2. PC3 correlates 0.763 with width and 0.416 with RB kurtosis. PC4 contrasts RR kurtosis (0.428) with width (−0.311).\
 **Conclusion** · In the pooled sample, PC1 describes colour level and PC2 describes variation in intensity within a fruit. PC3 combines width with some colour variation. PC4 mixes smaller effects.
+
+### Do ranks change the components? · notebook section 4
+
+**Observation** · We ranked the fruit separately for each measurement and repeated PCA on these ranks (Spearman PCA). The strongest loading on each of the first four PCs stayed with the same measurement, including width on PC3.\
+**Statistical evidence** · Four PCs capture 90.78% of the transformed variation and 90.87% of the rank variation. After aligning signs, corresponding fruit scores correlate from 0.971 to 0.996. The largest loading change was RR kurtosis on PC2, from −0.360 to −0.464.\
+**Conclusion** · We keep the original four-component summary. Ranks capture trends that go in one direction, so the U-shaped relationship between RR skewness and kurtosis can still be missed.
 
 ### [What PC4 adds](../../figures/module_04a_loadings.png) · notebook section 4
 
