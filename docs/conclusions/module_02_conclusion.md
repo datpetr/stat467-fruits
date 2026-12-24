@@ -71,7 +71,7 @@ Identify size and colour measurements that may help predict fruit length (`MAJOR
 
 **Statistical evidence.** Berhi has 65 fruit and Dokol has 204. Area ranges from 60,039 to 546,063 pixels, with 896 distinct counts.
 
-**Conclusion.** Classification should use stratified splits and report performance by cultivar.
+**Conclusion.** Cross-validation should use stratified splits and report prediction error by cultivar.
 
 ## Robustness
 
