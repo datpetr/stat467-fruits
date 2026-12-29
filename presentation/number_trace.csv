@@ -34,3 +34,4 @@ module 03a,Holm-adjusted Levene rejects for 12 of 13 transformed predictors,note
 9,"RMSE in px, 13 PCs, selected PCR and transformed OLS each 64.66 (64.7)",notebooks/module_04a_pca_pcr.ipynb pcr-results,Petr
 9,"PCR improves on width alone in 4 of 7 cultivars, width alone wins in 3. Safavi RMSE 150.25 to 74.69 px",notebooks/module_04a_pca_pcr.ipynb pcr-cultivars,Petr
 9,"RMSE in px, 64.57 without flagged fruit. Restoring the 2.28 px width gives 84.36 for PCR and 79.74 for raw OLS",notebooks/module_04a_pca_pcr.ipynb pcr-check,Petr
+9,"RMSE in px, cultivar only 62.76 (62.8, about 63 when speaking), cultivar + width 56.17 (56.2), cultivar + width + colour 55.28 (55.3)",notebooks/module_04a_pca_pcr.ipynb baseline-table,

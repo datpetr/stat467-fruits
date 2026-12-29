@@ -556,3 +556,23 @@ def pcr_by_cultivar(predictions: pd.DataFrame, cultivars: pd.Series) -> pd.DataF
     signed = errors[["Width only", "Selected PCR"]].groupby(cultivars).mean()
     return pd.concat([cultivars.value_counts().rename("n"), rmse,
                       signed.add_suffix(" mean error")], axis=1).sort_index()
+
+
+def pcr_cultivar_baselines(predictions: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
+    """Held-out errors of least squares with and without the cultivar name, on the folds stored in predictions."""
+    if not predictions.index.equals(df.index):
+        raise ValueError("Match each held-out prediction to its fruit before refitting.")
+    y = df[config.PCR_TARGET]
+    cultivar = pd.get_dummies(df[config.GROUP], dtype=float)
+    inputs = {
+        "Cultivar only": cultivar,
+        "Cultivar + width": cultivar.join(df[["MINOR_AXIS"]]),
+        "Cultivar + width + colour": cultivar.join(df[config.PREDICTORS]),
+    }
+    out = predictions[["observed", "fold", "selected_k", "Width only", "Raw OLS"]].copy()
+    for name, x in inputs.items():
+        for fold in out["fold"].unique():
+            test = out["fold"] == fold
+            out.loc[test, name] = LinearRegression().fit(x[~test], y[~test]).predict(x[test])
+    scores = pcr_scores(out).rename(index={"Width only": "Width", "Raw OLS": "Width + colour"})
+    return scores.loc[["Width", "Width + colour", *inputs]]

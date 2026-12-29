@@ -157,6 +157,14 @@ RMSE is the square root of the average squared error. It gives extra weight to l
 **Statistical evidence** · Safavi RMSE falls from 150.25 to 74.69 pixels. Deglet rises from 55.41 to 62.28. PCR still overestimates Iraqi length by 53.17 pixels on average.\
 **Conclusion** · The gain varies by cultivar. These are descriptive comparisons of the same pooled models.
 
+### [How much of the colour gain is the cultivar?](../../figures/module_04a_baseline.csv) · notebook section 7
+
+The baseline predicts each cultivar's average length from the training fruit. All five models are OLS on the original units with the same outer folds.
+
+**Observation** · Knowing only the cultivar predicts length better than width with colour. Once the cultivar and width are known, colour adds very little.\
+**Statistical evidence** · Held-out RMSE is 95.05 pixels for width, 67.29 for width with colour, 62.76 for the cultivar alone, 56.17 for cultivar with width and 55.28 for all three. Colour lowers the error by 27.76 pixels when the cultivar is unknown and by 0.89 pixels when the cultivar and width are known.\
+**Conclusion** · Colour improves length prediction when the cultivar is unknown, mostly because it carries information about the cultivar. The cultivar name alone also beats selected PCR (64.66 pixels), which does not use it.
+
 ### Errors by predicted size · notebook section 8
 
 **Observation** · Observed minus predicted length varies systematically across five equally populated prediction bands.\
@@ -181,9 +189,15 @@ RMSE is the square root of the average squared error. It gives extra weight to l
 **Statistical evidence** · It accounts for 32.1% of selected PCR’s squared error. Within the restored run, RMSE on the other fruit is 69.57 for PCR and 70.21 for raw OLS.\
 **Conclusion** · That single miss drives the reversal. Its effect on the training fits and the changed folds remains even when we omit its error.
 
+### Baseline sensitivity · notebook section 9
+
+**Observation** · The baseline conclusion holds in both checks.\
+**Statistical evidence** · The cultivar alone gives 62.96 pixels without flagged fruit and 63.83 with the excluded fruit restored, below width with colour (67.04 and 79.74). Adding colour to cultivar and width changes the error from 56.24 to 55.18 and from 62.36 to 62.85.\
+**Conclusion** · Colour adds about a pixel or less once the cultivar and width are known.
+
 ## Module conclusion
 
-Four components capture 90.78% of the pooled variation and preserve width more closely than three. Width is most strongly related to PC3 overall and to PC4 after we remove cultivar averages. For length prediction, every training set selected all 13 components. Full PCR matched transformed OLS at 64.66 pixels RMSE, with no reduction in dimension. The improvement over width alone varies by cultivar, and errors also depend on predicted size.
+Four components capture 90.78% of the pooled variation and preserve width more closely than three. Width is most strongly related to PC3 overall and to PC4 after we remove cultivar averages. For length prediction, every training set selected all 13 components. Full PCR matched transformed OLS at 64.66 pixels RMSE, with no reduction in dimension. Colour improves length prediction when the cultivar is unknown, mostly because it carries information about the cultivar. The improvement over width alone varies by cultivar, and errors also depend on predicted size.
 
 ## Limitations
 

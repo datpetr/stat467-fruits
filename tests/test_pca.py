@@ -155,3 +155,16 @@ def test_held_out_errors_by_cultivar():
     assert result.loc["A", "Selected PCR mean error"] == 0.5
     with pytest.raises(ValueError, match="cultivar"):
         analysis.pcr_by_cultivar(predictions, cultivars.sort_index())
+
+
+def test_cultivar_baseline_uses_training_fruit_only():
+    """The cultivar-only prediction is the mean length of that cultivar in the other folds."""
+    import pandas as pd
+
+    df = pd.DataFrame({name: np.arange(8.0) ** (i % 3 + 1) for i, name in enumerate(config.PREDICTORS)})
+    df[config.PCR_TARGET] = [10.0, 20, 30, 40, 100, 200, 300, 400]
+    df[config.GROUP] = ["A"] * 4 + ["B"] * 4
+    predictions = pd.DataFrame({"observed": df[config.PCR_TARGET], "fold": [1, 2] * 4, "selected_k": 1,
+                                "Width only": 0.0, "Raw OLS": 0.0})
+    scores = analysis.pcr_cultivar_baselines(predictions, df)
+    np.testing.assert_allclose(scores.loc["Cultivar only", "MAE"], 10 * 4 / 8 + 100 * 4 / 8)

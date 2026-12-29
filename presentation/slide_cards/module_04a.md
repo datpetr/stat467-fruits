@@ -37,6 +37,8 @@ Follow the curve from three to four. That step takes us past our 90% target. We 
 | 95.1 px | Width alone | `pcr-results` |
 | 86.5 px | PCR with four components | `pcr-results` |
 | 64.7 px | Selected PCR with all 13 components and OLS on transformed inputs | `pcr-results` |
+| 62.8 px | Cultivar name alone (baseline) | `baseline-table` |
+| 55.3 px | Cultivar, width and colour; 56.2 px without colour | `baseline-table` |
 
 **Conclusion** · The full model improved on width alone overall, and keeping all components gave no reduction in dimension.
 
@@ -47,6 +49,8 @@ We predicted length on fruit held out of training. Shorter bars mean smaller pre
 The four scores from our descriptive choice beat width alone. But all five training sets selected all 13 components. A measurement can vary very little across the sample and still help predict length.
 
 Look at the last two bars. When we keep every component, PCA rotates the coordinates and preserves all the information available to a linear regression. That explains the tie. The small improvement over raw regression came from transforming the inputs.
+
+One caution about colour. Knowing only the cultivar already gives an error of about 63 pixels, and once we know the cultivar and width, colour adds about one pixel. Colour helps when the cultivar is unknown, mostly because it tells us about the cultivar.
 
 The overall result also hides differences. PCR substantially improved predictions for Safavi, while width alone worked better for three cultivars. We also saw systematic errors at different fruit sizes.
 
@@ -59,4 +63,5 @@ The overall result also hides differences. PCR substantially improved prediction
 - **Why four when Kaiser gives three and parallel analysis two?** Both parallel analyses support two. We chose a compact description reaching 90% and checked the width gain. These criteria ask different questions. PC4 adds the most detail for RR kurtosis and width.
 - **How did you avoid leakage?** The descriptive scores stay in PCA. We re-estimated all transformations and axes inside each training split. The inner folds chose the count. The outer folds measured error.
 - **How stable was the result?** The first four directions stayed similar in 2,000 resamples and after we removed the 11 flagged fruit. Restoring the measurement with width 2.28 pixels reversed the PCR comparison with raw OLS. The cleaning decision preceded regression.
+- **Why not just use the cultivar?** Colour improves length prediction when the cultivar is unknown, mostly because it carries information about the cultivar. Our question assumes we only have measurements from the photograph. With the cultivar known, the error is 56.2 px using width and 55.3 px adding colour.
 - **What can we generalize?** Errors varied by cultivar and size. We have no batch identifiers with which to test performance on a new imaging batch.
