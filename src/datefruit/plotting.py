@@ -196,6 +196,25 @@ def eda_width_length_figure(raw: pd.DataFrame, fitted_length: pd.Series) -> Figu
 _QQ_SERIES = (("Raw", "x", 19), ("Transformed", "o", 10))
 
 
+def individual_skewness_figure(individual: pd.DataFrame) -> Figure:
+    """Skewness of every predictor within each cultivar, raw (grey) against transformed (cultivar colour)."""
+    fig, ax = plt.subplots(figsize=(9, 4.8), layout="constrained")
+    spread = np.linspace(-0.12, 0.12, len(config.PREDICTORS))  # small shifts keep the 13 dots apart
+    for x, (cultivar, color) in enumerate(CULTIVAR_COLORS.items()):
+        for scale, shift, dot_color in (("Raw", -0.18, NEUTRAL), ("Transformed", 0.18, color)):
+            skew = individual.loc[(scale, cultivar), "Skewness"]
+            ax.scatter(x + shift + spread, skew, s=26, color=dot_color, alpha=0.85, linewidths=0)
+    ax.axhline(0, color=INK, linewidth=1, linestyle="--")
+    ax.set_xticks(range(len(CULTIVAR_COLORS)), [name.title() for name in CULTIVAR_COLORS])
+    ax.set_ylabel("Skewness within the cultivar (0 = symmetric)")
+    ax.set_title("The transformation removes the extreme skewness; the most remains in Safavi", loc="left", pad=12)
+    proxies = [Line2D([], [], color=NEUTRAL, marker="o", linestyle="none", label="Raw (left, grey)"),
+               Line2D([], [], color=INK, marker="o", linestyle="none", label="Transformed (right, cultivar colour)")]
+    ax.legend(handles=proxies, frameon=False, loc="upper right")
+    ax.spines[["top", "right"]].set_visible(False)
+    return fig
+
+
 def normal_qq_figure(raw: pd.DataFrame, transformed: pd.DataFrame, cultivar: str) -> Figure:
     """Compare normal Q-Q plots on a common within-cultivar display scale."""
     fig, grid = plt.subplots(4, 4, figsize=(11, 8), layout="constrained")

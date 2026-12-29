@@ -28,6 +28,14 @@ Source for all results: `notebooks/module_03a_assumptions.ipynb`.
 
 **Conclusion.** The transformation improved the marginal distributions, and Safavi still shows substantial departure from normality.
 
+### Skewness of individual variables (§1, `figures/individual_skewness.png`)
+
+**Observation.** The extreme skewness values disappear after the transformation, while moderate skewness often stays about the same.
+
+**Statistical evidence.** Of 91 cases (13 predictors in 7 cultivars), those with an absolute skew above 1 fall from 16 to 4: two in Safavi, one in Iraqi and one in Berhi. Shapiro–Wilk rejections fall from 40 to 29. The absolute skew gets smaller in 47 of the 91 cases.
+
+**Conclusion.** The transformation removes the most extreme asymmetry. It does not make every predictor normal within every cultivar.
+
 ### Mardia and Henze–Zirkler tests (§2)
 
 **Observation.** Joint normality remains unsupported across cultivars after transformation.
