@@ -248,6 +248,22 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
     return fig
 
 
+def joint_normality_slide_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figure:
+    """Slide chart: transformed data only, all cultivars in one Mahalanobis Q-Q panel."""
+    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+    for cultivar, color in CULTIVAR_COLORS.items():
+        observed = np.sort(distances["Transformed", cultivar])
+        expected = stats.chi2.ppf((np.arange(len(observed)) + 0.5) / len(observed), len(config.PREDICTORS))
+        ax.scatter(expected, observed, s=16, color=color, alpha=0.7, linewidths=0, label=cultivar.title())
+    ax.axline((0, 0), slope=1, color=INK, linewidth=1, linestyle="--", label="Normal data")
+    ax.set(xlim=(0, None), ylim=(0, None), xlabel="Squared distance expected if the data were normal",
+           ylabel="Observed squared distance from the cultivar centre")
+    ax.set_title("The largest distances exceed what normal data would give, most of all in Safavi", loc="left", pad=12)
+    ax.legend(frameon=False, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    return fig
+
+
 def pca_variance_figure(summary: pd.DataFrame) -> Figure:
     """Slide 8. Show the first crossing of the descriptive variance target."""
     cumulative = summary["cumulative_pct"]

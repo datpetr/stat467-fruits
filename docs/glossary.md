@@ -38,11 +38,14 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Cultivar | a cultivated variety of a plant; here the 7 kinds of date fruit (`Class`) |
 | Boxplot | shows the median, middle half, and typical range of a distribution |
 | Pearson correlation | strength and direction of a linear association, on a scale from −1 to 1 |
+| Partial correlation | the linear association left between two variables after removing the linear effect of a third, here width |
 | Spearman correlation | Pearson correlation of the ranks. It measures how consistently one variable rises or falls as the other increases |
 | Variance inflation factor (VIF) | how much overlap with other predictors inflates the variance of a regression coefficient |
 | Colour channels RR, RG, RB | three colour measurements of the fruit image; the source paper does not define the letters (probably red, green, blue) |
 | Q–Q plot | compares observed quantiles with those expected under a reference distribution |
 | Joint normality | every linear combination of the variables follows a normal distribution |
+| Henze–Zirkler test | checks whether several variables together follow a joint normal distribution. A small p-value means they do not |
+| Levene's test | checks whether one variable has the same spread in every group. We measure spread from each group's median, which makes the test less sensitive to non-normal data |
 | Box's M | tests whether groups have the same covariance matrix, which describes their spread and how their variables vary together |
 
 ## Cultivar names (ours and the source paper's)

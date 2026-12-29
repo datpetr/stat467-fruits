@@ -36,7 +36,7 @@ Source for all results: `notebooks/module_03a_assumptions.ipynb`.
 
 **Conclusion.** Use the diagnostic plots and resampling evidence when interpreting mean-vector tests.
 
-### Mahalanobis Q–Q plot (§2, `figures/mvn_qq.png`)
+### Mahalanobis Q–Q plot (§2, `figures/mvn_qq.png`; slide version `figures/joint_normality.png`)
 
 **Observation.** The upper-tail departures are smaller after transformation in most cultivars and remain particularly visible in Safavi.
 
@@ -54,11 +54,11 @@ Source for all results: `notebooks/module_03a_assumptions.ipynb`.
 
 ### Sensitivity to unusual fruit (§4)
 
-**Observation.** Removing flagged fruit reduces the covariance contrast. Restoring the excluded Safavi fruit strongly changes the shape of its raw width distribution.
+**Observation.** Neither removing the flagged fruit nor restoring the excluded Safavi fruit changes the joint tests. Restoring the excluded Safavi fruit strongly changes the shape of its raw width distribution.
 
-**Statistical evidence.** Without the flagged fruit, Henze–Zirkler still rejects in all seven cultivars, and Box's corrected χ² is 4,549.34 (p < 0.001). Restoring the excluded width moves Safavi skew from 0.195 to −4.140, and raw width still differs in variance across cultivars (Levene p = 0.010).
+**Statistical evidence.** Without the flagged fruit, Henze–Zirkler still rejects in all seven cultivars, Box's corrected χ² is 4,549.34 (p < 0.001), and Levene rejects for 11 predictors instead of 12 because transformed width no longer differs significantly in spread. With the excluded fruit restored, Henze–Zirkler rejects in all seven cultivars, Box's corrected χ² is 4,977.53 (p < 0.001) and Levene rejects for 12. Restoring the excluded width moves Safavi skew from 0.195 to −4.140, and raw width still differs in variance across cultivars (Levene p = 0.010).
 
-**Conclusion.** The joint-normality and covariance conclusions are unchanged after removing the flagged fruit. The restored-width check supports unequal variance for width. The cleaning log has partial measurements for the excluded fruit, so the check covers width only.
+**Conclusion.** The joint-normality and covariance conclusions are unchanged in both checks. The evidence for unequal spread in width alone is weaker, because it depends on the flagged fruit.
 
 ## Module conclusion
 
