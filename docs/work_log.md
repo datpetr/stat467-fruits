@@ -49,3 +49,4 @@ One dated line per person per working session: who, what, which files. Suggested
 | 2026-12-29 | Petr + Claude | Module 04a: colour group comparison chart with four bars (D35) | src/datefruit/, tests/test_pca.py, notebooks/module_04a_pca_pcr.ipynb, figures/, presentation/, docs/ |
 | 2026-12-29 | Petr + Claude | Module 02 appendix: one large labelled correlation grid per group instead of eight small ones; nothing averaged or removed | src/datefruit/plotting.py, notebooks/module_02_eda.ipynb |
 | 2026-12-29 | Petr + Claude | Dokol region and Dokol-Safavi interval figures (D36, D37); neutral eta squared and skewness charts; final notebook brought up to date; README and chart rules made consistent | src/datefruit/, tests/, notebooks/, figures/, docs/, presentation/, README.md, CLAUDE.md |
+| 2026-12-29 | Petr + Claude | 11-slide deck drafted with speaker notes; upload package builds | presentation/ |
