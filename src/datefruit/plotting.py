@@ -143,25 +143,25 @@ def eda_width_length_bar_figure(width_length_r: pd.Series) -> Figure:
     return fig
 
 
-def eda_correlation_figure(correlations: dict[str, pd.DataFrame]) -> Figure:
-    """Show full pooled and cultivar-level Pearson matrices on the same colour scale."""
-    fig, grid = plt.subplots(2, 4, figsize=(16, 8), layout="constrained")
-    for ax, (cultivar, correlation) in zip(grid.flat, correlations.items()):
-        labels = correlation.rename(index=_EDA_CORRELATION_LABELS, columns=_EDA_CORRELATION_LABELS)
-        sns.heatmap(
-            labels, mask=np.triu(np.ones(labels.shape, dtype=bool)),
-            cmap=_CORRELATION_COLORS, vmin=-1, vmax=1, square=True, cbar=False,
-            xticklabels=True, yticklabels=True, ax=ax,
-        )
-        ax.set_title(cultivar.title(), loc="left", fontsize=11)
-        ax.tick_params(axis="both", length=0, labelsize=7)
-        ax.tick_params(axis="y", labelrotation=0)
-        ax.tick_params(axis="x", labelrotation=60)
-    legend = matplotlib.cm.ScalarMappable(
-        norm=matplotlib.colors.Normalize(-1, 1), cmap=_CORRELATION_COLORS,
+def eda_correlation_figure(correlation: pd.DataFrame, title: str) -> Figure:
+    """One full correlation matrix with every value, lines separating length, width and the four colour groups."""
+    labels = correlation.rename(index=_EDA_CORRELATION_LABELS, columns=_EDA_CORRELATION_LABELS)
+    shown = labels.iloc[1:, :-1]  # the lower triangle without its empty first row and last column
+    fig, ax = plt.subplots(figsize=(11, 8.5), layout="constrained")
+    sns.heatmap(
+        shown, mask=np.triu(np.ones(shown.shape, dtype=bool), k=1), cmap=_CORRELATION_COLORS, vmin=-1, vmax=1,
+        annot=True, fmt=".2f", annot_kws={"fontsize": 9}, linewidths=0.4, linecolor="white",
+        cbar_kws={"label": "Pearson r", "shrink": 0.6}, ax=ax,
     )
-    fig.colorbar(legend, ax=list(grid.flat), label="Pearson r", shrink=0.65)
-    fig.suptitle("Pairwise correlations of fruit length, width and colour")
+    n = len(shown)
+    for edge in (1, 2, 5, 8, 11):  # after length, width, mean, standard deviation, skewness
+        ax.plot([edge, edge], [edge - 1, n], color="black", linewidth=1.2)
+        ax.plot([0, edge], [edge - 1, edge - 1], color="black", linewidth=1.2)  # row i is variable i + 1
+    ax.tick_params(length=0)
+    ax.tick_params(axis="x", labelrotation=45)
+    plt.setp(ax.get_xticklabels(), ha="right")
+    ax.tick_params(axis="y", labelrotation=0)
+    ax.set_title(title, loc="left", pad=12)
     return fig
 
 
