@@ -51,3 +51,4 @@ One dated line per person per working session: who, what, which files. Suggested
 | 2026-12-29 | Petr + Claude | Dokol region and Dokol-Safavi interval figures (D36, D37); neutral eta squared and skewness charts; final notebook brought up to date; README and chart rules made consistent | src/datefruit/, tests/, notebooks/, figures/, docs/, presentation/, README.md, CLAUDE.md |
 | 2026-12-29 | Petr + Claude | 11-slide deck drafted with speaker notes; upload package builds | presentation/ |
 | 2026-12-29 | Petr + Claude | Deck redesigned around pictures with little text; Bonferroni and T² simultaneous intervals side by side; APA 7 references; PDF copy of the deck saved at Petr's request | presentation/, notebooks/main_analysis.ipynb, docs/ |
+| 2026-12-29 | Petr + Claude | Deck: one chart or graphic on the left and short icon points on the right; PDF updated | presentation/ |
