@@ -226,10 +226,11 @@ _QQ_SERIES = (("Raw", "x", 19), ("Transformed", "o", 10))
 
 
 def individual_skewness_figure(individual: pd.DataFrame) -> Figure:
-    """Skewness of every predictor within each cultivar, raw (grey) against transformed (cultivar colour)."""
+    """Skewness of every predictor within each cultivar, raw (grey) against transformed (dark, Safavi highlighted)."""
     fig, ax = plt.subplots(figsize=(9, 4.8), layout="constrained")
     spread = np.linspace(-0.12, 0.12, len(config.PREDICTORS))  # small shifts keep the 13 dots apart
-    for x, (cultivar, color) in enumerate(CULTIVAR_COLORS.items()):
+    for x, cultivar in enumerate(CULTIVAR_COLORS):
+        color = ORANGE if cultivar == "SAFAVI" else INK
         for scale, shift, dot_color in (("Raw", -0.18, NEUTRAL), ("Transformed", 0.18, color)):
             skew = individual.loc[(scale, cultivar), "Skewness"]
             ax.scatter(x + shift + spread, skew, s=26, color=dot_color, alpha=0.85, linewidths=0)
@@ -238,7 +239,8 @@ def individual_skewness_figure(individual: pd.DataFrame) -> Figure:
     ax.set_ylabel("Skewness within the cultivar (0 = symmetric)")
     ax.set_title("The transformation removes the extreme skewness; the most remains in Safavi", loc="left", pad=12)
     proxies = [Line2D([], [], color=NEUTRAL, marker="o", linestyle="none", label="Raw (left, grey)"),
-               Line2D([], [], color=INK, marker="o", linestyle="none", label="Transformed (right, cultivar colour)")]
+               Line2D([], [], color=INK, marker="o", linestyle="none", label="Transformed (right, dark)"),
+               Line2D([], [], color=ORANGE, marker="o", linestyle="none", label="Transformed, Safavi")]
     ax.legend(handles=proxies, frameon=False, loc="upper right")
     ax.spines[["top", "right"]].set_visible(False)
     return fig
@@ -253,9 +255,8 @@ def normal_qq_figure(raw: pd.DataFrame, transformed: pd.DataFrame, cultivar: str
         for measure in ("Mean", "SD of", "Skew of", "Kurtosis of")
         for channel in ("RR", "RG", "RB")
     ]
-    color = CULTIVAR_COLORS[cultivar.upper()]
     for ax, column, label in zip(axes, config.PREDICTORS, labels):
-        for measurements, (name, marker, size) in zip((raw, transformed), _QQ_SERIES):
+        for measurements, (name, marker, size), color in zip((raw, transformed), _QQ_SERIES, (NEUTRAL, INK)):
             values = measurements[column]
             scaled = (values - values.mean()) / values.std()
             expected, observed = stats.probplot(scaled, fit=False)
@@ -275,8 +276,8 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
     """Compare within-cultivar squared distances to a normal-reference curve."""
     fig, grid = plt.subplots(2, 4, figsize=(12, 6), sharex=True, sharey=True, layout="constrained")
     axes = grid.ravel()
-    for ax, (cultivar, color) in zip(axes, CULTIVAR_COLORS.items()):
-        for scale, marker, size in _QQ_SERIES:
+    for ax, cultivar in zip(axes, CULTIVAR_COLORS):
+        for (scale, marker, size), color in zip(_QQ_SERIES, (NEUTRAL, INK)):
             observed = np.sort(distances[scale, cultivar])
             expected = stats.chi2.ppf(
                 (np.arange(len(observed)) + 0.5) / len(observed), len(config.PREDICTORS),
@@ -286,8 +287,8 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
         ax.set_title(cultivar.title())
     axes[-1].set_axis_off()
     proxies = [
-        Line2D([], [], color=INK, marker=marker, linestyle="none", label=scale)
-        for scale, marker, _ in _QQ_SERIES
+        Line2D([], [], color=color, marker=marker, linestyle="none", label=scale)
+        for (scale, marker, _), color in zip(_QQ_SERIES, (NEUTRAL, INK))
     ]
     axes[-1].legend(handles=proxies, loc="center", frameon=False)
     fig.supxlabel("Expected chi-square quantile")
@@ -299,10 +300,12 @@ def mahalanobis_qq_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figur
 def joint_normality_slide_figure(distances: dict[tuple[str, str], np.ndarray]) -> Figure:
     """Slide chart: transformed data only, all cultivars in one Mahalanobis Q-Q panel."""
     fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
-    for cultivar, color in CULTIVAR_COLORS.items():
+    for cultivar in sorted(CULTIVAR_COLORS, key=lambda name: name == "SAFAVI"):  # Safavi drawn on top
+        safavi = cultivar == "SAFAVI"
         observed = np.sort(distances["Transformed", cultivar])
         expected = stats.chi2.ppf((np.arange(len(observed)) + 0.5) / len(observed), len(config.PREDICTORS))
-        ax.scatter(expected, observed, s=16, color=color, alpha=0.7, linewidths=0, label=cultivar.title())
+        ax.scatter(expected, observed, s=16, color=ORANGE if safavi else NEUTRAL,
+                   alpha=0.7, linewidths=0, label="Safavi" if safavi else "Other cultivars" if cultivar == "DOKOL" else None)
     ax.axline((0, 0), slope=1, color=INK, linewidth=1, linestyle="--", label="Normal data")
     ax.set(xlim=(0, None), ylim=(0, None), xlabel="Squared distance expected if the data were normal",
            ylabel="Observed squared distance from the cultivar centre")
@@ -317,8 +320,9 @@ def pca_variance_figure(summary: pd.DataFrame) -> Figure:
     cumulative = summary["cumulative_pct"]
     count = cumulative.ge(90).idxmax()
     fig, ax = plt.subplots(figsize=(9.4, 4.6), layout="constrained")
-    ax.plot(cumulative.index, cumulative, "o-", color=BLUE, lw=2.8, ms=7,
+    ax.plot(cumulative.index, cumulative, "o-", color=NEUTRAL, lw=2.8, ms=7,
             markevery=[0, count - 2, count - 1, 6, 9, len(cumulative) - 1])
+    ax.plot(count, cumulative[count], "o", color=ORANGE, ms=10, zorder=3)
     ax.axhline(90, color=INK, lw=1.1, linestyle="--", zorder=0)
     ax.vlines(count, 58, cumulative[count], color=INK, lw=1.1, linestyle=":", zorder=0)
     for k, offset in [(count - 1, (-31, -2)), (count, (32, -24))]:
@@ -343,7 +347,7 @@ def pcr_comparison_figure(metrics: pd.DataFrame, n_components: int) -> Figure:
              f"PCR with {n_components} components", "OLS on transformed inputs"]
     errors = metrics.loc[models, "RMSE"]
     fig, ax = plt.subplots(figsize=(9.4, 4.6), layout="constrained")
-    bars = ax.barh(names, errors, color=[YELLOW, PINK, ORANGE, BLUE, AQUA], height=0.63)
+    bars = ax.barh(names, errors, color=[NEUTRAL, NEUTRAL, NEUTRAL, ORANGE, ORANGE], height=0.63)
     ax.bar_label(bars, fmt="%.1f", padding=7, weight="bold", fontsize=13)
     ax.invert_yaxis()
     ax.set_xlim(0, errors.max() * 1.14)
