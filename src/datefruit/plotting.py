@@ -74,6 +74,31 @@ def skew_before_after_figure(before: pd.DataFrame, after: pd.DataFrame) -> Figur
     return fig
 
 
+# EDA figures (D33): colour has one meaning. Orange = width tells little about length in that cultivar; grey = the rest.
+WEAK_WIDTH_R = 0.2
+_WEAK_LABEL = f"Width tells little about length (r below {WEAK_WIDTH_R})"
+_OTHER_LABEL = "Other cultivars"
+
+
+def _weak_width(raw: pd.DataFrame) -> set[str]:
+    """Cultivars whose width-length correlation is below WEAK_WIDTH_R."""
+    return {name for name, fruit in raw.groupby(config.GROUP)
+            if fruit["MINOR_AXIS"].corr(fruit[config.PCR_TARGET]) < WEAK_WIDTH_R}
+
+
+def _weak_legend(fig: Figure) -> None:
+    handles = [Line2D([], [], color=color, marker="s", markersize=9, linestyle="none", label=label)
+               for color, label in ((ORANGE, _WEAK_LABEL), (NEUTRAL, _OTHER_LABEL))]
+    fig.legend(handles=handles, loc="outside lower center", ncols=2, frameon=False)
+
+
+def _bold_weak(labels, weak: set[str]) -> None:
+    """Bold the names of the orange cultivars, so colour is not the only signal."""
+    for label in labels:
+        if label.get_text().upper() in weak:
+            label.set_fontweight("bold")
+
+
 def eda_target_correlation_figure(
     target_correlations: pd.DataFrame,
     title: str = "What correlates with fruit length (MAJOR_AXIS)?",
@@ -90,12 +115,8 @@ def eda_target_correlation_figure(
         cbar_kws={"label": correlation_label, "ticks": [-1, -0.5, 0, 0.5, 1], "shrink": 0.86},
         ax=ax,
     )
-    for y, cultivar in enumerate(target_correlations.index):
-        if cultivar in CULTIVAR_COLORS:
-            ax.plot(-0.013, y + 0.5, marker="o", markersize=5, color=CULTIVAR_COLORS[cultivar],
-                    transform=ax.get_yaxis_transform(), clip_on=False)
     ax.set_yticklabels([str(name).title() for name in labels.index], rotation=0)
-    ax.tick_params(axis="y", length=0, pad=20)
+    ax.tick_params(axis="y", length=0)
     ax.tick_params(axis="x", labelrotation=45)
     ax.axhline(1, color=INK, linewidth=1.2)
     ax.set_title(title, loc="left", pad=14)
@@ -106,15 +127,19 @@ def eda_width_length_bar_figure(width_length_r: pd.Series) -> Figure:
     """Slide chart: the width-length correlation for all fruit, then for each cultivar from strongest to weakest."""
     pooled = width_length_r.loc[["All fruit"]]
     ordered = pd.concat([pooled, width_length_r.drop("All fruit").sort_values(ascending=False)])
-    colors = [CULTIVAR_COLORS.get(name, NEUTRAL) for name in ordered.index]  # pooled data are the reference
+    weak = {name for name, r in ordered.items() if r < WEAK_WIDTH_R}
+    colors = [ORANGE if name in weak else "white" if name == "All fruit" else NEUTRAL for name in ordered.index]
     labels = [name if name == "All fruit" else name.title() for name in ordered.index]
     fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
     bars = ax.bar(labels, ordered, color=colors, width=0.7)
+    bars[0].set_edgecolor(INK)  # outline only: all fruit together is the reference, not a cultivar
+    _bold_weak(ax.get_xticklabels(), weak)
     ax.bar_label(bars, fmt="%.2f", padding=3)
     ax.axvline(0.5, color=INK, linewidth=0.8, linestyle="--")
     ax.set(ylim=(0, 1), ylabel="Correlation between width and length (Pearson r)")
     ax.set_title("Width goes with length in Dokol, but hardly in Safavi and Iraqi", loc="left", pad=12)
     ax.spines[["top", "right"]].set_visible(False)
+    _weak_legend(fig)
     return fig
 
 
@@ -148,17 +173,19 @@ def eda_cultivar_figure(raw: pd.DataFrame) -> Figure:
         ("MeanRR", "Mean colour intensity (RR)"),
     )
     rng = np.random.default_rng(config.SEED)
+    weak = _weak_width(raw)
     fig, axes = plt.subplots(1, 3, figsize=(13, 5), sharey=True, layout="constrained")
     for ax, (column, label) in zip(axes, measures):
-        for position, (cultivar, color) in enumerate(CULTIVAR_COLORS.items()):
+        for position, cultivar in enumerate(CULTIVAR_COLORS):
+            dots, lines = (ORANGE, ORANGE) if cultivar in weak else (NEUTRAL, INK)
             values = raw.loc[raw[config.GROUP] == cultivar, column]
             jitter = rng.uniform(-0.19, 0.19, len(values))
-            ax.scatter(values, position + jitter, s=10, color=color, alpha=0.25, linewidths=0)
+            ax.scatter(values, position + jitter, s=10, color=dots, alpha=0.5, linewidths=0)
             ax.boxplot(
                 values, positions=[position], orientation="horizontal", widths=0.48,
                 showfliers=False, manage_ticks=False,
-                boxprops={"color": color, "linewidth": 1.4},
-                whiskerprops={"color": color}, capprops={"color": color},
+                boxprops={"color": lines, "linewidth": 1.4},
+                whiskerprops={"color": lines}, capprops={"color": lines},
                 medianprops={"color": INK, "linewidth": 1.6},
             )
         ax.set_xlabel(label)
@@ -166,7 +193,9 @@ def eda_cultivar_figure(raw: pd.DataFrame) -> Figure:
         ax.set_axisbelow(True)
     axes[0].set_yticks(range(len(CULTIVAR_COLORS)), [name.title() for name in CULTIVAR_COLORS])
     axes[0].invert_yaxis()
+    _bold_weak(axes[0].get_yticklabels(), weak)
     fig.suptitle("Fruit size and colour by cultivar")
+    _weak_legend(fig)
     return fig
 
 
@@ -177,19 +206,23 @@ def eda_width_length_figure(raw: pd.DataFrame, fitted_length: pd.Series) -> Figu
     width = "MINOR_AXIS"
     target = config.PCR_TARGET
     line = raw[width].sort_values()
-    for ax, (name, color) in zip(cultivar_axes, CULTIVAR_COLORS.items()):
+    weak = _weak_width(raw)
+    for ax, name in zip(cultivar_axes, CULTIVAR_COLORS):
+        color = ORANGE if name in weak else NEUTRAL
         fruit = raw.loc[raw[config.GROUP].eq(name)]
         for panel in (pooled, ax):
             panel.scatter(fruit[width], fruit[target], color=color, s=12, alpha=0.65, linewidths=0)
-        ax.set_title(f"{name.title()} (n={len(fruit)})", loc="left")
+        ax.set_title(f"{name.title()} (n={len(fruit)})", loc="left", fontweight="bold" if name in weak else "normal")
     pooled.set_title(f"All fruit (n={len(raw)})", loc="left")
     for ax in grid.flat:
         ax.plot(line, fitted_length.reindex(line.index), linestyle="--", color=INK, linewidth=1)
         ax.grid(linewidth=0.5, alpha=0.22)
         ax.set_axisbelow(True)
-    fig.supxlabel("Fruit width (px)")
+    for ax in grid[-1]:  # not supxlabel: it collides with the legend below
+        ax.set_xlabel("Fruit width (px)")
     fig.supylabel("Fruit length (px)")
     fig.suptitle("Fruit length versus width by cultivar\nDashed line shows the fit across all fruit")
+    _weak_legend(fig)
     return fig
 
 
