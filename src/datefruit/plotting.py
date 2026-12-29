@@ -102,6 +102,22 @@ def eda_target_correlation_figure(
     return fig
 
 
+def eda_width_length_bar_figure(width_length_r: pd.Series) -> Figure:
+    """Slide chart: the width-length correlation for all fruit, then for each cultivar from strongest to weakest."""
+    pooled = width_length_r.loc[["All fruit"]]
+    ordered = pd.concat([pooled, width_length_r.drop("All fruit").sort_values(ascending=False)])
+    colors = [CULTIVAR_COLORS.get(name, NEUTRAL) for name in ordered.index]  # pooled data are the reference
+    labels = [name if name == "All fruit" else name.title() for name in ordered.index]
+    fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
+    bars = ax.bar(labels, ordered, color=colors, width=0.7)
+    ax.bar_label(bars, fmt="%.2f", padding=3)
+    ax.axvline(0.5, color=INK, linewidth=0.8, linestyle="--")
+    ax.set(ylim=(0, 1), ylabel="Correlation between width and length (Pearson r)")
+    ax.set_title("Width goes with length in Dokol, but hardly in Safavi and Iraqi", loc="left", pad=12)
+    ax.spines[["top", "right"]].set_visible(False)
+    return fig
+
+
 def eda_correlation_figure(correlations: dict[str, pd.DataFrame]) -> Figure:
     """Show full pooled and cultivar-level Pearson matrices on the same colour scale."""
     fig, grid = plt.subplots(2, 4, figsize=(16, 8), layout="constrained")
