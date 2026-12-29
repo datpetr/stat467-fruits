@@ -576,3 +576,26 @@ def pcr_cultivar_baselines(predictions: pd.DataFrame, df: pd.DataFrame) -> pd.Da
             out.loc[test, name] = LinearRegression().fit(x[~test], y[~test]).predict(x[test])
     scores = pcr_scores(out).rename(index={"Width only": "Width", "Raw OLS": "Width + colour"})
     return scores.loc[["Width", "Width + colour", *inputs]]
+
+
+COLOUR_GROUPS = {name: [f"{stem}{channel}" for channel in ("RR", "RG", "RB")] for name, stem in
+                 (("Level", "Mean"), ("Spread", "StdDev"), ("Skewness", "Skew"), ("Kurtosis", "Kurtosis"))}
+
+
+def pcr_colour_groups(predictions: pd.DataFrame, df: pd.DataFrame) -> pd.DataFrame:
+    """Held-out RMSE in pixels when one colour group joins width, without and with the cultivar, on the stored folds."""
+    if not predictions.index.equals(df.index):
+        raise ValueError("Match each held-out prediction to its fruit before refitting.")
+    y = df[config.PCR_TARGET]
+    cultivar = pd.get_dummies(df[config.GROUP], dtype=float)
+    rows = {}
+    for name, columns in {"Width only": [], **COLOUR_GROUPS}.items():
+        x = df[["MINOR_AXIS", *columns]]
+        rows[name] = {}
+        for label, inputs in (("Width + group", x), ("Cultivar + width + group", cultivar.join(x))):
+            out = np.empty(len(df))
+            for fold in predictions["fold"].unique():
+                test = (predictions["fold"] == fold).to_numpy()
+                out[test] = LinearRegression().fit(inputs[~test], y[~test]).predict(inputs[test])
+            rows[name][label] = np.sqrt(np.mean((out - y) ** 2))
+    return pd.DataFrame(rows).T

@@ -168,3 +168,9 @@ def test_cultivar_baseline_uses_training_fruit_only():
                                 "Width only": 0.0, "Raw OLS": 0.0})
     scores = analysis.pcr_cultivar_baselines(predictions, df)
     np.testing.assert_allclose(scores.loc["Cultivar only", "MAE"], 10 * 4 / 8 + 100 * 4 / 8)
+
+
+def test_colour_groups_cover_the_colour_predictors():
+    """The four groups split the 12 colour predictors, leaving only width out."""
+    columns = [name for names in analysis.COLOUR_GROUPS.values() for name in names]
+    assert sorted(columns) == sorted(name for name in config.PREDICTORS if name != "MINOR_AXIS")

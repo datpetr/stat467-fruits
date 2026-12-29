@@ -165,6 +165,12 @@ The baseline predicts each cultivar's average length from the training fruit. Al
 **Statistical evidence** · Held-out RMSE is 95.05 pixels for width, 67.29 for width with colour, 62.76 for the cultivar alone, 56.17 for cultivar with width and 55.28 for all three. Colour lowers the error by 27.76 pixels when the cultivar is unknown and by 0.89 pixels when the cultivar and width are known.\
 **Conclusion** · Colour improves length prediction when the cultivar is unknown, mostly because it carries information about the cultivar. The cultivar name alone also beats selected PCR (64.66 pixels), which does not use it.
 
+### [Which colour group helps?](../../figures/module_04a_colour_groups.png) · notebook section 7
+
+**Observation** · Each colour group improves on width alone. Skewness helps most. Once the cultivar is known, the groups add little or nothing.\
+**Statistical evidence** · Held-out RMSE is 95.05 pixels for width. Adding skewness gives 70.00, level 75.53, spread 76.12 and kurtosis 77.16. With cultivar and width (56.17), adding level gives 55.16 and the other three groups give 56.26 to 56.38.\
+**Conclusion** · Each group is three measurements, one per channel. The groups overlap, so their gains do not add up. A better prediction does not mean that colour causes length.
+
 ### Errors by predicted size · notebook section 8
 
 **Observation** · Observed minus predicted length varies systematically across five equally populated prediction bands.\
@@ -194,6 +200,12 @@ The baseline predicts each cultivar's average length from the training fruit. Al
 **Observation** · The baseline conclusion holds in both checks.\
 **Statistical evidence** · The cultivar alone gives 62.96 pixels without flagged fruit and 63.83 with the excluded fruit restored, below width with colour (67.04 and 79.74). Adding colour to cultivar and width changes the error from 56.24 to 55.18 and from 62.36 to 62.85.\
 **Conclusion** · Colour adds about a pixel or less once the cultivar and width are known.
+
+### Colour group sensitivity · notebook section 9
+
+**Observation** · Skewness stays the best group in both checks.\
+**Statistical evidence** · Width with skewness gives 70.31 pixels without flagged fruit and 78.09 with the excluded fruit restored, against 95.41 and 100.44 for width alone.\
+**Conclusion** · The leading group does not depend on these fruit. The order of the other groups changes when the excluded fruit is restored.
 
 ## Module conclusion
 

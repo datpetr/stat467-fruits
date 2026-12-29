@@ -359,3 +359,22 @@ def pcr_comparison_figure(metrics: pd.DataFrame, n_components: int) -> Figure:
                  loc="left", weight="bold", fontsize=15, pad=12)
     ax.spines[["top", "right", "left"]].set_visible(False)
     return fig
+
+
+def pcr_colour_group_figure(groups: pd.DataFrame) -> Figure:
+    """Held-out error when one group of colour measurements joins width; only the best group is highlighted."""
+    errors = groups["Width + group"].drop("Width only").sort_values()
+    baseline = groups.loc["Width only", "Width + group"]
+    names = [f"Width + {name.lower()}" for name in errors.index]
+    fig, ax = plt.subplots(figsize=(8, 4.2), layout="constrained")
+    bars = ax.barh(names, errors, color=[ORANGE] + [NEUTRAL] * (len(errors) - 1), height=0.65)
+    ax.bar_label(bars, fmt="%.1f", padding=5)
+    ax.axvline(baseline, color=INK, linewidth=1, linestyle="--")
+    ax.text(baseline + 1, -0.45, f"Width alone {baseline:.1f}", fontsize=9, color=INK, va="center")
+    ax.invert_yaxis()
+    ax.get_yticklabels()[0].set_fontweight("bold")
+    ax.set_xlim(0, baseline * 1.25)
+    ax.set_xlabel("Length error on held-out fruit (RMSE in pixels, lower is better)")
+    ax.set_title(f"{errors.index[0]} of colour adds the most to width", loc="left", pad=12)
+    ax.spines[["top", "right"]].set_visible(False)
+    return fig
