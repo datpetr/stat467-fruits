@@ -30,6 +30,8 @@ The grading rewards technical terms that are well defined. Suggested: add each t
 | Leakage | a predictor that is calculated from the target, or is not available when predicting |
 | Bootstrap | resampling the data with replacement to see how much a result varies by chance |
 | Confidence interval (simultaneous) | a range of plausible values for a true mean; simultaneous ranges are right together for all variables |
+| Confidence region | the set of mean vectors the data do not rule out; for several means together it is an ellipsoid |
+| Bonferroni interval | splits the 5% error between a few intervals so that they hold together |
 | Separate-covariance test | compares means while letting each group have its own spread |
 | Eta squared | the share of a variable's variation explained by the group |
 | Welch ANOVA | compares the means of several groups without assuming equal spread |

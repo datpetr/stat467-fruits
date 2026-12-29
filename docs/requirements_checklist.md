@@ -6,7 +6,7 @@ These are the instructor's requirements. Tick when done.
 - [x] Group of 3 formed; corresponding member chosen (name: ________ ; not recorded in the repo)
 - [x] Dataset reported to bkoca@metu.edu.tr by Nov 12, 17:00 (reported and approved, per Petr)
 - [x] At least 10 continuous variables, plus categorical and discrete variables (13 continuous, `Class`, `AREA`)
-- [ ] Dataset not used last year and not used by another group (checked against the 32 groups of the taken list; last year's list not checked)
+- [x] Dataset not used last year and not used by another group (32 groups of the taken list checked; last year's list confirmed by Petr, 2026-12-29)
 
 ## Methods
 - [ ] 1 Exploratory data analysis (module 02)

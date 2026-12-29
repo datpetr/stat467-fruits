@@ -43,3 +43,24 @@ def test_three_variables_t2_is_wider_than_bonferroni_and_bootstrap_agrees():
     ci = analysis.simultaneous_ci(x)
     assert (ci.t2_low < ci.bonf_low).all() and (ci.t2_high > ci.bonf_high).all()
     assert np.allclose(ci[["boot_low", "boot_high"]], ci[["bonf_low", "bonf_high"]], atol=0.05)
+
+
+def _frame(seed: int, n: int, shift: float = 0.0) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame(rng.normal(shift, 1, (n, 3)), columns=["a", "b", "c"])
+
+
+def test_region_extent_equals_t2_interval():
+    x = _frame(1, 80)
+    outline = analysis.mean_region_ellipse(x, ["a", "b"], points=4001)
+    ci = analysis.simultaneous_ci(x, n_boot=10)
+    assert np.allclose(outline.min(), ci.loc[["a", "b"], "t2_low"], atol=1e-4)
+    assert np.allclose(outline.max(), ci.loc[["a", "b"], "t2_high"], atol=1e-4)
+
+
+def test_difference_intervals_are_centred_and_scale_with_cutoff():
+    x, y = _frame(2, 50, 1.0), _frame(3, 70)
+    small, large = (analysis.mean_difference_intervals(x, y, c) for c in (4.0, 16.0))
+    assert np.allclose(small.difference, x.mean() - y.mean())
+    assert np.allclose((small.low + small.high) / 2, small.difference)
+    assert np.allclose(large.high - large.low, 2 * (small.high - small.low))

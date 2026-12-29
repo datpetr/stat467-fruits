@@ -79,11 +79,11 @@ Define every technical term in one or two plain sentences (these are graded). Ev
 ### Charts and labels (all modules)
 
 - **Plain names.** A reader must understand a label without explanation: "Light fruit", "Dark fruit", "Safavi", "number of groups". Never "cluster 1", "cluster 2", "group 0", "class_3" or a bare variable code without saying what it is. If there are many groups, name each by its main cultivar and a plain property ("Mostly Safavi, brightness 52").
-- **One palette.** Import colours from `datefruit.plotting`; never type hex codes in a notebook. Light fruit = blue, dark fruit (very dark) = orange, medium dark = green (`GROUP_COLORS`). Cultivars use `CULTIVAR_COLORS`. **Different things get different main colours** (groups, methods, values of k, branches of a tree); do not grey some out to highlight the chosen one. For groups ordered by brightness use `plotting.by_brightness(k)`. `INK` is only for reference lines, `NEUTRAL` only for background or reference data, `HEATMAP` for heatmaps.
-- **Neutral by default (D33, D34).** Use `plotting.NEUTRAL` unless something needs highlighting, and highlight only what that chart itself shows (module 02: orange for Safavi and Iraqi only on the width-length charts). Highlighted names are also bold and the legend says what the colour means. This replaces the cultivar-colour rules above for new and edited charts.
+- **One palette.** Import colours from `datefruit.plotting`; never type hex codes in a notebook.
+- **Neutral by default (D34).** Use `plotting.NEUTRAL` (or `INK` for lines and points) unless something needs highlighting, and highlight only what that chart itself shows (module 02: orange for Safavi and Iraqi only on the width-length charts). Highlighted names are also bold or labelled. Do not give groups, cultivars or methods their own colours just to tell them apart. `HEATMAP` or blue-orange for heatmaps, where the shade is the value.
 - A colour keeps its meaning in every chart. Always add a legend or direct label, so colour is never the only clue.
 - Titles say what the chart shows; axes say what is measured, with units.
-- **Keep slide charts simple.** A slide chart makes one point and says it in the title ("Width goes with length even inside a cultivar", not "Correlations"). Use one panel and about 10 numbers or bars at most. Group variables that behave alike, for example average the RR, RG and RB channels, instead of showing all 13. Big grids (many panels, full correlation matrices, one histogram per variable) stay in the notebook as detail, not on a slide. Test: someone who has not seen the data gets the point in 5 seconds. Examples: `figures/skew_before_after.png`, `team/sam/corr_length_proposal.png`.
+- **Keep slide charts simple.** A slide chart makes one point and says it in the title ("Width goes with length even inside a cultivar", not "Correlations"). Use one panel and about 10 numbers or bars at most; a sorted list of the 13 variables is the exception. Do not average the RR, RG and RB channels, which loses information. Big grids (many panels, full correlation matrices, one histogram per variable) stay in the notebook as detail, not on a slide. Test: someone who has not seen the data gets the point in 5 seconds. Examples: `figures/skew_before_after.png`, `team/sam/corr_length_proposal.png`.
 
 ## 4. Finishing a module (definition of done)
 
@@ -149,7 +149,7 @@ git push                      # end of every session
 
 ## 10. Next steps and why (update the status when a step is done; add the reason for any change)
 
-Status as of 2026-12-22 (04a row only; other rows as of 2026-12-15). The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D26): the modules 04b, 05a, 05b, 06 and 07 are deleted.
+Status as of 2026-12-29 (rows 8 and 9; 04a row as of 2026-12-22; other rows as of 2026-12-15). The order follows the dependencies, so nobody waits for another person. Scope reduced on 2026-12-15 (D23, D26): the modules 04b, 05a, 05b, 06 and 07 are deleted.
 
 | # | Step | Owner | Why it comes now | Status |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Status as of 2026-12-22 (04a row only; other rows as of 2026-12-15). The order f
 | 5 | 03b mean vectors and MANOVA | Petr | Uses the Box's M result of 03a. | done, awaiting review (2026-12-14) |
 | - | 04b factor analysis, 05a LDA, 05b QDA, 06 clustering, 07 CCA | - | Removed from the scope (D23). | deleted (D26); still in the git history |
 | 8 | Review, robustness reruns, explain-backs (Dec 20), freeze (Dec 21) | Petr | After the freeze no new analysis; the deck is built from the conclusion files. | open |
-| 9 | Deck, number trace, rehearsals, upload (Dec 22 to 24) | Liza, corresponding member | Our own target, before the finals; official deadline Jan 6, 23:59; online talk on Jan 11 or 12. | open |
+| 9 | Deck, number trace, rehearsals, upload | Liza, corresponding member | Official deadline Jan 6, 23:59; online talk on Jan 11 or 12. | deck drafted 2026-12-29; number check, rehearsals and upload open |
 
 Open decisions that affect these steps: D06 (predictor set, proposed: keep P13). Corresponding member not named.
 

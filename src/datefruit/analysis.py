@@ -193,12 +193,6 @@ def levene_by_variable(df: pd.DataFrame, cols: list[str], group: str) -> pd.Data
 # ---- Module 03b: mean vectors and MANOVA ----------------------------------------------------------
 
 
-def hotelling_one_sample(x: np.ndarray, mu0: np.ndarray) -> dict:
-    """T2, F, p. mu0 must be a fixed reference, never a mean estimated from data (that rejects far too often).
-    Module 03b reports simultaneous_ci instead."""
-    raise NotImplementedError
-
-
 def wald_statistic(groups: list[np.ndarray]) -> float:
     """Separate-covariance Wald statistic: distance of each group mean from a weighted common mean, weighted by the
     inverse of that group's own mean covariance S_i / n_i. With two groups it is the separate-covariance T2."""
@@ -599,3 +593,24 @@ def pcr_colour_groups(predictions: pd.DataFrame, df: pd.DataFrame) -> pd.DataFra
                 out[test] = LinearRegression().fit(inputs[~test], y[~test]).predict(inputs[test])
             rows[name][label] = np.sqrt(np.mean((out - y) ** 2))
     return pd.DataFrame(rows).T
+
+
+def mean_region_ellipse(x: pd.DataFrame, pair: list[str], alpha: float = 0.05, points: int = 200) -> pd.DataFrame:
+    """Outline of the shadow, on two variables, of the T2 confidence region for the whole mean vector (all columns
+    of x). A claimed pair of means outside it is rejected by the one-sample T2 test at level alpha. Its widest
+    extent in each direction equals the T2 simultaneous interval."""
+    n, p = x.shape
+    c2 = p * (n - 1) / (n - p) * stats.f.ppf(1 - alpha, p, n - p)
+    values, vectors = np.linalg.eigh(x[pair].cov().to_numpy() / n)
+    angle = np.linspace(0, 2 * np.pi, points)
+    circle = np.stack([np.cos(angle), np.sin(angle)])
+    outline = x[pair].mean().to_numpy()[:, None] + np.sqrt(c2) * (vectors * np.sqrt(values)) @ circle
+    return pd.DataFrame(outline.T, columns=pair)
+
+
+def mean_difference_intervals(x: pd.DataFrame, y: pd.DataFrame, cutoff: float) -> pd.DataFrame:
+    """Simultaneous intervals for the difference of two mean vectors, each group keeping its own spread.
+    cutoff is the 95% point of the separate-covariance T2 (boot_cutoff_95 of hotelling_two_sample)."""
+    diff = x.mean() - y.mean()
+    half = np.sqrt(cutoff * (x.var() / len(x) + y.var() / len(y)))
+    return pd.DataFrame({"difference": diff, "low": diff - half, "high": diff + half})

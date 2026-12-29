@@ -26,7 +26,7 @@ All of this is a recommendation. The instructor's requirements are in `docs/requ
 | Mardia, Henze-Zirkler, Mahalanobis Q-Q | **within each cultivar** | P13 as one vector | `Class` | raw vs z |
 | Box's M; Levene per variable | 897 | P13 (z) | `Class` | cultivar vs cultivar |
 | VIF, correlation matrix | 897 | P13 | - | variable vs the others |
-| Confidence intervals for a mean vector ($T^2$ and Bonferroni) | DOKOL 204 | MINOR_AXIS, MeanRR, MeanRG, original units | - | analytic vs bootstrap intervals |
+| Confidence intervals for a mean vector (one variable: exact t; a few: Bonferroni, reported; many: $T^2$ simultaneous; D36) | DOKOL 204 | MINOR_AXIS, MeanRR, MeanRG, original units | - | analytic vs bootstrap intervals |
 | Two-sample $T^2$ | DOKOL 204 vs SAFAVI 198 | P13 | `Class` | the two cultivars |
 | MANOVA; separate-covariance Wald with bootstrap | 897 | P13 (z) | `Class` (7) | 7 mean vectors |
 | Welch ANOVA (Holm) + eta2 | 897 | each of P13, one at a time | `Class` | cultivar vs cultivar |

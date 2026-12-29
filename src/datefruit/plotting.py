@@ -61,7 +61,7 @@ def skew_before_after_figure(before: pd.DataFrame, after: pd.DataFrame) -> Figur
     fig, ax = plt.subplots(figsize=(8, 5.5), layout="constrained")
     y = np.arange(len(skew))
     height = 0.4
-    for offset, (name, color) in zip((height / 2, -height / 2), (("Before the transform", NEUTRAL), ("After Yeo-Johnson", BLUE))):
+    for offset, (name, color) in zip((height / 2, -height / 2), (("Before the transform", NEUTRAL), ("After Yeo-Johnson", INK))):
         ax.barh(y + offset, skew[name], height, color=color, label=name)
     ax.axvline(1, color=INK, linewidth=0.8, linestyle="--")
     ax.text(1.05, len(skew) - 0.6, "above 1 = strongly skewed", fontsize=9, color=INK)
@@ -377,4 +377,43 @@ def pcr_colour_group_figure(groups: pd.DataFrame) -> Figure:
     ax.set_xlabel("Length error on held-out fruit (RMSE in pixels, lower is better)")
     ax.set_title(f"{errors.index[0]} of colour adds the most to width", loc="left", pad=12)
     ax.spines[["top", "right"]].set_visible(False)
+    return fig
+
+
+def mean_region_figure(outline: pd.DataFrame, intervals: pd.DataFrame, labels: tuple[str, str]) -> Figure:
+    """Module 03b: joint 95% T2 region for two means, with the Bonferroni interval of each (dashed box)."""
+    x, y = outline.columns
+    fig, ax = plt.subplots(figsize=(7, 5), layout="constrained")
+    ax.fill(outline[x], outline[y], color=NEUTRAL, alpha=0.6, label="95% joint region")
+    low, high = intervals.bonf_low, intervals.bonf_high
+    ax.plot([low[x], high[x], high[x], low[x], low[x]], [low[y], low[y], high[y], high[y], low[y]],
+            color=INK, linestyle="--", linewidth=1, label="Bonferroni interval for each mean")
+    ax.plot(intervals["mean"][x], intervals["mean"][y], "o", color="black", label="observed mean")
+    for value in (low[x], high[x]):
+        ax.annotate(f"{value:.1f}", (value, low[y]), textcoords="offset points", xytext=(0, -14), ha="center")
+    for value in (low[y], high[y]):
+        ax.annotate(f"{value:.1f}", (low[x], value), textcoords="offset points", xytext=(-6, -3), ha="right")
+    ax.margins(0.18)
+    ax.set_xlabel(labels[0])
+    ax.set_ylabel(labels[1])
+    ax.legend(frameon=False, loc="upper right", fontsize=9)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    return fig
+
+
+def mean_difference_figure(table: pd.DataFrame, title: str) -> Figure:
+    """Module 03b: difference of two mean vectors, one row per variable, with simultaneous intervals. A variable
+    whose interval contains zero is drawn hollow."""
+    table = table.sort_values("difference").rename(index=PREDICTOR_LABELS)
+    fig, ax = plt.subplots(figsize=(8, 5.5), layout="constrained")
+    for row, r in enumerate(table.itertuples()):
+        ax.plot([r.low, r.high], [row, row], color=INK, linewidth=2)
+        ax.plot(r.difference, row, "o", color="white" if r.low <= 0 <= r.high else INK, markeredgecolor=INK)
+    ax.axvline(0, color=INK, linewidth=0.8, linestyle="--")
+    ax.set_yticks(range(len(table)), table.index)
+    ax.set_xlabel("Dokol mean minus Safavi mean, in standard deviations of all fruit (0 = no difference)")
+    ax.set_title(title, loc="left")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
     return fig

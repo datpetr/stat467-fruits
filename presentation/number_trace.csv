@@ -36,3 +36,7 @@ module 03a,Holm-adjusted Levene rejects for 12 of 13 transformed predictors,note
 9,"RMSE in px, 64.57 without flagged fruit. Restoring the 2.28 px width gives 84.36 for PCR and 79.74 for raw OLS",notebooks/module_04a_pca_pcr.ipynb pcr-check,Petr
 9,"RMSE in px, cultivar only 62.76 (62.8, about 63 when speaking), cultivar + width 56.17 (56.2), cultivar + width + colour 55.28 (55.3)",notebooks/module_04a_pca_pcr.ipynb baseline-table,
 9,"RMSE in px, width + skewness 70.00, + level 75.53, + spread 76.12, + kurtosis 77.16; width alone 95.05",notebooks/module_04a_pca_pcr.ipynb groups-table,
+2,"898 fruit, 7 cultivars, 897 after removing one; max abs skew 4.46 -> 0.30",notebooks/main_analysis.ipynb data-summary,
+4,"width-length r 0.75 all, 0.81 Dokol, 0.11 Safavi, 0.08 Iraqi",notebooks/main_analysis.ipynb q1-chart,
+6,"Dokol n=204; Bonferroni width 337.6 to 348.3, RR 120.6 to 126.7, RG 117.0 to 124.0",notebooks/module_03b_mean_vectors_manova.ipynb step 1,
+7,"T2 7793 vs bootstrap cutoff 24; 13 of 13 difference intervals exclude 0",notebooks/module_03b_mean_vectors_manova.ipynb step 3,

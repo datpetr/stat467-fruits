@@ -20,12 +20,12 @@ One block per figure or table. Every number comes from your notebook.
 ### Mean vector of one cultivar (DOKOL): what the data say
 **Observation:** The uncertainty about the average fruit is much smaller than the differences between single fruit.
 
-**Statistical evidence:** n = 204; mean width 343 ± 6 px, channel RR 124 ± 4, channel RG 121 ± 4 ($T^2$ 95%); SD between fruit 31 px, 18, 21.
+**Statistical evidence:** n = 204; mean width 343 ± 5 px, channel RR 124 ± 3, channel RG 121 ± 3 (Bonferroni 95%); SD between fruit 31 px, 18, 21.
 
 **Conclusion:** The average DOKOL fruit is about 343 px wide with channel means of about 124 (RR) and 121 (RG). This describes the average, not a single fruit.
 
 ### Simultaneous and Bonferroni intervals for `MINOR_AXIS`, `MeanRR`, `MeanRG`
-**Observation:** $T^2$, Bonferroni and bootstrap intervals almost coincide; $T^2$ is the widest.
+**Observation:** $T^2$, Bonferroni and bootstrap intervals almost coincide; $T^2$ is the widest. With 3 intervals we report Bonferroni (D36). Figure: `figures/module_03b_mean_region.png`.
 
 **Statistical evidence:** $T^2$: width 336.7 to 349.2 px, channel RR 120.0 to 127.2, channel RG 116.4 to 124.6. Bonferroni: 337.6 to 348.3, 120.6 to 126.7, 117.0 to 124.0. Bootstrap limits within 0.3 of Bonferroni.
 
@@ -37,6 +37,13 @@ One block per figure or table. Every number comes from your notebook.
 **Statistical evidence:** n = 204 and 198; $T^2 = 7793$ against a bootstrap 95% cutoff of 24, p < 0.001 (pooled $T^2 = 7755$); Mahalanobis D = 8.8; mean width 343 against 491 px, mean of channel RR 124 against 51.
 
 **Conclusion:** The two cultivars have different mean vectors, and the difference is large.
+
+### Which variables differ between Dokol and Safavi (13 simultaneous intervals)
+**Observation:** no interval reaches 0 (`figures/module_03b_dokol_safavi.png`).
+
+**Statistical evidence:** 13 of 13 $T^2$ simultaneous intervals (bootstrap cutoff 24) exclude 0; largest: mean RG 2.23 standard deviations (1.96 to 2.51); smallest: standard deviation RG 1.08 (0.71 to 1.45).
+
+**Conclusion:** the two cultivars differ in size, colour level and colour distribution.
 
 ### MANOVA across the 7 cultivars, four statistics
 **Observation:** All four statistics reject equal mean vectors.

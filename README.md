@@ -2,11 +2,17 @@
 
 Multivariate analysis of the Date Fruit dataset (Koklu et al.). METU STAT 467, fall 2026, group 31: Petr Datsenko (project head), Elizaveta Polyakova, Samuil Datsenko.
 
-**Status (2026-12-09): structure only.** Folders, module briefs, checklists and empty function stubs exist; no analysis code has been written. Each owner writes their own code (see `RECOMMENDATIONS.md`).
+**Status (2026-12-29):** analysis done for the four methods (modules 01 to 04a); final notebook `notebooks/main_analysis.ipynb`; presentation in `presentation/`. Still open: rehearsals, the corresponding member and the upload.
 
-## Open items (not verified)
+**Questions**
+1. Does width go with fruit length in every cultivar?
+2. What is the mean vector of a cultivar, and do cultivars differ?
+3. How many principal components describe width and colour?
+4. How well can length be predicted, and does principal component regression help?
+
+## Open items
 1. **Dataset approval.** Date Fruit is approved (reported by Petr, 2026-12-09); the group was registered on SkillCraft1. Still to record: who approved it and where the message is kept. See `docs/decisions.md` D01.
-2. **Deadline.** Upload by **Wednesday 6 January 2027, 23:59**. Online presentations are on 11 and 12 January; our slot is in the schedule file on ODTUClass. See D22 and the timeline in `docs/modules/README.md`.
+2. **Deadline.** Upload by **Wednesday 6 January 2027, 23:59**. Online presentations are on 11 and 12 January; our slot is in the schedule file on ODTUClass.
 3. **Corresponding member** (the only person who uploads) is not named yet.
 
 ## Course requirements (from the instructor, `docs/instructions/STAT467_Project_Guideline.pdf`)
@@ -28,17 +34,17 @@ docs/modules/              one brief per module: input, variables, steps, output
 docs/conclusions/          one conclusion file per module (template inside)
 docs/analysis_protocol.md  variable sets, decision rules when assumptions fail, test cheat sheet
 docs/requirements_checklist.md, decisions.md, work_log.md, contribution_log.md, glossary.md, submission_checklist.md
-src/datefruit/             functions (stubs): config, preprocessing, analysis, plotting
+src/datefruit/             functions: config, preprocessing, analysis, plotting
 notebooks/                 module_XX_<name>.ipynb, one per module; main_analysis.ipynb is the final report
 figures/                   saved figures
 presentation/              outline, slide cards, timing, references, number trace
 scripts/                   run_all.sh, build_submission.sh
-tests/                     smoke test
+tests/                     tests of the functions
 ```
 
 ## Quick start
 ```bash
 uv sync
 uv run pytest
-bash scripts/run_all.sh        # once the modules exist
+bash scripts/run_all.sh        # runs every notebook in order
 ```

@@ -3,7 +3,7 @@
 | # | Slide | Minutes | Presenter (suggested) |
 |---|---|---|---|
 | 1 | Title, names and surnames of all members, group 31 | 0.25 | Liza |
-| 2 | Data: source, 898 fruit, 7 cultivars, variables, units | 1.5 | Liza |
+| 2 | Data and preparation: source, 898 fruit, 7 cultivars, variables, one fruit removed, transform | 1.5 | Liza |
 | 3 | Research questions (3 to 4, methods 1 to 4 only) | 1 | Sam |
 | 4 | EDA: correlations, cultivar distributions, width and length | 2.5 | Sam |
 | 5 | Assumption checks and what we do about them | 2 | Sam |
@@ -20,6 +20,6 @@ Changed on 2026-12-15 after the scope cut (D23, D26): factor analysis, LDA and Q
 ## Rules for every slide
 
 - Plain names on charts and in text ("Light fruit", "Dark fruit", cultivar names), never "cluster 1" or "group 0".
-- The same colours everywhere: blue = light fruit, orange = dark fruit (very dark), green = medium dark. Different things get different main colours; nothing is greyed out to highlight a choice.
+- Charts are neutral; colour only where something needs highlighting, and only for what that chart shows (D34).
 
 The guideline asks the group to present together and cover all slides; everyone speaks.
