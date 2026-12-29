@@ -42,8 +42,8 @@ DROPPED = {
     "EQDIASQ": _CHOICE + "; exact function of AREA",
     "SHAPEFACTOR_2": _CHOICE + "; MINOR_AXIS / AREA",
     "ROUNDNESS": "left out by choice (shape ratio of AREA and PERIMETER)",
-    "SOLIDITY": "left out by choice (shape descriptor; adding it did not improve LDA or QDA, D06)",
-    "EXTENT": "left out by choice (shape descriptor; adding it did not improve LDA or QDA, D06)",
+    "SOLIDITY": "left out by choice (shape descriptor, D06)",
+    "EXTENT": "left out by choice (shape descriptor, D06)",
 }
 
 # One fruit with MINOR_AXIS = 2.28 px (all others 228 to 766) is suggested for removal.
