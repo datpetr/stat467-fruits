@@ -166,26 +166,24 @@ def eda_correlation_figure(correlations: dict[str, pd.DataFrame]) -> Figure:
 
 
 def eda_cultivar_figure(raw: pd.DataFrame) -> Figure:
-    """Show individual fruit and boxplot summaries in original units."""
+    """Show individual fruit and boxplot summaries in original units. One neutral colour: nothing to highlight."""
     measures = (
         (config.PCR_TARGET, "Fruit length (px)"),
         ("MINOR_AXIS", "Fruit width (px)"),
         ("MeanRR", "Mean colour intensity (RR)"),
     )
     rng = np.random.default_rng(config.SEED)
-    weak = _weak_width(raw)
     fig, axes = plt.subplots(1, 3, figsize=(13, 5), sharey=True, layout="constrained")
     for ax, (column, label) in zip(axes, measures):
         for position, cultivar in enumerate(CULTIVAR_COLORS):
-            dots, lines = (ORANGE, ORANGE) if cultivar in weak else (NEUTRAL, INK)
             values = raw.loc[raw[config.GROUP] == cultivar, column]
             jitter = rng.uniform(-0.19, 0.19, len(values))
-            ax.scatter(values, position + jitter, s=10, color=dots, alpha=0.5, linewidths=0)
+            ax.scatter(values, position + jitter, s=10, color=NEUTRAL, alpha=0.5, linewidths=0)
             ax.boxplot(
                 values, positions=[position], orientation="horizontal", widths=0.48,
                 showfliers=False, manage_ticks=False,
-                boxprops={"color": lines, "linewidth": 1.4},
-                whiskerprops={"color": lines}, capprops={"color": lines},
+                boxprops={"color": INK, "linewidth": 1.4},
+                whiskerprops={"color": INK}, capprops={"color": INK},
                 medianprops={"color": INK, "linewidth": 1.6},
             )
         ax.set_xlabel(label)
@@ -193,9 +191,7 @@ def eda_cultivar_figure(raw: pd.DataFrame) -> Figure:
         ax.set_axisbelow(True)
     axes[0].set_yticks(range(len(CULTIVAR_COLORS)), [name.title() for name in CULTIVAR_COLORS])
     axes[0].invert_yaxis()
-    _bold_weak(axes[0].get_yticklabels(), weak)
     fig.suptitle("Fruit size and colour by cultivar")
-    _weak_legend(fig)
     return fig
 
 
