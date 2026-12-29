@@ -8,11 +8,6 @@ The cleaned files carry it in a `raw_row` column, so rows can be sorted or filte
 import numpy as np
 import pandas as pd
 from scipy import stats
-from sklearn.cluster import KMeans
-from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-from sklearn.metrics import adjusted_rand_score
-from sklearn.model_selection import StratifiedKFold, cross_val_score
-from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PowerTransformer, QuantileTransformer, RobustScaler, StandardScaler
 
 from datefruit import config
@@ -72,26 +67,20 @@ def drop_flagged(df: pd.DataFrame) -> pd.DataFrame:
     return df[~df["raw_row"].isin(flagged)]
 
 
-def compare_transforms(df: pd.DataFrame, cols: list[str], group: str) -> pd.DataFrame:
-    """Raw, z-score, median/IQR, Yeo-Johnson + z, quantile-to-normal: shape, extreme cells, k-means ARI, LDA CV accuracy.
-    Expected: z and median/IQR keep the raw shape; Yeo-Johnson has the smallest skew and the best LDA accuracy.
-    The LDA accuracy refits the transform inside each training fold; the shape and k-means columns use all rows."""
-    x, y = df[cols], df[group]
+def compare_transforms(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+    """Raw, z-score, median/IQR, Yeo-Johnson + z, quantile-to-normal: shape and extreme cells.
+    Expected: z and median/IQR keep the raw shape; Yeo-Johnson has no extreme cells."""
+    x = df[cols]
     options = {"raw": None, "z-score": StandardScaler(), "median/IQR": RobustScaler(),
                "Yeo-Johnson + z": PowerTransformer("yeo-johnson"),
                "quantile to normal": QuantileTransformer(output_distribution="normal", n_quantiles=len(df) * 4 // 5, random_state=config.SEED)}
-    cv = StratifiedKFold(5, shuffle=True, random_state=config.SEED)
     rows = []
     for name, scaler in options.items():
         a = x.to_numpy() if scaler is None else scaler.fit_transform(x)
         med, mad = np.median(a, axis=0), stats.median_abs_deviation(a, axis=0, scale="normal")
-        km = KMeans(y.nunique(), n_init=10, random_state=config.SEED).fit(a)
-        model = LinearDiscriminantAnalysis() if scaler is None else make_pipeline(scaler, LinearDiscriminantAnalysis())
         rows.append({"option": name, "max_abs_skew": pd.DataFrame(a).skew().abs().max(),
                      "mean_abs_excess_kurtosis": pd.DataFrame(a).kurt().abs().mean(),
-                     "extreme_cells": int((np.abs((a - med) / mad) > 3.5).sum()),
-                     "kmeans_ARI": adjusted_rand_score(y, km.labels_),
-                     "LDA_cv_accuracy": cross_val_score(model, x, y, cv=cv).mean()})
+                     "extreme_cells": int((np.abs((a - med) / mad) > 3.5).sum())})
     return pd.DataFrame(rows).set_index("option").round(3)
 
 

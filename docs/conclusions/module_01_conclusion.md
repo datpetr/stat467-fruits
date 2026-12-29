@@ -44,7 +44,7 @@ Every number comes from the module 01 notebook.
 
 **Statistical evidence:** max |skew| 4.457 (raw, z, median/IQR), 0.303 (Yeo-Johnson), 0.015 (quantile); extreme cells 486 / 486 / 486 / 0 / 27; |skew| smaller for 12 of 13 variables; KurtosisRB excess kurtosis 43.95 to -0.82; max |z| 3.84; within-class SD ratio up to 2.8 (MeanRR) and 2.7 (MeanRG); tail rule flags 0 variables.
 
-**Conclusion:** Yeo-Johnson then z-score is kept: it removes the long tails without creating extreme values, and no second transform is needed. The Kurtosis exponents (about -1.1 to -1.8) are hard to interpret, so means and intervals use `clean_raw.csv`. A side check with the cultivar labels (LDA accuracy, k-means agreement) stays in the notebook but is not used for the decision, because classification and clustering were removed from the scope (D23).
+**Conclusion:** Yeo-Johnson then z-score is kept: it removes the long tails without creating extreme values, and no second transform is needed. The Kurtosis exponents (about -1.1 to -1.8) are hard to interpret, so means and intervals use `clean_raw.csv`.
 
 ### Multivariate outliers and collinearity
 **Observation:** 11 fruit are far from the centre, spread over five cultivars; the predictors are nearly linearly dependent.
