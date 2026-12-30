@@ -9,3 +9,5 @@
 - One figure (file): `figures/skew_before_after.png` (one bar pair per variable; the full histograms stay in the notebook)
 - Conclusion (one sentence): the data are complete, one segmentation artifact was removed, and a Yeo-Johnson transform removes the heavy tails; 11 multivariate outliers are kept and flagged.
 - Terms to define on the slide: Yeo-Johnson transform, z-score, skewness, variance inflation factor, Mahalanobis distance
+
+> 2026-12-30 (D38): in the 13-slide deck this module is on slide 2; speakers and times are in `presentation/outline.md`.

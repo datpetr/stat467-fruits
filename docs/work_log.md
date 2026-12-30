@@ -54,3 +54,4 @@ One dated line per person per working session: who, what, which files. Suggested
 | 2026-12-29 | Petr + Claude | Deck: one chart or graphic on the left and short icon points on the right; PDF updated | presentation/ |
 | 2026-12-29 | Petr + Claude | Slide 10: length-error chart in place of the date shapes; PDF updated | presentation/ |
 | 2026-12-30 | Petr + Claude | Added the revised storyline PDF (13 slides) for reference; deck and outline unchanged | presentation/STAT467_Storyline_Revised.pdf |
+| 2026-12-30 | Petr + Claude | Deck rebuilt as 13 slides after the revised storyline; storyline.md, outline and number trace updated; new slide chart functions | scripts/build_deck.py, src/datefruit/plotting.py, figures/, presentation/, docs/ |

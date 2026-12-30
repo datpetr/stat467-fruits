@@ -417,3 +417,109 @@ def mean_difference_figure(table: pd.DataFrame, title: str) -> Figure:
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     return fig
+
+
+def _plain_axes(ax) -> None:
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.tick_params(length=0, pad=6)
+
+
+def slide_length_figure(raw: pd.DataFrame) -> Figure:
+    """Slide 4, first view: length by cultivar, shortest median first. Neutral boxes (D34); the pair followed
+    through the talk is bold."""
+    groups = raw.groupby(config.GROUP)[config.PCR_TARGET]
+    order = groups.median().sort_values().index
+    fig, ax = plt.subplots(figsize=(6, 4.8), layout="constrained")
+    ax.boxplot([groups.get_group(name) for name in order], orientation="horizontal", widths=0.55,
+               patch_artist=True, boxprops={"facecolor": NEUTRAL, "edgecolor": INK},
+               medianprops={"color": "black", "linewidth": 2}, whiskerprops={"color": INK},
+               capprops={"color": INK}, flierprops={"markersize": 3, "markeredgecolor": INK})
+    ax.set_yticks(range(1, len(order) + 1), [name.title() for name in order], fontsize=13)
+    for label in ax.get_yticklabels():
+        if label.get_text() in ("Dokol", "Safavi"):
+            label.set_fontweight("bold")
+    ax.invert_yaxis()
+    ax.set_xlabel("Fruit length (pixels)", fontsize=13)
+    _plain_axes(ax)
+    return fig
+
+
+def slide_width_length_figure(raw: pd.DataFrame) -> Figure:
+    """Slide 4, second view: width against length; Dokol (tight line) and Safavi (flat line) highlighted."""
+    width, target = "MINOR_AXIS", config.PCR_TARGET
+    fig, ax = plt.subplots(figsize=(6, 4.8), layout="constrained")
+    pair = {"DOKOL": BLUE, "SAFAVI": ORANGE}
+    other = raw[~raw[config.GROUP].isin(pair)]
+    ax.scatter(other[width], other[target], s=10, color=NEUTRAL, linewidths=0, label="Other cultivars")
+    for name, color in pair.items():
+        fruit = raw[raw[config.GROUP] == name]
+        ax.scatter(fruit[width], fruit[target], s=10, color=color, alpha=0.6, linewidths=0,
+                   label=f"{name.title()}  r = {fruit[width].corr(fruit[target]):.2f}")
+        x = np.array([fruit[width].min(), fruit[width].max()])
+        ax.plot(x, np.polyval(np.polyfit(fruit[width], fruit[target], 1), x), color="black", linewidth=2)
+    x = np.array([raw[width].min(), raw[width].max()])
+    ax.plot(x, np.polyval(np.polyfit(raw[width], raw[target], 1), x), "--", color=INK, linewidth=1.3,
+            label=f"All fruit  r = {raw[width].corr(raw[target]):.2f}")
+    ax.set_xlabel("Fruit width (pixels)", fontsize=13)
+    ax.set_ylabel("Fruit length (pixels)", fontsize=13)
+    ax.legend(frameon=False, fontsize=11, loc="lower right", markerscale=1.8)
+    _plain_axes(ax)
+    return fig
+
+
+def slide_eta2_figure(eta2: pd.Series) -> Figure:
+    """Slide 8: share of variation between cultivars, the three largest and the smallest; width highlighted."""
+    eta2 = eta2.sort_values(ascending=False)
+    shown = pd.concat([eta2.head(3), eta2.tail(1)])
+    fig, ax = plt.subplots(figsize=(8.2, 4.4), layout="constrained")
+    bars = ax.barh([PREDICTOR_LABELS[name] for name in shown.index], 100 * shown,
+                   color=[ORANGE] + [NEUTRAL] * 3, height=0.62)
+    ax.bar_label(bars, fmt="%.0f%%", padding=6, fontsize=14, weight="bold")
+    ax.invert_yaxis()
+    ax.set(xlim=(0, 100), xticks=[])
+    ax.set_xlabel("Share of variation that lies between cultivars", fontsize=13)
+    ax.tick_params(labelsize=13)
+    _plain_axes(ax)
+    ax.spines["bottom"].set_visible(False)
+    return fig
+
+
+def slide_scree_figure(eigenvalue: pd.Series) -> Figure:
+    """Slide 9: scree plot with the Kaiser line."""
+    fig, ax = plt.subplots(figsize=(8.2, 4.6), layout="constrained")
+    ax.plot(eigenvalue.index, eigenvalue, "o-", color=INK, linewidth=2)
+    ax.axhline(1, color=INK, linewidth=1, linestyle="--")
+    ax.text(13, 1.15, "eigenvalue 1", ha="right", color=INK, fontsize=12)
+    for k in (1, 2, 3):
+        ax.annotate(f"{eigenvalue[k]:.3f}", (k, eigenvalue[k]), xytext=(8, 4), textcoords="offset points",
+                    fontsize=12, weight="bold")
+    ax.set(xticks=eigenvalue.index, ylim=(0, 9.3))
+    ax.set_xlabel("Principal component", fontsize=13)
+    ax.set_ylabel("Eigenvalue", fontsize=13)
+    _plain_axes(ax)
+    return fig
+
+
+def slide_cultivar_error_figure(by_cultivar: pd.DataFrame) -> Figure:
+    """Slide 12: held-out length error per cultivar, width alone against PCR; Safavi (largest gain) highlighted."""
+    table = by_cultivar.assign(gain=by_cultivar["Width only RMSE"] - by_cultivar["Selected PCR RMSE"])
+    table = table.sort_values("gain")
+    fig, ax = plt.subplots(figsize=(8.2, 4.8), layout="constrained")
+    for row, (name, r) in enumerate(table.iterrows()):
+        color = ORANGE if name == "SAFAVI" else INK
+        width_only, pcr = r["Width only RMSE"], r["Selected PCR RMSE"]
+        ax.plot([width_only, pcr], [row, row], color=color, linewidth=1.5)
+        ax.plot(width_only, row, "o", markersize=9, markerfacecolor="white", markeredgecolor=color,
+                markeredgewidth=2, label="Width alone" if row == 0 else None)
+        ax.plot(pcr, row, "s", markersize=8, color=color, label="PCR, 13 scores" if row == 0 else None)
+        if name == "SAFAVI":
+            for value in (width_only, pcr):
+                ax.annotate(f"{value:.1f}", (value, row), xytext=(0, 10), textcoords="offset points",
+                            ha="center", weight="bold", fontsize=12)
+    ax.set_yticks(range(len(table)), [name.title() for name in table.index], fontsize=13)
+    ax.get_yticklabels()[-1].set_fontweight("bold")
+    ax.set(xlim=(40, 165), ylim=(-0.5, len(table) - 0.2))
+    ax.set_xlabel("Length error on held-out fruit (RMSE in pixels, lower is better)", fontsize=13)
+    ax.legend(frameon=False, fontsize=12, loc="lower right")
+    _plain_axes(ax)
+    return fig

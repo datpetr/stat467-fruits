@@ -66,3 +66,5 @@ The overall result also hides differences. PCR substantially improved prediction
 - **Why not just use the cultivar?** Colour improves length prediction when the cultivar is unknown, mostly because it carries information about the cultivar. Our question assumes we only have measurements from the photograph. With the cultivar known, the error is 56.2 px using width and 55.3 px adding colour.
 - **Which colour information helps most?** Skewness. Width with the three skewness measurements gives 70.0 px against 95.1 px for width alone (`figures/module_04a_colour_groups.png`). With the cultivar known, no group adds more than about 1 px.
 - **What can we generalize?** Errors varied by cultivar and size. We have no batch identifiers with which to test performance on a new imaging batch.
+
+> 2026-12-30 (D38): in the 13-slide deck this module is on slides 9 to 11 (Liza) and 12 (Petr); speakers and times are in `presentation/outline.md`.
