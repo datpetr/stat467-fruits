@@ -265,17 +265,17 @@ def sources_slide(s):
 # clock, speaker, step (question number), title, builder, evidence, speaker notes
 SLIDES = [
     ("0:00–0:20", "Liza", 0, "How well does width predict length?", title_slide, "Sketch only, no data",
-     "Good morning. We are group 31. Look at two dates of the same width. Would you expect them to be equally long? "
-     "And would knowing the variety change your answer? Sam first explains what we measured."),
+     "Good morning, we are group 31. Two dates have the same width. Are they equally long? Would knowing the variety "
+     "change your answer? Sam explains what we measured."),
     ("0:20–1:30", "Sam", 0, "From 898 images to 897 usable fruit", data_slide, "Module 01 notebook",
-     "The Date Fruit dataset by Koklu and colleagues has 34 image measurements and a cultivar name for each of 898 "
-     "fruit. A cultivar is a named variety. There are seven; we will keep coming back to Dokol and Safavi. Width and "
-     "length are in pixels.\n\nNothing was missing or repeated. One Safavi object was 2.28 px wide, while the next "
-     "narrowest was 228 px, so we removed it as an image error. We kept 11 unusual but plausible fruit.\n\nOur 13 "
-     "inputs are width and four summaries of each colour channel. Skewness and kurtosis describe asymmetry and tails. "
-     "Length is what we predict, so formulas that use length are left out. Yeo-Johnson reduced the largest skewness "
-     "from 4.46 to 0.30, and z-scores put the inputs on one scale.\n\nIf asked: pixel area is our discrete variable, "
-     "cultivar the categorical one."),
+     "The Date Fruit dataset by Koklu and colleagues has 34 image measurements and a cultivar name, a named variety, "
+     "for 898 fruit. There are seven cultivars; we will follow Dokol and Safavi.\n\nNothing was missing or repeated. "
+     "One Safavi object was only 2.28 px wide, so we removed it as an image error.\n\nOur 13 inputs are width and "
+     "four summaries of each colour channel: mean, spread, skewness for asymmetry and kurtosis for tails. Length is "
+     "what we predict, so formulas that use length are left out. A Yeo-Johnson transformation reduced the skewness, "
+     "and z-scores put the inputs on one scale.\n\nIf asked: the next narrowest fruit was 228 px; we kept 11 unusual "
+     "but plausible fruit; the largest skewness fell from 4.46 to 0.30; pixel area is our discrete variable, cultivar "
+     "the categorical one."),
     ("1:30–2:00", "Sam", 0, "Three questions for the same fruit", questions_slide, "Analysis plan",
      "We ask three questions and answer them at the end. First let us look at how length varies."),
     ("2:00–3:40", "Sam", 1, "Width tracks length closely in Dokol and weakly in Safavi", eda_slide,
