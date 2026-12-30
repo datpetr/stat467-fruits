@@ -12,11 +12,11 @@
 | 8 | 7:30–9:00 | Petr | Cultivar accounts for 89% of the variation in width | Module 03b notebook, steps 4 and 5 |
 | 9 | 9:00–10:15 | Liza | How many components should we keep? | Module 04a notebook, scree |
 | 10 | 10:15–11:30 | Liza | The first two scores reflect colour; width stands out on PC3 | Module 04a notebook, loadings and width errors |
-| 11 | 11:30–13:10 | Liza | Four scores help, but all 13 predict length best | Module 04a notebook, pcr-results |
-| 12 | 13:10–14:00 | Petr | Safavi gained most; width alone still wins in three cultivars | Module 04a notebook, pcr-cultivars |
+| 11 | 11:30–12:50 | Liza | Four scores help, but all 13 predict length best | Module 04a notebook, pcr-results |
+| 12 | 12:50–14:00 | Petr | Safavi gained most; width alone still wins in three cultivars | Module 04a notebook, pcr-cultivars |
 | 13 | 14:00–14:10 | Petr | Sources and credits | presentation/references.md |
 
-Speaking time: Liza 4:30, Sam 4:40, Petr 5:00; 0:50 spare for handoffs. Full script: [storyline.md](storyline.md). The deck is built by `scripts/build_deck.py`.
+Speaking time: Liza 4:10, Sam 4:40, Petr 5:20; 0:50 spare for handoffs. Full script: [storyline.md](storyline.md). The deck is built by `scripts/build_deck.py`.
 
 Changed on 2026-12-30: follows the revised storyline (`STAT467_Storyline_Revised.pdf`), 13 slides and three questions (D38).
 

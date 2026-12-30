@@ -29,3 +29,5 @@ module 03a,Holm-adjusted Levene rejects for 12 of 13 transformed predictors,note
 11,"RMSE 95.1, 86.5, 67.3, 64.7, 64.7; 13 components in all 5 training sets",notebooks/module_04a_pca_pcr.ipynb pcr-results,Petr
 12,"RMSE by cultivar (Safavi 150.25 to 74.69); 4 of 7; cultivar baselines 62.8, 56.2, 55.3",notebooks/module_04a_pca_pcr.ipynb pcr-cultivars and baseline-table,Petr
 12,"81.5% after removing cultivar averages",notebooks/module_04a_pca_pcr.ipynb pca-within-cultivar,Petr
+7,"largest difference mean RG 2.23 SD, smallest SD RG 1.08; Safavi 148 px wider (490.94 vs 342.95)",docs/conclusions/module_03b_conclusion.md and step 3,
+12,"Dokol width 343 +/- 5 px (Bonferroni half-width)",notebooks/module_03b_mean_vectors_manova.ipynb step 1,

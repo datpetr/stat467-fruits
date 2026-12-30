@@ -18,6 +18,7 @@ YELLOW, PINK, GREEN, VIOLET = "#eda100", "#e87ba4", "#008300", "#4a3aa7"
 INK = "#444444"      # axes-like things only: reference lines and the top join of a tree, never data groups
 NEUTRAL = "#bbbbbb"  # background or "before" data
 HEATMAP = "Blues"    # shares and counts
+DATE_DARK, DATE_LIGHT = "#3b2416", "#c99a6b"  # drawn dates: darker = lower channel RR
 
 PALETTE = [BLUE, ORANGE, AQUA, YELLOW, PINK, GREEN, VIOLET]
 GROUP_COLORS = {"Light fruit": BLUE, "Dark fruit": ORANGE,
@@ -522,4 +523,46 @@ def slide_cultivar_error_figure(by_cultivar: pd.DataFrame) -> Figure:
     ax.set_xlabel("Length error on held-out fruit (RMSE in pixels, lower is better)", fontsize=13)
     ax.legend(frameon=False, fontsize=12, loc="lower right")
     _plain_axes(ax)
+    return fig
+
+
+def slide_interval_figure(intervals: pd.DataFrame) -> Figure:
+    """Slide 6: Bonferroni (ours, dark) and T2 simultaneous (grey) intervals for three Dokol means."""
+    fig, axes = plt.subplots(3, 1, figsize=(8.2, 5.2), layout="constrained")
+    for ax, name in zip(axes, config.ONE_SAMPLE_VARS):
+        r = intervals.loc[name]
+        for y, key, color in ((1, "bonf", INK), (0, "t2", NEUTRAL)):
+            low, high = r[f"{key}_low"], r[f"{key}_high"]
+            ax.plot([low, high], [y, y], color=color, linewidth=6, solid_capstyle="butt")
+            ax.plot(r["mean"], y, "o", color="black", markersize=8)
+            for value, align, shift in ((low, "right", -6), (high, "left", 6)):
+                ax.annotate(f"{value:.1f}", (value, y), xytext=(shift, 0), textcoords="offset points",
+                            ha=align, va="center", fontsize=13, weight="bold" if key == "bonf" else "normal")
+        half = (r["t2_high"] - r["t2_low"]) / 2
+        ax.set(xlim=(r["t2_low"] - 0.3 * half, r["t2_high"] + 0.3 * half), ylim=(-0.6, 1.6), xticks=[])
+        ax.set_yticks([1, 0], ["Bonferroni (ours)", "T² simultaneous"], fontsize=12)
+        ax.get_yticklabels()[0].set_fontweight("bold")
+        ax.set_title(PREDICTOR_LABELS[name] + (" (pixels)" if name == "MINOR_AXIS" else ""), loc="left",
+                     fontsize=14, weight="bold")
+        ax.tick_params(length=0)
+        ax.spines[["top", "right", "bottom", "left"]].set_visible(False)
+    return fig
+
+
+def slide_loadings_figure(loadings: pd.DataFrame) -> Figure:
+    """Slide 10: the two loadings that give each of the four components its reading."""
+    pairs = {"PC1": ("MeanRR", "MeanRG"), "PC2": ("StdDevRG", "StdDevRB"),
+             "PC3": ("MINOR_AXIS", "KurtosisRB"), "PC4": ("KurtosisRR", "MINOR_AXIS")}
+    fig, axes = plt.subplots(4, 1, figsize=(8.2, 5.2), sharex=True, layout="constrained")
+    for ax, (pc, names) in zip(axes, pairs.items()):
+        values = [loadings.loc[name, pc] for name in names]
+        bars = ax.barh([PREDICTOR_LABELS[name] for name in names], values,
+                       color=[ORANGE if name == "MINOR_AXIS" else NEUTRAL for name in names], height=0.7)
+        ax.bar_label(bars, fmt="%+.2f", padding=4, fontsize=12, weight="bold")
+        ax.invert_yaxis()
+        ax.axvline(0, color=INK, linewidth=0.8)
+        ax.set(xlim=(-0.55, 1.1), xticks=[])
+        ax.set_title(pc, loc="left", fontsize=13, weight="bold")
+        ax.tick_params(length=0, labelsize=12)
+        ax.spines[["top", "right", "bottom", "left"]].set_visible(False)
     return fig

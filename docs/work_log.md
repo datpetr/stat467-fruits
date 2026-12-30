@@ -57,3 +57,4 @@ One dated line per person per working session: who, what, which files. Suggested
 | 2026-12-30 | Petr + Claude | Deck rebuilt as 13 slides after the revised storyline; storyline.md, outline and number trace updated; new slide chart functions | scripts/build_deck.py, src/datefruit/plotting.py, figures/, presentation/, docs/ |
 | 2026-12-30 | Petr + Claude | Final notebook aligned with the three questions of the deck; rerun, no numbers changed | notebooks/main_analysis.ipynb |
 | 2026-12-30 | Petr + Claude | Timing estimated from the script; slides 1 and 2 shortened | scripts/build_deck.py, presentation/ |
+| 2026-12-30 | Petr + Claude | Speaker notes expanded; one chart or graphic per slide with icon points; Dokol width corrected to +/- 5 px | scripts/build_deck.py, src/datefruit/plotting.py, figures/, presentation/ |
